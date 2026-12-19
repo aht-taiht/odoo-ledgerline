@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ledgerline_deferral_menu_expense" action="ledgerline_report_action_deferred_expense"
+              parent="account.account_reports_management_menu" sequence="40"
+              groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_deferral_menu_revenue" action="ledgerline_report_action_deferred_revenue"
+              parent="account.account_reports_management_menu" sequence="41"
+              groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_deferral_menu_entries" action="ledgerline_deferral_move_action"
+              parent="account.account_transactions_menu" sequence="20"
+              groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_deferral_menu_batches" action="ledgerline_deferral_batch_action"
+              parent="account.account_closing_menu" sequence="20"
+              groups="account.group_account_readonly"/>
+</odoo>

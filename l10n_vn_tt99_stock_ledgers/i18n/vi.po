@@ -1,0 +1,82 @@
+# Translation of Odoo Server.
+# * l10n_vn_tt99_stock_ledgers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Closing quantity"
+msgstr "Số lượng cuối kỳ"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Closing value"
+msgstr "Giá trị cuối kỳ"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Date"
+msgstr "Ngày"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Description"
+msgstr "Diễn giải"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "DETAILED SUMMARY OF MATERIALS, TOOLS, PRODUCTS AND GOODS"
+msgstr "BẢNG TỔNG HỢP CHI TIẾT VẬT LIỆU, DỤNG CỤ, SẢN PHẨM, HÀNG HÓA"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Inventory Ledger by Product"
+msgstr "Sổ nhập xuất tồn theo mặt hàng"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Inventory ledger by product (opening, receipts, issues, closing, quantity and value) for Circular 99/2025/TT-BTC"
+msgstr "Sổ nhập xuất tồn theo mặt hàng (đầu kỳ, nhập, xuất, cuối kỳ; số lượng và giá trị) theo Thông tư 99/2025/TT-BTC"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Issued quantity"
+msgstr "Số lượng xuất"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Issued value"
+msgstr "Giá trị xuất"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Opening quantity"
+msgstr "Số lượng đầu kỳ"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Opening value"
+msgstr "Giá trị đầu kỳ"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Received quantity"
+msgstr "Số lượng nhập"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Received value"
+msgstr "Giá trị nhập"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Vietnam - TT99 Stock Ledger (Ledgerline)"
+msgstr "Việt Nam - Sổ kho TT99 (Ledgerline)"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Vietnam Inventory Ledger Handler"
+msgstr "Bộ xử lý sổ nhập xuất tồn Việt Nam"
+
+#. module: l10n_vn_tt99_stock_ledgers
+msgid "Voucher"
+msgstr "Chứng từ"

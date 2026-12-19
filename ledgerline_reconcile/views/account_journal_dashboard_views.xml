@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-17 bank card: "Reconcile (n)" is the main button (Q-UX-09), Import, auto-match errors -->
+    <record id="account_journal_dashboard_kanban_view" model="ir.ui.view">
+        <field name="name">account.journal.dashboard.kanban.ledgerline</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='all_transactions_btn']" position="attributes">
+                <attribute name="class">btn btn-secondary</attribute>
+            </xpath>
+            <xpath expr="//button[@id='all_transactions_btn']" position="before">
+                <button type="object" name="action_ledgerline_open_reconcile" class="btn btn-primary o_ledgerline_reconcile_btn"
+                        groups="account.group_account_basic,account.group_account_readonly">
+                    <span>Reconcile</span>
+                    <span t-if="dashboard.number_to_reconcile"> (<t t-out="dashboard.number_to_reconcile"/>)</span>
+                </button>
+            </xpath>
+            <xpath expr="//button[@id='all_transactions_btn']" position="after">
+                <button type="object" name="action_ledgerline_import_statement" class="btn btn-secondary o_ledgerline_import_btn"
+                        groups="account.group_account_basic" title="Import a CSV or Excel statement">
+                    <i class="fa fa-upload me-1" aria-hidden="true"/>Import
+                </button>
+            </xpath>
+            <xpath expr="//div[@id='dashboard_bank_cash_right']" position="inside">
+                <div class="row" t-if="dashboard.ledgerline_automatch_errors">
+                    <div class="col overflow-hidden text-start">
+                        <a type="object" name="action_ledgerline_open_automatch_errors" class="text-danger">
+                            <i class="fa fa-exclamation-triangle me-1" aria-hidden="true"/>
+                            <t t-out="dashboard.ledgerline_automatch_errors"/> auto-match errors
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='action_card_reconciliation']" position="inside">
+                <a type="action" name="%(ledgerline_reconcile.ledgerline_import_mapping_action)d">Import Mappings</a>
+                <a type="action" name="%(ledgerline_reconcile.ledgerline_automatch_run_action)d">Auto-match Runs</a>
+            </xpath>
+        </field>
+    </record>
+</odoo>

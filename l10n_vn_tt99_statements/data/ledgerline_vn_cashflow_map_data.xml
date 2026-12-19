@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Default mapping of counterpart accounts to B03-DN codes (03_functional_spec.md 6.4.4). All rows need review by a Vietnamese chief accountant. -->
+        <record id="vn_cashflow_map_001" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="10"/>
+            <field name="account_prefix">511</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">01</field>
+        </record>
+        <record id="vn_cashflow_map_002" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="20"/>
+            <field name="account_prefix">131</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">01</field>
+        </record>
+        <record id="vn_cashflow_map_003" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="30"/>
+            <field name="account_prefix">3387</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">01</field>
+        </record>
+        <record id="vn_cashflow_map_004" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="40"/>
+            <field name="account_prefix">3331</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">01</field>
+        </record>
+        <record id="vn_cashflow_map_005" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="50"/>
+            <field name="account_prefix">121</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">01</field>
+        </record>
+        <record id="vn_cashflow_map_006" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="60"/>
+            <field name="account_prefix">331</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_007" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="70"/>
+            <field name="account_prefix">133</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_008" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="80"/>
+            <field name="account_prefix">121</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_009" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="90"/>
+            <field name="account_prefix">151</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_010" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="100"/>
+            <field name="account_prefix">152</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_011" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="110"/>
+            <field name="account_prefix">153</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_012" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="120"/>
+            <field name="account_prefix">154</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_013" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="130"/>
+            <field name="account_prefix">155</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_014" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="140"/>
+            <field name="account_prefix">156</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_015" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="150"/>
+            <field name="account_prefix">157</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_016" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="160"/>
+            <field name="account_prefix">158</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_017" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="170"/>
+            <field name="account_prefix">621</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_018" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="180"/>
+            <field name="account_prefix">622</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_019" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="190"/>
+            <field name="account_prefix">623</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_020" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="200"/>
+            <field name="account_prefix">627</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_021" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="210"/>
+            <field name="account_prefix">641</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_022" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="220"/>
+            <field name="account_prefix">642</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_023" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="230"/>
+            <field name="account_prefix">334</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">03</field>
+        </record>
+        <record id="vn_cashflow_map_024" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="240"/>
+            <field name="account_prefix">335</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_025" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="250"/>
+            <field name="account_prefix">635</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">04</field>
+        </record>
+        <record id="vn_cashflow_map_026" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="260"/>
+            <field name="account_prefix">242</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">02</field>
+        </record>
+        <record id="vn_cashflow_map_027" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="270"/>
+            <field name="account_prefix">3334</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">05</field>
+        </record>
+        <record id="vn_cashflow_map_028" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="280"/>
+            <field name="account_prefix">711</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_029" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="290"/>
+            <field name="account_prefix">133</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_030" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="300"/>
+            <field name="account_prefix">138</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_031" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="310"/>
+            <field name="account_prefix">141</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_032" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="320"/>
+            <field name="account_prefix">244</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_033" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="330"/>
+            <field name="account_prefix">344</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_034" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="340"/>
+            <field name="account_prefix">338</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_035" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="350"/>
+            <field name="account_prefix">336</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_036" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="360"/>
+            <field name="account_prefix">333</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">06</field>
+        </record>
+        <record id="vn_cashflow_map_037" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="370"/>
+            <field name="account_prefix">811</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_038" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="380"/>
+            <field name="account_prefix">333</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_039" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="390"/>
+            <field name="account_prefix">338</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_040" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="400"/>
+            <field name="account_prefix">138</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_041" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="410"/>
+            <field name="account_prefix">141</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_042" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="420"/>
+            <field name="account_prefix">244</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_043" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="430"/>
+            <field name="account_prefix">344</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_044" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="440"/>
+            <field name="account_prefix">353</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_045" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="450"/>
+            <field name="account_prefix">356</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <!-- TT99 Appendix IV, B03-DN code 07: payments out of provisions (352) and out of the price stabilisation fund (357) -->
+        <record id="vn_cashflow_map_352_out" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="451"/>
+            <field name="account_prefix">352</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_357_out" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="452"/>
+            <field name="account_prefix">357</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_046" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="460"/>
+            <field name="account_prefix">336</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">07</field>
+        </record>
+        <record id="vn_cashflow_map_047" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="470"/>
+            <field name="account_prefix">211</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_048" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="480"/>
+            <field name="account_prefix">212</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_049" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="490"/>
+            <field name="account_prefix">213</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_050" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="500"/>
+            <field name="account_prefix">215</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_051" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="510"/>
+            <field name="account_prefix">217</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_052" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="520"/>
+            <field name="account_prefix">241</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">21</field>
+        </record>
+        <record id="vn_cashflow_map_053" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="530"/>
+            <field name="account_prefix">211</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_054" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="540"/>
+            <field name="account_prefix">212</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_055" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="550"/>
+            <field name="account_prefix">213</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_056" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="560"/>
+            <field name="account_prefix">215</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_057" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="570"/>
+            <field name="account_prefix">217</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_058" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="580"/>
+            <field name="account_prefix">241</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_059" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="590"/>
+            <field name="account_prefix">5117</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">22</field>
+        </record>
+        <record id="vn_cashflow_map_060" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="600"/>
+            <field name="account_prefix">1281</field>
+            <field name="exclude_prefixes">12811</field>
+            <field name="direction">out</field>
+            <field name="line_code">23</field>
+        </record>
+        <record id="vn_cashflow_map_061" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="610"/>
+            <field name="account_prefix">1282</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">23</field>
+        </record>
+        <record id="vn_cashflow_map_062" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="620"/>
+            <field name="account_prefix">1283</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">23</field>
+        </record>
+        <record id="vn_cashflow_map_063" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="630"/>
+            <field name="account_prefix">1288</field>
+            <field name="exclude_prefixes">12881</field>
+            <field name="direction">out</field>
+            <field name="line_code">23</field>
+        </record>
+        <record id="vn_cashflow_map_064" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="640"/>
+            <field name="account_prefix">1281</field>
+            <field name="exclude_prefixes">12811</field>
+            <field name="direction">in</field>
+            <field name="line_code">24</field>
+        </record>
+        <record id="vn_cashflow_map_065" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="650"/>
+            <field name="account_prefix">1282</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">24</field>
+        </record>
+        <record id="vn_cashflow_map_066" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="660"/>
+            <field name="account_prefix">1283</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">24</field>
+        </record>
+        <record id="vn_cashflow_map_067" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="670"/>
+            <field name="account_prefix">1288</field>
+            <field name="exclude_prefixes">12881</field>
+            <field name="direction">in</field>
+            <field name="line_code">24</field>
+        </record>
+        <record id="vn_cashflow_map_068" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="680"/>
+            <field name="account_prefix">221</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">25</field>
+        </record>
+        <record id="vn_cashflow_map_069" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="690"/>
+            <field name="account_prefix">222</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">25</field>
+        </record>
+        <record id="vn_cashflow_map_070" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="700"/>
+            <field name="account_prefix">2281</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">25</field>
+        </record>
+        <record id="vn_cashflow_map_071" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="710"/>
+            <field name="account_prefix">221</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">26</field>
+        </record>
+        <record id="vn_cashflow_map_072" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="720"/>
+            <field name="account_prefix">222</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">26</field>
+        </record>
+        <record id="vn_cashflow_map_073" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="730"/>
+            <field name="account_prefix">2281</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">26</field>
+        </record>
+        <record id="vn_cashflow_map_074" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="740"/>
+            <field name="account_prefix">515</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">27</field>
+        </record>
+        <record id="vn_cashflow_map_075" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="750"/>
+            <field name="account_prefix">1388</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">27</field>
+        </record>
+        <record id="vn_cashflow_map_076" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="760"/>
+            <field name="account_prefix">411</field>
+            <field name="exclude_prefixes">411121</field>
+            <field name="direction">in</field>
+            <field name="line_code">31</field>
+        </record>
+        <record id="vn_cashflow_map_077" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="770"/>
+            <field name="account_prefix">411</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">32</field>
+        </record>
+        <record id="vn_cashflow_map_078" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="780"/>
+            <field name="account_prefix">419</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">32</field>
+        </record>
+        <record id="vn_cashflow_map_079" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="790"/>
+            <field name="account_prefix">3411</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">33</field>
+        </record>
+        <record id="vn_cashflow_map_080" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="800"/>
+            <field name="account_prefix">343</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">33</field>
+        </record>
+        <record id="vn_cashflow_map_081" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="810"/>
+            <field name="account_prefix">411121</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">in</field>
+            <field name="line_code">33</field>
+        </record>
+        <record id="vn_cashflow_map_082" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="820"/>
+            <field name="account_prefix">3411</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">34</field>
+        </record>
+        <record id="vn_cashflow_map_083" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="830"/>
+            <field name="account_prefix">343</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">34</field>
+        </record>
+        <record id="vn_cashflow_map_084" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="840"/>
+            <field name="account_prefix">3412</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">35</field>
+        </record>
+        <record id="vn_cashflow_map_085" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="850"/>
+            <field name="account_prefix">332</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">36</field>
+        </record>
+        <record id="vn_cashflow_map_086" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="860"/>
+            <field name="account_prefix">421</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">out</field>
+            <field name="line_code">36</field>
+        </record>
+        <record id="vn_cashflow_map_087" model="ledgerline.vn.cashflow.map">
+            <field name="sequence" eval="870"/>
+            <field name="account_prefix">413</field>
+            <field name="exclude_prefixes"></field>
+            <field name="direction">both</field>
+            <field name="line_code">61</field>
+        </record>
+</odoo>

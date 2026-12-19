@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search view of the transactions: left pane of S-04 and S-06 -->
+    <record id="ledgerline_bank_statement_line_view_search" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.search.ledgerline</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Search transactions">
+                <field name="payment_ref" string="Label"
+                       filter_domain="['|', '|', '|', ('payment_ref', 'ilike', self), ('partner_name', 'ilike', self), ('partner_id.name', 'ilike', self), ('move_id.ref', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="amount" filter_domain="['|', ('amount', '=', self), ('amount', '=', -self)]"/>
+                <field name="statement_id"/>
+                <field name="journal_id" domain="[('type', 'in', ('bank', 'cash', 'credit'))]"/>
+                <filter name="to_reconcile" string="To reconcile"
+                        domain="[('is_reconciled', '=', False), ('move_id.review_state', 'not in', ('todo', 'anomaly'))]"/>
+                <filter name="suggested" string="Suggested"
+                        domain="[('is_reconciled', '=', False), ('ledgerline_suggestion_ids.confidence', 'in', ('high', 'medium'))]"/>
+                <filter name="to_review" string="To review"
+                        domain="[('move_id.review_state', 'in', ('todo', 'anomaly'))]"/>
+                <filter name="reconciled" string="Reconciled" domain="[('is_reconciled', '=', True)]"/>
+                <separator/>
+                <filter name="incoming" string="Incoming" domain="[('amount', '&gt;', 0)]"/>
+                <filter name="outgoing" string="Outgoing" domain="[('amount', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="no_statement" string="No statement" domain="[('statement_id', '=', False)]"/>
+                <filter name="invalid_statement" string="Invalid statement"
+                        domain="[('statement_id', '!=', False), '|', ('statement_id.is_valid', '=', False), ('statement_id.is_complete', '=', False)]"/>
+                <separator/>
+                <filter name="filter_date" date="date"/>
+                <group>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_by_statement" string="Statement" context="{'group_by': 'statement_id'}"/>
+                    <filter name="group_by_journal" string="Journal" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- S-06 Transactions list (multi-edit) -->
+    <record id="ledgerline_bank_statement_line_view_list" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.list.ledgerline</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Transactions" multi_edit="1" decoration-muted="is_reconciled" default_order="internal_index desc">
+                <header>
+                    <button name="action_ledgerline_reconcile" type="object" string="Reconcile" class="btn-primary"
+                            groups="account.group_account_basic"/>
+                    <button name="action_ledgerline_mark_review" type="object" string="Mark To Review"
+                            groups="account.group_account_basic"/>
+                    <button name="action_ledgerline_clear_review" type="object" string="Clear To Review"
+                            groups="account.group_account_basic"/>
+                </header>
+                <field name="is_reconciled" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="date" readonly="is_reconciled"/>
+                <field name="payment_ref"/>
+                <field name="partner_id" readonly="is_reconciled"/>
+                <field name="ref" string="Reference" optional="show"/>
+                <field name="amount" sum="Total" readonly="is_reconciled"/>
+                <field name="statement_id" optional="show" readonly="is_reconciled"/>
+                <field name="journal_id" optional="hide" readonly="is_reconciled"/>
+                <field name="ledgerline_match_state" string="Status" widget="badge"
+                       decoration-success="ledgerline_match_state == 'reconciled'"
+                       decoration-warning="ledgerline_match_state in ('to_review', 'partial')"
+                       decoration-info="ledgerline_match_state == 'suggested'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_bank_statement_line_view_form" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.form.ledgerline</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Transaction">
+                <header>
+                    <button name="action_ledgerline_reconcile" type="object" string="Reconcile" class="btn-primary"
+                            invisible="is_reconciled" groups="account.group_account_basic"/>
+                    <button name="action_ledgerline_undo" type="object" string="Undo reconciliation"
+                            invisible="not is_reconciled" groups="account.group_account_basic"
+                            confirm="The counterpart entries created by the reconciliation are removed. Continue?"/>
+                    <field name="ledgerline_match_state" widget="statusbar" statusbar_visible="to_reconcile,reconciled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ledgerline_open_move" type="object" class="oe_stat_button" icon="fa-book">
+                            <div class="o_stat_info"><span class="o_stat_text">Journal entry</span></div>
+                        </button>
+                    </div>
+                    <field name="is_reconciled" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="payment_ref" placeholder="e.g. Transfer from customer"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="partner_name" invisible="partner_id or not partner_name"/>
+                            <field name="account_number"/>
+                            <field name="ref" string="Reference"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="is_reconciled"/>
+                            <field name="journal_id" readonly="is_reconciled or id" domain="[('type', 'in', ('bank', 'cash', 'credit'))]"/>
+                            <field name="statement_id" readonly="is_reconciled"/>
+                            <field name="amount" readonly="is_reconciled"/>
+                            <field name="foreign_currency_id" groups="base.group_multi_currency" readonly="is_reconciled"/>
+                            <field name="amount_currency" groups="base.group_multi_currency"
+                                   invisible="not foreign_currency_id" readonly="is_reconciled"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Other info" name="other">
+                            <group>
+                                <field name="transaction_type"/>
+                                <field name="narration" string="Notes"/>
+                                <field name="ledgerline_import_key" groups="base.group_no_one"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ledgerline_bank_statement_line_action" model="ir.actions.act_window">
+        <field name="name">Transactions</field>
+        <field name="res_model">account.bank.statement.line</field>
+        <field name="path">ledgerline-bank-transactions</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('journal_id.type', 'in', ('bank', 'cash', 'credit'))]</field>
+        <field name="search_view_id" ref="ledgerline_bank_statement_line_view_search"/>
+        <field name="context">{'search_default_to_reconcile': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bank transactions</p>
+            <p>Import a statement or add transactions in Bank Reconciliation.</p>
+        </field>
+    </record>
+    <record id="ledgerline_bank_statement_line_action_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="ledgerline_bank_statement_line_view_list"/>
+        <field name="act_window_id" ref="ledgerline_bank_statement_line_action"/>
+    </record>
+    <record id="ledgerline_bank_statement_line_action_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="ledgerline_bank_statement_line_view_form"/>
+        <field name="act_window_id" ref="ledgerline_bank_statement_line_action"/>
+    </record>
+</odoo>

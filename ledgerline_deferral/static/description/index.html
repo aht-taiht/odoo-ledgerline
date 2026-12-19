@@ -1,0 +1,121 @@
+<!-- Ledgerline Deferrals - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Deferrals</h1>
+      <p class="lead" style="font-size:20px;">Prepaid expenses and deferred revenue spread over
+      the periods they cover, without a spreadsheet in between.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_deferred_expense.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Deferred Expense report"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>An annual insurance paid in January is not an expense of January. On Odoo Community the
+      deferral has to be tracked outside Odoo, and every month somebody copies a line from a
+      sheet into a journal entry, hoping the totals still match.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Put a start date and an end date on the bill or invoice line. When the document is
+      validated, Ledgerline moves the amount to your prepaid expense or deferred revenue
+      account and books one recognition entry per period.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>Defer on the line</h3>
+      <ul>
+        <li>A <b>Start Date</b> and an <b>End Date</b> on bill and invoice lines. The columns
+        appear once the feature is enabled in
+        <em>Settings &gt; Accounting &gt; Ledgerline &mdash; Deferrals</em>.</li>
+        <li>Days, months or full months; monthly, quarterly or yearly periods. The rounding
+        difference is absorbed by the last period.</li>
+        <li>The recognition entries keep the currency and the analytic distribution of the
+        invoice line, and carry no taxes.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/01_deferred_expense.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Deferred Expense report with totals"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Follow the balance</h3>
+      <ul>
+        <li>The <b>Deferred Expense</b> and <b>Deferred Revenue</b> reports show Total, Before,
+        Current period and Later, per account and per document.</li>
+        <li>A banner warns you when the posted entries no longer match the schedule.</li>
+        <li>The detail of a document opens the entries behind the figures.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Post the entries yourself</h3>
+      <ul>
+        <li>Future entries are created as drafts and posted by the standard Community cron
+        <em>Auto-post draft entries</em>, on their own date.</li>
+        <li>Manual mode lets you create one grouped period-end entry, and its first-day
+        reversal, from the report with <em>Generate entries</em>.</li>
+        <li>A credit note copies the dates of the original line and gets its own reverse
+        schedule; it never rewrites the schedule of the original document.</li>
+        <li>Resetting the document to draft, or cancelling it, removes, cancels or reverses the
+        deferral entries following the rules of Odoo for locked and hashed periods.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module and enable the columns in
+      <em>Settings &gt; Accounting &gt; Ledgerline &mdash; Deferrals</em>.</li>
+      <li>Set the start and end date on the bill or invoice line, and validate the document.</li>
+      <li>Ledgerline moves the line to the deferral account and creates the recognition
+      entries, one per period.</li>
+      <li>Review the result in the <em>Deferred Expense</em> and <em>Deferred Revenue</em>
+      reports.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The deferral report recomputes the schedule when it is opened. On a company with a
+      very large number of allocated lines the first opening takes noticeably longer than
+      usual; give it a moment before judging the result.</li>
+      <li>Future entries stay in draft until the standard <em>Auto-post draft entries</em> cron
+      of Odoo Community runs. Keep that cron enabled if you want the entries to be posted on
+      their date.</li>
+      <li>Do not install another deferral application in the same database: two schedules
+      would post the same amount twice.</li>
+      <li>Uninstalling the module removes the columns and the link between the documents and
+      the entries; the entries themselves stay valid journal entries and keep posting on their
+      date. Reset the documents that are still deferred before uninstalling.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes, it is built on the standard Odoo
+    Community accounting features.</p>
+    <p><b>Can I post the recognition entries myself?</b><br/>Yes, switch the module to manual
+    mode and generate one grouped entry per period from the report.</p>
+    <p><b>What happens when the document is cancelled?</b><br/>The deferral entries are removed,
+    cancelled or reversed, following the rules of Odoo for locked and hashed periods.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

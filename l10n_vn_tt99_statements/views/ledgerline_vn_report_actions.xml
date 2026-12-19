@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ledgerline_vn_report_action_b01" model="ir.actions.client">
+        <field name="name">B01-DN Statement of Financial Position</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-b01</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_statements.vn_report_b01')}"/>
+    </record>
+    <record id="ledgerline_vn_report_action_b02" model="ir.actions.client">
+        <field name="name">B02-DN Income Statement</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-b02</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_statements.vn_report_b02')}"/>
+    </record>
+    <record id="ledgerline_vn_report_action_b03" model="ir.actions.client">
+        <field name="name">B03-DN Cash Flow Statement</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-b03</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_statements.vn_report_b03d')}"/>
+    </record>
+    <record id="ledgerline_vn_report_action_b09" model="ir.actions.client">
+        <field name="name">B09-DN Notes to the Financial Statements</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-b09</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_statements.vn_report_b09')}"/>
+    </record>
+    <record id="ledgerline_vn_report_action_trial_balance" model="ir.actions.client">
+        <field name="name">Trial Balance by Account (VN)</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-trial-balance</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_statements.vn_report_trial_balance')}"/>
+    </record>
+</odoo>

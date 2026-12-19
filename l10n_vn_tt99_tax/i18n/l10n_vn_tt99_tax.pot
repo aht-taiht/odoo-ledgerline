@@ -1,0 +1,382 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_tax
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 11:03+0000\n"
+"PO-Revision-Date: 2026-12-18 11:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_cit.py:0
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_pit.py:0
+msgid ""
+"(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry "
+"of Finance)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_pit_summary_pit_01
+msgid "1. Personal income tax payable at the start of the period"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_01
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_01
+msgid "1. Revenue from sales and services (net of deductions)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_13
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_13
+msgid "10. Adjustments decreasing the taxable income (income exempt from tax)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_02
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_02
+msgid "2. Financial income"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_pit_summary_pit_02
+msgid "2. Withheld in the period (credit of 3335)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_03
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_03
+msgid "3. Other income"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_pit_summary_pit_03
+msgid "3. Paid to the State in the period (debit of 3335)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_05
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_05
+msgid "4. Cost of goods sold"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_pit_summary_pit_04
+msgid "4. Personal income tax payable at the end of the period"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_06
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_06
+msgid "5. Financial expenses"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_07
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_07
+msgid "6. Selling expenses"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_08
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_08
+msgid "7. General and administrative expenses"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_09
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_09
+msgid "8. Other expenses"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_12
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_12
+msgid "9. Adjustments increasing the taxable income (costs not deductible)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+msgid "A. Sales invoices"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_11
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_11
+msgid "Accounting profit (income - costs)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_cit_final_col_balance
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_col_balance
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_pit_summary_col_balance
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+msgid "B. Purchase invoices"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_tax.res_config_settings_view_form
+msgid ""
+"By default the rate follows the revenue of the previous year (Law 67/2025, "
+"article 10: 15% up to 3 billion dong, 17% up to 50 billion, 20% above). Set "
+"it yourself for a new company (expected revenue), a subsidiary or related "
+"company that is excluded, or an incentive rate."
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_tax.selection__res_company__ledgerline_vn_cit_rate_mode__revenue
+msgid "By the revenue of the previous year"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_cit.py:0
+msgid "CORPORATE INCOME TAX FINALIZATION"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_cit_final_col_code
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_col_code
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_pit_summary_col_code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model,name:l10n_vn_tt99_tax.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model,name:l10n_vn_tt99_tax.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report,name:l10n_vn_tt99_tax.vn_tax_cit_final
+#: model:ir.actions.client,name:l10n_vn_tt99_tax.vn_tax_action_cit_final
+#: model:ir.ui.menu,name:l10n_vn_tt99_tax.vn_tax_menu_cit_final
+msgid "Corporate Income Tax Finalization"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_16
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_16
+msgid "Corporate income tax computed"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_17
+msgid "Corporate income tax paid in the period (debit of 3334)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_18
+msgid "Corporate income tax payable (or overpaid)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_company__ledgerline_vn_cit_rate_mode
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_config_settings__ledgerline_vn_cit_rate_mode
+msgid "Corporate income tax rate"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_company__ledgerline_vn_cit_rate
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_config_settings__ledgerline_vn_cit_rate
+msgid "Corporate income tax rate (%)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_15
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_15
+msgid "Corporate income tax rate (by the revenue of the previous year)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_cit__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_pit__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_vat_listing__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_cit__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_pit__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_ledgerline_handler_vn_vat_listing__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_tax.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_date
+msgid "Invoice date"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_voucher
+msgid "Invoice number"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_count
+msgid "Invoices"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+msgid "LIST OF VAT INVOICES"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report,name:l10n_vn_tt99_tax.vn_tax_vat_listing
+#: model:ir.actions.client,name:l10n_vn_tt99_tax.vn_tax_action_vat_listing
+#: model:ir.ui.menu,name:l10n_vn_tt99_tax.vn_tax_menu_vat_listing
+msgid "List of VAT Invoices"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_pit.py:0
+msgid "PERSONAL INCOME TAX WITHHELD"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_cit.py:0
+msgid "PROVISIONAL CORPORATE INCOME TAX"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_partner
+msgid "Partner"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report,name:l10n_vn_tt99_tax.vn_tax_pit_summary
+#: model:ir.actions.client,name:l10n_vn_tt99_tax.vn_tax_action_pit_summary
+#: model:ir.ui.menu,name:l10n_vn_tt99_tax.vn_tax_menu_pit_summary
+msgid "Personal Income Tax Withheld"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report,name:l10n_vn_tt99_tax.vn_tax_cit_provisional
+#: model:ir.actions.client,name:l10n_vn_tt99_tax.vn_tax_action_cit_provisional
+#: model:ir.ui.menu,name:l10n_vn_tt99_tax.vn_tax_menu_cit_provisional
+msgid "Provisional Corporate Income Tax"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+msgid "Purchase invoices at %(rate)s%% VAT"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_tax.selection__res_company__ledgerline_vn_cit_rate_mode__fixed
+msgid "Rate set by the company"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+msgid "Sales invoices at %(rate)s%% VAT"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_vat
+msgid "Tax code"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_base
+msgid "Taxable amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_14
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_14
+msgid "Taxable income"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/models/res_company.py:0
+msgid "The corporate income tax rate is a percentage between 0 and 100."
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_10
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_10
+msgid "Total costs"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_final_cit_04
+#: model:account.report.line,name:l10n_vn_tt99_tax.vn_tax_cit_provisional_cit_04
+msgid "Total income"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#. odoo-python
+#: code:addons/l10n_vn_tt99_tax/handlers/vn_vat_listing.py:0
+#: model:account.report.column,name:l10n_vn_tt99_tax.vn_tax_vat_listing_col_tax
+msgid "VAT"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.module.module,summary:base.module_l10n_vn_tt99_tax
+msgid ""
+"VAT invoice listing, corporate income tax (provisional and final) and "
+"personal income tax withheld, from the ledger"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tt99_tax
+msgid "Vietnam - TT99 Tax Reports (Ledgerline)"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model,name:l10n_vn_tt99_tax.model_ledgerline_handler_vn_cit
+msgid "Vietnam Corporate Income Tax Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model,name:l10n_vn_tt99_tax.model_ledgerline_handler_vn_pit
+msgid "Vietnam Personal Income Tax Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_tax
+#: model:ir.model,name:l10n_vn_tt99_tax.model_ledgerline_handler_vn_vat_listing
+msgid "Vietnam VAT Invoice Listing Handler"
+msgstr ""

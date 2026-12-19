@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_vn_closing_wizard_user,closing wizard accountant,l10n_vn_tt99.closing.wizard,account.group_account_user,crud,
+access_vn_closing_wizard_line_user,closing wizard line accountant,l10n_vn_tt99.closing.wizard.line,account.group_account_user,crud,
+vn_closing_wizard_own_rule,closing wizard: own records,l10n_vn_tt99.closing.wizard,,crud,"[('create_uid', '=', user.id)]"
+vn_closing_wizard_line_own_rule,closing wizard line: own records,l10n_vn_tt99.closing.wizard.line,,crud,"[('create_uid', '=', user.id)]"
+access_vn_retained_transfer_wizard_user,retained transfer wizard accountant,l10n_vn_tt99.retained.transfer.wizard,account.group_account_user,crud,
+vn_retained_transfer_wizard_own_rule,retained transfer wizard: own records,l10n_vn_tt99.retained.transfer.wizard,,crud,"[('create_uid', '=', user.id)]"

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vn_ledger_stock" model="account.report">
+        <field name="name">Inventory Ledger by Product</field>
+        <field name="ledgerline_handler">ledgerline.handler.vn.stock</field>
+        <field name="availability_condition">coa</field>
+        <field name="chart_template">vn</field>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">never</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="column_ids">
+            <record id="vn_ledger_stock_col_date" model="account.report.column">
+                <field name="name">Date</field><field name="expression_label">date</field><field name="figure_type">date</field>
+            </record>
+            <record id="vn_ledger_stock_col_voucher" model="account.report.column">
+                <field name="name">Voucher</field><field name="expression_label">voucher</field><field name="figure_type">string</field>
+            </record>
+            <record id="vn_ledger_stock_col_label" model="account.report.column">
+                <field name="name">Description</field><field name="expression_label">label</field><field name="figure_type">string</field>
+            </record>
+            <record id="vn_ledger_stock_col_open_qty" model="account.report.column">
+                <field name="name">Opening quantity</field><field name="expression_label">open_qty</field><field name="figure_type">float</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_open_value" model="account.report.column">
+                <field name="name">Opening value</field><field name="expression_label">open_value</field><field name="figure_type">monetary</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_in_qty" model="account.report.column">
+                <field name="name">Received quantity</field><field name="expression_label">in_qty</field><field name="figure_type">float</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_in_value" model="account.report.column">
+                <field name="name">Received value</field><field name="expression_label">in_value</field><field name="figure_type">monetary</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_out_qty" model="account.report.column">
+                <field name="name">Issued quantity</field><field name="expression_label">out_qty</field><field name="figure_type">float</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_out_value" model="account.report.column">
+                <field name="name">Issued value</field><field name="expression_label">out_value</field><field name="figure_type">monetary</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_close_qty" model="account.report.column">
+                <field name="name">Closing quantity</field><field name="expression_label">close_qty</field><field name="figure_type">float</field><field name="blank_if_zero" eval="True"/>
+            </record>
+            <record id="vn_ledger_stock_col_close_value" model="account.report.column">
+                <field name="name">Closing value</field><field name="expression_label">close_value</field><field name="figure_type">monetary</field><field name="blank_if_zero" eval="True"/>
+            </record>
+        </field>
+    </record>
+
+    <record id="vn_ledger_action_stock" model="ir.actions.client">
+        <field name="name">Inventory Ledger by Product</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-stock</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_stock_ledgers.vn_ledger_stock')}"/>
+    </record>
+    <menuitem id="vn_ledger_menu_stock" action="vn_ledger_action_stock"
+              parent="l10n_vn_tt99_core.menu_tt99_so_ke_toan" sequence="140" groups="account.group_account_readonly"/>
+</odoo>

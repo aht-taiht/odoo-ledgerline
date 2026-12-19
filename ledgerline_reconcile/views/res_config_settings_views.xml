@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ledgerline.reconcile</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='analytic']" position="before">
+                <block title="Ledgerline — Bank Reconciliation" id="ledgerline_reconcile_settings"
+                       groups="account.group_account_manager">
+                    <setting id="ledgerline_automatch" company_dependent="1"
+                             help="Bank transactions of these journals are matched every night and after each import.">
+                        <field name="ledgerline_automatch_journal_ids" widget="many2many_tags"
+                               options="{'no_create': True}"/>
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_automatch_hour" class="col-lg-5 o_light_label"/>
+                                <field name="ledgerline_automatch_hour" widget="float_time" class="col-lg-2"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_automatch_batch_size" class="col-lg-5 o_light_label"/>
+                                <field name="ledgerline_automatch_batch_size" class="col-lg-2"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="%(account.action_account_reconcile_model)d" type="action"
+                                        string="Reconciliation Models" class="btn-link" icon="oi-arrow-right"/>
+                                <button name="%(ledgerline_reconcile.ledgerline_automatch_run_action)d" type="action"
+                                        string="Auto-match Runs" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

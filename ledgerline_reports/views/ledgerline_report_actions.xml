@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ledgerline_report_action_balance_sheet" model="ir.actions.client">
+        <field name="name">Balance Sheet</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-balance-sheet</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_balance_sheet')}"/>
+    </record>
+    <record id="ledgerline_report_action_profit_loss" model="ir.actions.client">
+        <field name="name">Profit and Loss</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-profit-loss</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_profit_loss')}"/>
+    </record>
+    <record id="ledgerline_report_action_cash_flow" model="ir.actions.client">
+        <field name="name">Cash Flow Statement</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-cash-flow</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_cash_flow')}"/>
+    </record>
+    <record id="ledgerline_report_action_general_ledger" model="ir.actions.client">
+        <field name="name">General Ledger</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-general-ledger</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_general_ledger')}"/>
+    </record>
+    <record id="ledgerline_report_action_trial_balance" model="ir.actions.client">
+        <field name="name">Trial Balance</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-trial-balance</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_trial_balance')}"/>
+    </record>
+    <record id="ledgerline_report_action_journal" model="ir.actions.client">
+        <field name="name">Journal Report</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-journal</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_journal')}"/>
+    </record>
+    <record id="ledgerline_report_action_partner_ledger" model="ir.actions.client">
+        <field name="name">Partner Ledger</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-partner-ledger</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_partner_ledger')}"/>
+    </record>
+    <record id="ledgerline_report_action_aged_receivable" model="ir.actions.client">
+        <field name="name">Aged Receivable</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-aged-receivable</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_aged_receivable')}"/>
+    </record>
+    <record id="ledgerline_report_action_aged_payable" model="ir.actions.client">
+        <field name="name">Aged Payable</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-aged-payable</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_aged_payable')}"/>
+    </record>
+    <record id="ledgerline_report_action_tax" model="ir.actions.client">
+        <field name="name">Tax Report</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-tax</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('account.generic_tax_report')}"/>
+    </record>
+    <record id="ledgerline_report_action_bank_reconciliation" model="ir.actions.client">
+        <field name="name">Bank Reconciliation Report</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-bank-reconciliation</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_reports.report_bank_reconciliation')}"/>
+    </record>
+</odoo>

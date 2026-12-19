@@ -1,0 +1,3448 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 00:27+0000\n"
+"PO-Revision-Date: 2026-11-21 00:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"%(count)s transactions imported into %(statement)s. Auto-match is running…"
+msgstr "Đã nhập %(count)s giao dịch vào %(statement)s. Đang tự động ghép…"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "%(item)s is already reconciled. Refresh the list of open items."
+msgstr "%(item)s đã được đối soát. Hãy làm mới danh sách khoản mở."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s %(start)s – %(end)s"
+msgstr "%(journal)s %(start)s – %(end)s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s statement"
+msgstr "Sao kê %(journal)s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s statement (%(kind)s)"
+msgstr "Sao kê %(journal)s (%(kind)s)"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "%(partner)s has no receivable or payable account."
+msgstr "%(partner)s chưa có tài khoản phải thu hoặc phải trả."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(size)s · %(rows)s rows"
+msgstr "%(size)s · %(rows)s dòng"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "%s items reconciled."
+msgstr "Đã đối soát %s khoản."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "+ Add a line"
+msgstr "+ Thêm dòng"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "<i class=\"fa fa-upload me-1\" aria-hidden=\"true\"/>Import"
+msgstr "<i class=\"fa fa-upload me-1\" aria-hidden=\"true\"/>Nhập"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "<span class=\"o_stat_text\">Journal entry</span>"
+msgstr "<span class=\"o_stat_text\">Bút toán</span>"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid ""
+"<span class=\"text-muted small align-self-center ms-2\">Nothing is written "
+"until you click Import.</span>"
+msgstr ""
+"<span class=\"text-muted small align-self-center ms-2\">Chưa ghi gì cho đến "
+"khi bạn bấm Nhập.</span>"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "<span>Reconcile</span>"
+msgstr "<span>Đối soát</span>"
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,description:base.module_ledgerline_reconcile
+msgid ""
+"================================\n"
+"Ledgerline Bank Reconciliation\n"
+"================================\n"
+"\n"
+"Bank reconciliation for Odoo 20 Community, built on the reconciliation engine Odoo already\n"
+"has (``reconcile()`` and *Undo reconciliation*): no reconciliation tables are written directly.\n"
+"\n"
+"Highlights\n"
+"==========\n"
+"\n"
+"* Invoicing › Bank › Reconcile: two-pane workspace. The best match is pre-selected; press\n"
+"  Enter to validate and move to the next transaction. Match open items, Post to account\n"
+"  (several lines, taxes, analytics), Receivable / Payable, Apply model.\n"
+"* Differences: write-off (with taxes), partial, keep open, early payment discount; exchange\n"
+"  differences are booked by Odoo. Entry preview before validating; Undo from the notification.\n"
+"* Auto-match every night, after each import and on demand: partner from bank account or name,\n"
+"  pending payments, invoice numbers in the label with matching-rule tolerances, automatic\n"
+"  reconciliation models; the rest is stored as a suggestion shown at once. Batches with a\n"
+"  savepoint per transaction, run log with errors.\n"
+"* Import CSV / Excel statements: encoding, delimiter, header row, date and number formats are\n"
+"  detected; column mapping saved per journal; duplicates skipped; running balance checked.\n"
+"  Drop a file on the bank card of the dashboard to start.\n"
+"* Statements and transactions lists, lock dates respected, keyboard shortcuts (``?``),\n"
+"  works on a phone.\n"
+"\n"
+"Access rights\n"
+"=============\n"
+"\n"
+"* Basic and Full Accounting users reconcile, import and run auto-match.\n"
+"* Read-only accountants see the workspace without the Validate button.\n"
+"* Accounting administrators configure auto-match (Settings › Ledgerline — Bank Reconciliation).\n"
+"\n"
+"Do not install together with another bank reconciliation app (both would rewrite the suspense\n"
+"items of bank transactions).\n"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "A"
+msgstr "A"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.constraint,message:ledgerline_reconcile.constraint_ledgerline_import_mapping_name_company_unique
+msgid "A mapping with this name already exists."
+msgstr "Đã có mẫu ánh xạ trùng tên."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "A running auto-match cannot be deleted. Wait until it finishes."
+msgstr ""
+"Không thể xoá lượt tự động ghép đang chạy. Hãy đợi lượt chạy kết thúc."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.constraint,message:ledgerline_reconcile.constraint_ledgerline_match_suggestion_st_line_unique
+msgid "A transaction has at most one suggestion."
+msgstr "Mỗi giao dịch có tối đa một đề xuất."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__account_warning
+msgid "Account Warning"
+msgstr "Cảnh báo tài khoản"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction
+msgid "Action Needed"
+msgstr "Cần xử lý"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__active
+msgid "Active"
+msgstr "Đang hiệu lực"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Add a tax"
+msgstr "Thêm thuế"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__import
+msgid "After import"
+msgstr "Sau khi nhập"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "All"
+msgstr "Tất cả"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Allocate"
+msgstr "Phân bổ"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Already used by '%(column)s'"
+msgstr "Đã dùng cho cột '%(column)s'"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Alt"
+msgstr "Alt"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__ambiguous_date
+msgid "Ambiguous Date"
+msgstr "Ngày mơ hồ"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Ambiguous: %(value)s could be %(d1)s or %(d2)s. Choose the format."
+msgstr "Mơ hồ: %(value)s có thể là %(d1)s hoặc %(d2)s. Hãy chọn định dạng."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__amount
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__amount
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__amount_difference
+msgid "Amount Difference"
+msgstr "Chênh lệch số tiền"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Amount differs"
+msgstr "Số tiền chênh lệch"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Amount differs by %(amount)s"
+msgstr "Số tiền chênh %(amount)s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Amount in currency"
+msgstr "Số tiền nguyên tệ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__amount_mode
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_mode
+msgid "Amounts"
+msgstr "Số tiền"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_company__ledgerline_automatch_time_budget
+msgid ""
+"An auto-match run stops at a batch boundary after this time and continues on"
+" the next run."
+msgstr ""
+"Sau thời gian này, lượt tự động ghép dừng ở ranh giới lô và chạy tiếp ở lượt"
+" sau."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "Phân bổ phân tích"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__analytic_precision
+msgid "Analytic Precision"
+msgstr "Độ chính xác phân tích"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Applied automatically"
+msgstr "Áp dụng tự động"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Applied automatically: last used for this journal on %(date)s"
+msgstr "Áp dụng tự động: dùng lần cuối cho sổ này ngày %(date)s"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Apply model"
+msgstr "Áp mẫu"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Apply model:"
+msgstr "Áp mẫu:"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_search
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số tệp đính kèm"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Attachments"
+msgstr "Tệp đính kèm"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_automatch
+msgid "Auto-match"
+msgstr "Tự động ghép"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match #%(id)s"
+msgstr "Tự động ghép #%(id)s"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_automatch_error
+msgid "Auto-match Error"
+msgstr "Lỗi tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_automatch_run
+msgid "Auto-match Run"
+msgstr "Lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_automatch_run_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_runs
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Auto-match Runs"
+msgstr "Lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__ledgerline_automatch_batch_size
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_batch_size
+msgid "Auto-match batch size"
+msgstr "Số giao dịch mỗi lô tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_automatch_error_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+msgid "Auto-match errors"
+msgstr "Lỗi tự động ghép"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match failed: %(reason)s"
+msgstr "Tự động ghép thất bại: %(reason)s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match is running…"
+msgstr "Đang tự động ghép…"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Auto-match is running… The list refreshes when it is done."
+msgstr "Đang tự động ghép… Danh sách sẽ tự làm mới khi xong."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_journal_ids
+msgid "Auto-match journals"
+msgstr "Sổ tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__run_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Auto-match run"
+msgstr "Lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Auto-match runs"
+msgstr "Lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_run_action
+msgid ""
+"Auto-match runs every night and after each import. You can also run it from "
+"Bank Reconciliation."
+msgstr ""
+"Tự động ghép chạy mỗi đêm và sau mỗi lần nhập. Bạn cũng có thể chạy từ màn "
+"hình Đối soát ngân hàng."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__ledgerline_automatch_time_budget
+msgid "Auto-match time budget (seconds)"
+msgstr "Thời gian tối đa mỗi lượt tự động ghép (giây)"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid ""
+"Auto-match: %(reconciled)s of %(total)s transactions reconciled, %(errors)s "
+"errors."
+msgstr ""
+"Tự động ghép: đã đối soát %(reconciled)s/%(total)s giao dịch, %(errors)s "
+"lỗi."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Back to the list"
+msgstr "Về danh sách"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__balance
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Balance"
+msgstr "Số dư"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_end
+msgid "Balance End"
+msgstr "Số dư cuối"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_message
+msgid "Balance Message"
+msgstr "Thông báo số dư"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_ok
+msgid "Balance Ok"
+msgstr "Số dư khớp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_start
+msgid "Balance Start"
+msgstr "Số dư đầu"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Balance of selection"
+msgstr "Số dư các dòng đã chọn"
+
+#. module: ledgerline_reconcile
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_bank
+msgid "Bank"
+msgstr "Ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_match_suggestion
+msgid "Bank Match Suggestion"
+msgstr "Đề xuất ghép ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.client,name:ledgerline_reconcile.ledgerline_bank_reconcile_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_config
+msgid "Bank Reconciliation"
+msgstr "Đối soát ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_bank_statement
+msgid "Bank Statement"
+msgstr "Sao kê ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_import_mapping
+msgid "Bank Statement Import Mapping"
+msgstr "Mẫu ánh xạ nhập sao kê"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Giao dịch ngân hàng"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Bank account"
+msgstr "Tài khoản ngân hàng"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Bank account number"
+msgstr "Số tài khoản ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,summary:base.module_ledgerline_reconcile
+msgid ""
+"Bank reconciliation for Odoo Community: keyboard-first workspace, auto-match"
+" in batches and CSV/Excel statement import"
+msgstr ""
+"Đối soát ngân hàng cho Odoo Community: màn hình thao tác bằng bàn phím, tự "
+"động ghép theo lô và nhập sao kê CSV/Excel"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid ""
+"Bank transactions of these journals are matched every night and after each "
+"import."
+msgstr ""
+"Giao dịch ngân hàng của các sổ này được tự động ghép mỗi đêm và sau mỗi lần "
+"nhập."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__blocking_message
+msgid "Blocking Message"
+msgstr "Thông báo chặn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Books the amount as an advance on the partner's account."
+msgstr "Ghi số tiền như khoản ứng trước trên tài khoản của đối tác."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "C"
+msgstr "C"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__file_kind__csv
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__file_kind__csv
+msgid "CSV"
+msgstr "CSV"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__can_import
+msgid "Can Import"
+msgstr "Có thể nhập"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__candidates_fingerprint
+msgid "Candidates Fingerprint"
+msgstr "Dấu vân tay ứng viên"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Change journal"
+msgstr "Đổi sổ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Checks"
+msgstr "Séc"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Choose a CSV or Excel file to import."
+msgstr "Hãy chọn tệp CSV hoặc Excel để nhập."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"Choose a partner to book the amount on its receivable or payable account."
+msgstr "Hãy chọn đối tác để ghi số tiền vào tài khoản phải thu hoặc phải trả."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Choose how to book the difference before validating."
+msgstr "Hãy chọn cách hạch toán chênh lệch trước khi xác nhận."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Choose how to book the difference."
+msgstr "Hãy chọn cách hạch toán chênh lệch."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the account that receives the write-off."
+msgstr "Hãy chọn tài khoản nhận khoản xóa nợ."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the account the balances are transferred to."
+msgstr "Hãy chọn tài khoản nhận số dư chuyển sang."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the date of the transfer entry."
+msgstr "Hãy chọn ngày của bút toán chuyển."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the date of the write-off entry."
+msgstr "Hãy chọn ngày của bút toán xóa nợ."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+msgid "Clear To Review"
+msgstr "Bỏ Cần xem lại"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Clear To review"
+msgstr "Bỏ Cần xem lại"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Close"
+msgstr "Đóng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__column_map
+msgid "Column Map"
+msgstr "Ánh xạ cột"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__name
+msgid "Column in file"
+msgstr "Cột trong tệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__column_map
+msgid "Column title in the file for each field, e.g. {\"date\": \"Date\"}."
+msgstr "Tiêu đề cột trong tệp cho từng trường, ví dụ {\"date\": \"Date\"}."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__column_summary
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__column_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "Columns"
+msgstr "Cột"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid ""
+"Columns <small class=\"text-muted fs-6\">Required: Date, Label, and Amount "
+"or Debit/Credit</small>"
+msgstr ""
+"Cột <small class=\"text-muted fs-6\">Bắt buộc: Ngày, Diễn giải và Số tiền "
+"hoặc Ghi nợ/Ghi có</small>"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid ""
+"Columns are updated when you import a file with this mapping\n"
+"                                and keep \"Update template\" checked."
+msgstr ""
+"Các cột được cập nhật khi bạn nhập tệp bằng mẫu này\n"
+"                                và giữ chọn \"Cập nhật mẫu\"."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__columns_mapped
+msgid "Columns mapped"
+msgstr "Số cột đã ánh xạ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__,
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__,
+msgid "Comma (,)"
+msgstr "Dấu phẩy (,)"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_res_company
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_statement_import__company_id
+msgid "Company related to this journal"
+msgstr "Công ty liên quan tới sổ nhật ký này"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__computed_at
+msgid "Computed At"
+msgstr "Tính lúc"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Computed ending"
+msgstr "Số dư cuối tính toán"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__confidence
+msgid "Confidence"
+msgstr "Độ tin cậy"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_res_config_settings
+msgid "Config Settings"
+msgstr "Thiết lập cấu hình"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Cr"
+msgstr "Có"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__create_uid
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__create_date
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Credit"
+msgstr "Có"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__credit_total
+msgid "Credit selected"
+msgstr "Tổng Có đã chọn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__company_currency_id
+msgid "Company currency"
+msgstr "Tiền tệ công ty"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__currency_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__currency_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__currency_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Currency"
+msgstr "Nguyên tệ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_reconcile_wizard__currency_id
+msgid ""
+"Currency of the amounts: the foreign currency when every item uses the same "
+"one, otherwise the company currency."
+msgstr ""
+"Tiền tệ của các số tiền: ngoại tệ khi mọi khoản cùng một ngoại tệ, ngược lại"
+" là tiền tệ công ty."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d-%m-%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d-%m-%y
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-YYYY"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d_%m_%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d_%m_%y
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d/%m/%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d/%m/%y
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_hour
+msgid "Daily auto-match at"
+msgstr "Giờ tự động ghép hằng ngày"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__date
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Date"
+msgstr "Ngày"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__date_format_confirmed
+msgid "Date Format Confirmed"
+msgstr "Đã xác nhận định dạng ngày"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__date_format
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__date_format
+msgid "Date format"
+msgstr "Định dạng ngày"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Debit"
+msgstr "Nợ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__amount_mode__debit_credit
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__amount_mode__debit_credit
+msgid "Debit and credit columns"
+msgstr "Cột ghi nợ và ghi có"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__debit_total
+msgid "Debit selected"
+msgstr "Tổng Nợ đã chọn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__decimal_separator
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__decimal_separator
+msgid "Decimal separator"
+msgstr "Dấu thập phân"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Delete transaction"
+msgstr "Xoá giao dịch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__delimiter
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__delimiter
+msgid "Delimiter"
+msgstr "Dấu phân cách"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Detected format"
+msgstr "Định dạng nhận diện"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__difference
+msgid "Difference"
+msgstr "Chênh lệch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__difference_balance
+msgid "Difference Balance"
+msgstr "Chênh lệch (tiền tệ công ty)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Difference of"
+msgstr "Chênh lệch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Discard"
+msgstr "Huỷ bỏ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_reconcile_model__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Do not import"
+msgstr "Không nhập"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__done
+msgid "Done"
+msgstr "Xong"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Dr"
+msgstr "Nợ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid ""
+"Drop a CSV or Excel file here, or choose a file. Up to 10 MB or 100,000 "
+"rows."
+msgstr ""
+"Thả tệp CSV hoặc Excel vào đây, hoặc chọn tệp. Tối đa 10 MB hoặc 100.000 "
+"dòng."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Due"
+msgstr "Đến hạn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_import_key
+msgid "Duplicate detection key of imported transactions."
+msgstr "Khoá phát hiện trùng của giao dịch đã nhập."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__duplicate
+msgid "Duplicate — skipped"
+msgstr "Trùng — bỏ qua"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_duplicate
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Duplicates skipped"
+msgstr "Bỏ qua do trùng"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Duration (min)"
+msgstr "Thời gian (phút)"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__duration
+msgid "Duration (s)"
+msgstr "Thời gian (giây)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Early payment discount"
+msgstr "Chiết khấu thanh toán sớm"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__encoding
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__encoding
+msgid "Encoding"
+msgstr "Bảng mã"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Ending (bank)"
+msgstr "Số dư cuối (ngân hàng)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Ending (computed)"
+msgstr "Số dư cuối (tính toán)"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Ending balance"
+msgstr "Số dư cuối"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Ending balance (bank)"
+msgstr "Số dư cuối (ngân hàng)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Enter"
+msgstr "Enter"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Entry"
+msgstr "Bút toán"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Entry preview"
+msgstr "Xem trước bút toán"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__error
+msgid "Error"
+msgstr "Lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__error_message
+msgid "Error Message"
+msgstr "Thông báo lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__error_ids
+msgid "Error details"
+msgstr "Chi tiết lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__error_count
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_error
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Errors"
+msgstr "Lỗi"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Esc"
+msgstr "Esc"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+msgid ""
+"Every receivable and payable item is reconciled. Open items appear here when"
+" an invoice or payment is not matched yet."
+msgstr ""
+"Mọi khoản phải thu và phải trả đã được đối soát. Khoản mở sẽ hiện ở đây khi "
+"hóa đơn hoặc khoản thanh toán chưa được ghép."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__file_kind__xlsx
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__file_kind__xlsx
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Exchange difference:"
+msgstr "Chênh lệch tỷ giá:"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__failed
+msgid "Failed"
+msgstr "Thất bại"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__failure_message
+msgid "Failure Message"
+msgstr "Thông báo lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_data
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "File"
+msgstr "Tệp"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_journal.py:0
+msgid "File Import (CSV/XLSX)"
+msgstr "Nhập tệp (CSV/XLSX)"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_info
+msgid "File Info"
+msgstr "Thông tin tệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_kind
+msgid "File Kind"
+msgstr "Loại tệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_name
+msgid "File Name"
+msgstr "Tên tệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__file_kind
+msgid "File type"
+msgstr "Loại tệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__finished_at
+msgid "Finished"
+msgstr "Kết thúc"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (đối tác)"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Global"
+msgstr "Toàn bộ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Guessed from column titles"
+msgstr "Đoán theo tiêu đề cột"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Hard lock"
+msgstr "Khoá cứng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__has_balance
+msgid "Has Balance"
+msgstr "Có số dư"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__header_row
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__header_row
+msgid "Header row"
+msgstr "Dòng tiêu đề"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__high
+msgid "High"
+msgstr "Cao"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "High confidence"
+msgstr "Độ tin cậy cao"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Hold Alt anywhere in Odoo to see the letters of every button."
+msgstr "Giữ Alt ở bất kỳ đâu trong Odoo để thấy phím tắt của mọi nút."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "How to book the difference"
+msgstr "Cách hạch toán chênh lệch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_move_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_reconcile_model__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu chọn, tin nhắn mới cần bạn chú ý."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu chọn, một số tin nhắn bị lỗi gửi."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__import
+msgid "Import"
+msgstr "Nhập"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Import %(count)s transactions"
+msgstr "Nhập %(count)s giao dịch"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Import 1 transaction"
+msgstr "Nhập 1 giao dịch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import
+msgid "Import Bank Statement"
+msgstr "Nhập sao kê ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import_column
+msgid "Import Bank Statement: Column"
+msgstr "Nhập sao kê ngân hàng: Cột"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import_line
+msgid "Import Bank Statement: Preview Row"
+msgstr "Nhập sao kê ngân hàng: Dòng xem trước"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__import_label
+msgid "Import Label"
+msgstr "Nhãn nút nhập"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_import_mapping_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_mappings
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "Import Mappings"
+msgstr "Mẫu ánh xạ nhập"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_import
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Import Statement"
+msgstr "Nhập sao kê"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "Import a CSV or Excel statement"
+msgstr "Nhập sao kê CSV hoặc Excel"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_line_action
+msgid "Import a statement or add transactions in Bank Reconciliation."
+msgstr "Hãy nhập sao kê hoặc thêm giao dịch trong Đối soát ngân hàng."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__field_name
+msgid "Import as"
+msgstr "Nhập thành"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_statement_import_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Import bank statement"
+msgstr "Nhập sao kê ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_import_mapping_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "Import mapping"
+msgstr "Mẫu ánh xạ nhập"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_list
+msgid "Import mappings"
+msgstr "Mẫu ánh xạ nhập"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_action
+msgid "Import your first bank statement"
+msgstr "Nhập sao kê ngân hàng đầu tiên"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Incoming"
+msgstr "Tiền vào"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__incomplete
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Incomplete"
+msgstr "Chưa đủ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__instructions
+msgid "Instructions"
+msgstr "Chỉ dẫn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__invalid
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Invalid"
+msgstr "Không hợp lệ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Invalid statement"
+msgstr "Sao kê không hợp lệ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__invert_sign
+msgid "Invert Sign"
+msgstr "Đảo dấu"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__invert_sign
+msgid "Invert sign"
+msgstr "Đảo dấu"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Invoice number found in label"
+msgstr "Số hoá đơn có trong diễn giải"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__is_balanced
+msgid "Is Balanced"
+msgstr "Đã cân"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_is_follower
+msgid "Is Follower"
+msgstr "Đang theo dõi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__is_single_account
+msgid "Is Single Account"
+msgstr "Cùng một tài khoản"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__move_line_ids
+msgid "Items"
+msgstr "Khoản mục"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"Items on different accounts cannot be reconciled directly. Use Transfer."
+msgstr ""
+"Các khoản khác tài khoản không đối soát trực tiếp được. Hãy dùng Chuyển sang"
+" tài khoản khác."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"Items on different accounts cannot be written off together. Use Transfer."
+msgstr ""
+"Các khoản khác tài khoản không xóa nợ chung được. Hãy dùng Chuyển sang tài "
+"khoản khác."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid ""
+"Items with this reference or amount · type a number, amount or partner to "
+"search every open item"
+msgstr ""
+"Khoản có cùng số tham chiếu hoặc số tiền · gõ số chứng từ, số tiền hoặc đối "
+"tác để tìm trong mọi khoản mở"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_journal
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__journal_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_search
+msgid "Journal"
+msgstr "Sổ nhật ký"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__currency_id
+msgid "Journal Currency"
+msgstr "Tiền tệ sổ nhật ký"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_move_line
+msgid "Journal Item"
+msgstr "Dòng bút toán"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__journal_ids
+msgid "Journals"
+msgstr "Sổ nhật ký"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Keep open"
+msgstr "Để mở"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Keep this date format"
+msgstr "Giữ định dạng ngày này"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__kind
+msgid "Kind"
+msgstr "Loại"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__payment_ref
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__label
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__label
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Label"
+msgstr "Diễn giải"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__last_st_line_id
+msgid "Last St Line"
+msgstr "Giao dịch cuối đã xử lý"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__write_uid
+msgid "Last Updated by"
+msgstr "Người cập nhật"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lúc"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__last_used_at
+msgid "Last used"
+msgstr "Dùng lần cuối"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_automatch_error_count
+msgid "Ledgerline Automatch Error Count"
+msgstr "Số lỗi tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,shortdesc:base.module_ledgerline_reconcile
+msgid "Ledgerline Bank Reconciliation"
+msgstr "Ledgerline Đối soát ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_import_key
+msgid "Ledgerline Import Key"
+msgstr "Khoá nhập Ledgerline"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Ledgerline — Bank Reconciliation"
+msgstr "Ledgerline — Đối soát ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_cleanup_ir_actions_server
+msgid "Ledgerline: clean up auto-match runs"
+msgstr "Ledgerline: dọn lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_ir_actions_server
+msgid "Ledgerline: nightly bank auto-match"
+msgstr "Ledgerline: tự động ghép ngân hàng hằng đêm"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_runner_ir_actions_server
+msgid "Ledgerline: run queued auto-match"
+msgstr "Ledgerline: chạy lượt tự động ghép đang chờ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Load another file"
+msgstr "Tải tệp khác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Load more"
+msgstr "Tải thêm"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Loading more…"
+msgstr "Đang tải thêm…"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Loading transactions…"
+msgstr "Đang tải giao dịch…"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Lock Dates"
+msgstr "Mốc khoá sổ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__lock_warning
+msgid "Lock Warning"
+msgstr "Cảnh báo khóa sổ"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "M"
+msgstr "M"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%m/%d/%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%m/%d/%y
+msgid "MM/DD/YYYY"
+msgstr "MM/DD/YYYY"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__manual
+msgid "Manual"
+msgstr "Thủ công"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__map
+msgid "Map & check"
+msgstr "Ánh xạ & kiểm tra"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_import_mapping.py:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Map a column to %(field)s to continue."
+msgstr "Hãy ánh xạ một cột cho %(field)s để tiếp tục."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Mapping"
+msgstr "Mẫu ánh xạ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_info
+msgid "Mapping Info"
+msgstr "Thông tin mẫu ánh xạ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_name
+msgid "Mapping Name"
+msgstr "Tên mẫu ánh xạ"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Mapping not applied"
+msgstr "Chưa áp mẫu ánh xạ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_import_mapping_action
+msgid ""
+"Mappings are saved when you import a statement, so the next file from the "
+"same bank imports in one click."
+msgstr ""
+"Mẫu ánh xạ được lưu khi bạn nhập sao kê, nên lần sau tệp của cùng ngân hàng "
+"nhập chỉ với một cú bấm."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Mark / clear To review"
+msgstr "Đánh dấu / bỏ Cần xem lại"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+msgid "Mark To Review"
+msgstr "Đánh dấu Cần xem lại"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Mark To review"
+msgstr "Đánh dấu Cần xem lại"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Match"
+msgstr "Khớp"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Match open items"
+msgstr "Ghép khoản mở"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__medium
+msgid "Medium"
+msgstr "Phương tiện"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Medium confidence"
+msgstr "Độ tin cậy trung bình"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__message
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__message
+msgid "Message"
+msgstr "Thông điệp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__mode
+msgid "Mode"
+msgstr "Cách xử lý"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Model: %s"
+msgstr "Mô hình: %s"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_in
+msgid "Money in"
+msgstr "Tiền vào"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Money in (credit column)"
+msgstr "Tiền vào (cột ghi có)"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Money in / out"
+msgstr "Tiền vào / ra"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_out
+msgid "Money out"
+msgstr "Tiền ra"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Money out (debit column)"
+msgstr "Tiền ra (cột ghi nợ)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "More actions"
+msgstr "Thao tác khác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Move"
+msgstr "Di chuyển"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid ""
+"Moves the balances to the target account with one entry, then reconciles."
+msgstr "Chuyển số dư sang tài khoản đích bằng một bút toán, rồi đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "N"
+msgstr "N"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__name
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Name"
+msgstr "Tên"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "New transaction"
+msgstr "Giao dịch mới"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_error_action
+msgid "No auto-match errors"
+msgstr "Không có lỗi tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_run_action
+msgid "No auto-match runs yet"
+msgstr "Chưa có lượt tự động ghép"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No bank journal yet."
+msgstr "Chưa có sổ ngân hàng."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_line_action
+msgid "No bank transactions"
+msgstr "Không có giao dịch ngân hàng"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+msgid "No open items"
+msgstr "Không có khoản mở"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No partner"
+msgstr "Chưa có đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No reconciliation model to apply by hand."
+msgstr "Không có mẫu đối soát áp thủ công."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_import_mapping_action
+msgid "No saved mappings"
+msgstr "Chưa có mẫu ánh xạ"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "No statement"
+msgstr "Chưa có sao kê"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__none
+msgid "No suggestion"
+msgstr "Không có đề xuất"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__confidence
+msgid ""
+"No suggestion: nothing found, kept so that opening the transaction needs no "
+"search."
+msgstr ""
+"Không có đề xuất: không tìm thấy gì, lưu lại để mở giao dịch không phải tìm "
+"lại."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Not this one"
+msgstr "Không phải"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Not this one (drop the suggestion)"
+msgstr "Không phải (bỏ đề xuất)"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Notes"
+msgstr "Ghi chú"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Nothing is left to reconcile on this transaction."
+msgstr "Giao dịch này không còn gì để đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Nothing left to reconcile in"
+msgstr "Không còn gì để đối soát trong"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Nothing to import."
+msgstr "Không có gì để nhập."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Number"
+msgstr "Số"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số hành động"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn lỗi gửi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_line_count
+msgid "Number of transactions"
+msgstr "Số giao dịch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Number, amount, label…"
+msgstr "Số chứng từ, số tiền, diễn giải…"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__number_example
+msgid "Numbers"
+msgstr "Định dạng số"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"Old Excel files (.xls) are not supported. Save the file as .xlsx or CSV."
+msgstr ""
+"Không hỗ trợ tệp Excel cũ (.xls). Hãy lưu tệp dưới dạng .xlsx hoặc CSV."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/res_config_settings.py:0
+msgid "Only administrators can change the time of the nightly auto-match."
+msgstr "Chỉ quản trị viên mới đổi được giờ tự động ghép hằng đêm."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Only posted journal items can be reconciled."
+msgstr "Chỉ đối soát được các dòng bút toán đã ghi sổ."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Only posted transactions can be reconciled."
+msgstr "Chỉ đối soát được giao dịch đã ghi sổ."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open amount"
+msgstr "Số còn mở"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Open amount (currency)"
+msgstr "Số còn mở (ngoại tệ)"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Open balance"
+msgstr "Số dư còn mở"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__kind__items
+msgid "Open items"
+msgstr "Khoản mở"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open journal entry"
+msgstr "Mở bút toán"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open statement"
+msgstr "Mở sao kê"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Open transactions with errors"
+msgstr "Mở các giao dịch bị lỗi"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Other accounts"
+msgstr "Tài khoản khác"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Other info"
+msgstr "Thông tin khác"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Outgoing"
+msgstr "Tiền ra"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Overdue"
+msgstr "Quá hạn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "P"
+msgstr "P"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__partial
+msgid "Partial"
+msgstr "Một phần"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__partial
+msgid "Partially matched"
+msgstr "Đã ghép một phần"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__partner_name
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Partner"
+msgstr "Đối tác"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__partner_warning
+msgid "Partner Warning"
+msgstr "Cảnh báo đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from a reconciliation model"
+msgstr "Tìm thấy đối tác theo mẫu đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from bank account"
+msgstr "Tìm thấy đối tác theo số tài khoản"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from name"
+msgstr "Tìm thấy đối tác theo tên"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Partner name"
+msgstr "Tên đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Partner:"
+msgstr "Đối tác:"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Payable"
+msgstr "Phải trả"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Payment reference found in label"
+msgstr "Tham chiếu thanh toán có trong diễn giải"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__period_label
+msgid "Period Label"
+msgstr "Nhãn kỳ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__|
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__|
+msgid "Pipe (|)"
+msgstr "Gạch đứng (|)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Post to account"
+msgstr "Hạch toán vào tài khoản"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Pre-selected below"
+msgstr "Đã chọn sẵn bên dưới"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_reconcile_model
+msgid ""
+"Preset to create journal entries during a invoices and payments matching"
+msgstr ""
+"Thiết lập trước để tạo bút toán trong quá trình khớp hóa đơn và thanh toán"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__line_ids
+msgid "Preview"
+msgstr "Xem trước"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Preview — first 20 rows"
+msgstr "Xem trước — 20 dòng đầu"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Previous / next transaction"
+msgstr "Giao dịch trước / sau"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__primary_label
+msgid "Primary Label"
+msgstr "Nhãn nút chính"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__processed_count
+msgid "Processed"
+msgstr "Đã xử lý"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__move_line_ids
+msgid "Proposed items"
+msgstr "Khoản đề xuất"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__partner_id
+msgid "Proposed partner"
+msgstr "Đối tác đề xuất"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Purchases"
+msgstr "Mua vào"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__queued
+msgid "Queued"
+msgstr "Đang chờ"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Quick filters"
+msgstr "Lọc nhanh"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "R"
+msgstr "R"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__ok
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_ok
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Ready to import"
+msgstr "Sẵn sàng nhập"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__reason_codes
+msgid "Reason Codes"
+msgstr "Mã lý do"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Receivable"
+msgstr "Phải thu"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Receivable / Payable"
+msgstr "Phải thu / Phải trả"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ledgerline_action_reconcile_items
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Reconcile"
+msgstr "Đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Reconcile %s items"
+msgstr "Đối soát %s khoản"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reconciliation
+msgid "Reconcile Items"
+msgstr "Đối soát công nợ"
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_reconcile_wizard
+msgid "Reconcile Journal Items"
+msgstr "Đối soát dòng bút toán"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Reconcile and write off"
+msgstr "Đối soát và xóa nợ"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Reconcile and write off %s"
+msgstr "Đối soát và xóa nợ %s"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Reconcile items"
+msgstr "Đối soát công nợ"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Reconcile partially"
+msgstr "Đối soát một phần"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__reconciled_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__reconciled
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Reconciled"
+msgstr "Đã đối chiếu"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciled — %(label)s with %(documents)s."
+msgstr "Đã đối soát — %(label)s với %(documents)s."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciled — %(label)s."
+msgstr "Đã đối soát — %(label)s."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Reconciled. Next: %(date)s, %(amount)s, %(label)s"
+msgstr "Đã đối soát. Tiếp theo: %(date)s, %(amount)s, %(label)s"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Reconciled. Nothing left to reconcile."
+msgstr "Đã đối soát. Không còn gì để đối soát."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid ""
+"Reconciles what matches and leaves the remaining amount open on the larger "
+"item."
+msgstr ""
+"Đối soát phần khớp và để phần còn lại mở trên khoản có giá trị lớn hơn."
+
+#. module: ledgerline_reconcile
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reco_models
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Reconciliation Models"
+msgstr "Mẫu đối chiếu"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__instructions
+msgid "Reconciliation instructions pre-selected in the workspace."
+msgstr "Chỉ dẫn đối soát được chọn sẵn trên màn hình đối soát."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__reco_model_id
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__kind__model
+msgid "Reconciliation model"
+msgstr "Mẫu đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciliation model matches"
+msgstr "Mẫu đối soát khớp"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_match_state
+msgid "Reconciliation status"
+msgstr "Trạng thái đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Reference"
+msgstr "Tham chiếu"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remember bank account"
+msgstr "Ghi nhớ tài khoản ngân hàng"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remove line"
+msgstr "Xoá dòng"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remove tax"
+msgstr "Bỏ thuế"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__resolved
+msgid "Resolved"
+msgstr "Đã xử lý"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__last_st_line_id
+msgid "Resume point when the run stopped at its time limit."
+msgstr "Điểm chạy tiếp khi lượt chạy dừng do hết thời gian."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__row_number
+msgid "Row"
+msgstr "Dòng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__header_row
+msgid "Row number of the column titles (1 = first row)."
+msgstr "Số thứ tự dòng tiêu đề cột (1 = dòng đầu)."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_total
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Rows read"
+msgstr "Số dòng đọc"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__skip_rows
+msgid "Rows to ignore after the column titles."
+msgstr "Số dòng bỏ qua sau dòng tiêu đề."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__skip_rows
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__skip_rows
+msgid "Rows to skip"
+msgstr "Số dòng bỏ qua"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__run_id
+msgid "Run"
+msgstr "Lượt chạy"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Run auto-match"
+msgstr "Chạy tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Run auto-match now"
+msgstr "Chạy tự động ghép ngay"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__running
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "Running"
+msgstr "Đang chạy"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Running balance"
+msgstr "Số dư luỹ kế"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Running balance breaks at row %(row)s"
+msgstr "Số dư luỹ kế bị gãy ở dòng %(row)s"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Sales"
+msgstr "Bán ra"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same amount"
+msgstr "Cùng số tiền"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same amount and partner"
+msgstr "Cùng số tiền và đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same partner"
+msgstr "Cùng đối tác"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__sample
+msgid "Sample values"
+msgstr "Giá trị mẫu"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Save"
+msgstr "Lưu"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__save_mapping
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Save as template for this journal"
+msgstr "Lưu làm mẫu cho sổ này"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__cron
+msgid "Scheduled"
+msgstr "Theo lịch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Search all partners"
+msgstr "Tìm mọi đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Search open items"
+msgstr "Tìm khoản mở"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Search statements"
+msgstr "Tìm sao kê"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Search transactions"
+msgstr "Tìm giao dịch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Searching…"
+msgstr "Đang tìm…"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Select / unselect the open item"
+msgstr "Chọn / bỏ chọn khoản mở"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Select a transaction."
+msgstr "Hãy chọn một giao dịch."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select at least two items to reconcile."
+msgstr "Hãy chọn ít nhất hai khoản để đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select items of a single company."
+msgstr "Hãy chọn các khoản của cùng một công ty."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Select open items or choose an account before validating."
+msgstr "Hãy chọn khoản mở hoặc chọn tài khoản trước khi xác nhận."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Select open items or choose an account."
+msgstr "Hãy chọn khoản mở hoặc chọn tài khoản."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select the items to reconcile."
+msgstr "Hãy chọn các khoản cần đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected"
+msgstr "Đã chọn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected ("
+msgstr "Đã chọn ("
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Selected items belong to different partners."
+msgstr "Các khoản đã chọn thuộc các đối tác khác nhau."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected transaction"
+msgstr "Giao dịch đang chọn"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__;
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__;
+msgid "Semicolon (;)"
+msgstr "Chấm phẩy (;)"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__sequence
+msgid "Sequence"
+msgstr "Số thứ tự"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Set %s as partner"
+msgstr "Đặt %s làm đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Set a partner on the transaction to keep the difference open."
+msgstr "Hãy đặt đối tác cho giao dịch để để mở phần chênh lệch."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__sheet_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__sheet_name
+msgid "Sheet"
+msgstr "Trang tính"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__sheet_names
+msgid "Sheet Names"
+msgstr "Tên các trang tính"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__show_issues_only
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Show only rows with issues"
+msgstr "Chỉ hiện dòng có vấn đề"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Show reconciled"
+msgstr "Hiện giao dịch đã đối soát"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__amount_mode__signed
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__amount_mode__signed
+msgid "Single amount column"
+msgstr "Một cột số tiền"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Single-key shortcuts (N, M, P, A, R, U, /, ?)"
+msgstr "Phím tắt một ký tự (N, M, P, A, R, U, /, ?)"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Size"
+msgstr "Dung lượng"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__skip_invalid
+msgid "Skip invalid rows"
+msgstr "Bỏ qua dòng lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__skipped
+msgid "Skipped"
+msgstr "Bỏ qua"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_skipped
+msgid "Skipped (zero amount)"
+msgstr "Bỏ qua (số tiền bằng 0)"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Some selected items are already reconciled."
+msgstr "Một số khoản đã chọn đã được đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid ""
+"Some selected items are on an account that does not allow reconciliation."
+msgstr "Một số khoản đã chọn thuộc tài khoản không cho phép đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"Someone else is reconciling this transaction right now. Try again in a "
+"moment."
+msgstr "Người khác đang đối soát giao dịch này. Hãy thử lại sau giây lát."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Sorted by best match"
+msgstr "Sắp theo độ khớp"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Space"
+msgstr "Phím cách"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__st_line_fingerprint
+msgid "St Line Fingerprint"
+msgstr "Dấu vân tay giao dịch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__started_at
+msgid "Started"
+msgstr "Bắt đầu"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__user_id
+msgid "Started by"
+msgstr "Người chạy"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Starting balance"
+msgstr "Số dư đầu"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__state
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__statement_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Statement"
+msgstr "Sao kê"
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_bank_statement_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_statements
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Statements"
+msgstr "Sao kê"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_status
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__status
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__status
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__suggested_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__suggested
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Suggested"
+msgstr "Được đề xuất"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Suggested · High"
+msgstr "Đề xuất · Cao"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Suggested · Medium"
+msgstr "Đề xuất · Trung bình"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_suggestion_ids
+msgid "Suggestions"
+msgstr "Đề xuất"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__
+msgid "Tab"
+msgstr "Tab"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__transfer_account_id
+msgid "Target account"
+msgstr "Tài khoản đích"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Tax"
+msgstr "Thuế"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Tax return"
+msgstr "Kê khai thuế"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__tax_ids
+msgid "Taxes"
+msgstr "Thuế"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Template name"
+msgstr "Tên mẫu"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The columns of this mapping are not in the file. Map the columns below."
+msgstr "Tệp không có các cột của mẫu này. Hãy ánh xạ cột bên dưới."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid ""
+"The counterpart entries created by the reconciliation are removed. Continue?"
+msgstr "Các dòng đối ứng tạo khi đối soát sẽ bị xoá. Tiếp tục?"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"The difference is larger than the last selected item. Unselect some items or"
+" choose another option."
+msgstr ""
+"Chênh lệch lớn hơn khoản chọn cuối cùng. Hãy bỏ chọn bớt khoản hoặc chọn "
+"cách khác."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The ending balance in the file (%(a)s) differs from starting balance + "
+"transactions (%(b)s). You can import, but the statement will be marked "
+"invalid."
+msgstr ""
+"Số dư cuối trong tệp (%(a)s) khác số dư đầu + giao dịch (%(b)s). Bạn vẫn "
+"nhập được, nhưng sao kê sẽ bị đánh dấu không hợp lệ."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file could not be read. Upload a CSV or Excel (XLSX) file."
+msgstr "Không đọc được tệp. Hãy tải lên tệp CSV hoặc Excel (XLSX)."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file could not be read: %(error)s"
+msgstr "Không đọc được tệp: %(error)s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file is empty."
+msgstr "Tệp trống."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The file is in %(cur_file)s but the journal uses %(cur_journal)s. Add an "
+"\"Amount in currency\" column or import into a %(cur_file)s journal."
+msgstr ""
+"Tệp dùng %(cur_file)s nhưng sổ dùng %(cur_journal)s. Hãy thêm cột \"Số tiền "
+"nguyên tệ\" hoặc nhập vào sổ %(cur_file)s."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "The journal entry of this transaction could not be updated."
+msgstr "Không cập nhật được bút toán của giao dịch này."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid ""
+"The model could not extract an amount from the label. Enter the amount."
+msgstr "Mẫu không lấy được số tiền từ diễn giải. Hãy nhập số tiền."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "The selected items already balance: nothing to write off."
+msgstr "Các khoản đã chọn đã cân: không có gì để xóa nợ."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "The target account does not allow reconciliation."
+msgstr "Tài khoản đích không cho phép đối soát."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_error__resolved
+msgid "The transaction has been reconciled since."
+msgstr "Giao dịch đã được đối soát sau đó."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"This date is on or before the %(lock)s lock date (%(lock_date)s). Choose a "
+"later date."
+msgstr ""
+"Ngày này nằm trong hoặc trước mốc khóa sổ %(lock)s (%(lock_date)s). Hãy chọn"
+" ngày sau đó."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"This file has more than 100,000 rows. Split it by date range and import each"
+" part."
+msgstr "Tệp có hơn 100.000 dòng. Hãy tách theo khoảng ngày và nhập từng phần."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"This file is larger than 10 MB. Split it by date range and import each part."
+msgstr "Tệp lớn hơn 10 MB. Hãy tách theo khoảng ngày và nhập từng phần."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "This list"
+msgstr "Danh sách này"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"This transaction belongs to a secured (hashed) journal entry and cannot be "
+"changed."
+msgstr ""
+"Giao dịch thuộc bút toán đã khoá bảo mật (hash) nên không thể thay đổi."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"This transaction is dated %(date)s, on or before the %(lock)s lock date "
+"(%(lock_date)s). Ask an accounting administrator for a lock exception."
+msgstr ""
+"Giao dịch ngày %(date)s, trước hoặc bằng ngày khoá %(lock)s (%(lock_date)s)."
+" Hãy nhờ quản trị kế toán cấp ngoại lệ khoá sổ."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "This transaction is not reconciled."
+msgstr "Giao dịch này chưa được đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "This transaction was reconciled by %(user)s at %(time)s."
+msgstr "Giao dịch đã được %(user)s đối soát lúc %(time)s."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__thousands_separator
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__thousands_separator
+msgid "Thousands separator"
+msgstr "Dấu phân cách hàng nghìn"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Time"
+msgstr "Thời gian"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_hour
+msgid ""
+"Time of the nightly auto-match run (same for every company of the database)."
+msgstr ""
+"Giờ chạy tự động ghép hằng đêm (chung cho mọi công ty trong cơ sở dữ liệu)."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_to_reconcile_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__to_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "To reconcile"
+msgstr "Cần đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__to_review
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "To review"
+msgstr "Cần xem lại"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Total"
+msgstr "Tổng cộng"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__st_line_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__st_line_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Transaction"
+msgstr "Giao dịch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__amount_difference
+msgid "Transaction amount minus the proposed items, in transaction currency."
+msgstr "Số tiền giao dịch trừ các khoản đề xuất, theo tiền tệ giao dịch."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Transaction type"
+msgstr "Loại giao dịch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_bank_statement_line_action
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__total_count
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_transactions
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Transactions"
+msgstr "Giao dịch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__st_line_ids_scope
+msgid "Transactions in scope"
+msgstr "Giao dịch trong phạm vi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_account_journal__ledgerline_automatch
+msgid ""
+"Transactions of this journal are matched automatically every night and after"
+" each import."
+msgstr "Giao dịch của sổ này được tự động ghép mỗi đêm và sau mỗi lần nhập."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_company__ledgerline_automatch_batch_size
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_batch_size
+msgid "Transactions processed per database transaction during auto-match."
+msgstr "Số giao dịch xử lý trong một transaction CSDL khi tự động ghép."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_error_action
+msgid ""
+"Transactions that auto-match could not process are listed here with the "
+"reason."
+msgstr ""
+"Các giao dịch tự động ghép không xử lý được được liệt kê ở đây kèm lý do."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Transactions to review are not reconciled automatically."
+msgstr "Giao dịch cần xem lại không được tự động đối soát."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Transactions with errors"
+msgstr "Giao dịch bị lỗi"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Transfer and reconcile"
+msgstr "Chuyển và đối soát"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__transfer
+msgid "Transfer to another account"
+msgstr "Chuyển sang tài khoản khác"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__trigger
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "Trigger"
+msgstr "Kích hoạt"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "U"
+msgstr "U"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__utf-8
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__utf-8
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__utf-8-sig
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__utf-8-sig
+msgid "UTF-8 with BOM"
+msgstr "UTF-8 có BOM"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Undo reconciliation"
+msgstr "Huỷ đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Undo the partial reconciliation before changing the partner."
+msgstr "Hãy huỷ đối soát một phần trước khi đổi đối tác."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Undo the reconciliation first."
+msgstr "Hãy huỷ đối soát trước."
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Unreconcile"
+msgstr "Hủy đối soát"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__upload
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Upload"
+msgstr "Tải lên"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_action
+msgid ""
+"Upload a CSV or Excel file from your bank, or create a statement by hand."
+msgstr "Tải lên tệp CSV hoặc Excel từ ngân hàng, hoặc tạo sao kê thủ công."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__invert_sign
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_statement_import__invert_sign
+msgid "Use when the bank shows money out as positive amounts."
+msgstr "Dùng khi ngân hàng ghi tiền ra là số dương."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__valid
+msgid "Valid"
+msgstr "Hợp lệ"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Validate"
+msgstr "Xác nhận"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Validate from a field"
+msgstr "Xác nhận khi đang ở ô nhập"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "View errors"
+msgstr "Xem lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__warning_message
+msgid "Warning Message"
+msgstr "Thông báo cảnh báo"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__cp1252
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__cp1252
+msgid "Windows-1252"
+msgstr "Windows-1252"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__cp1258
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__cp1258
+msgid "Windows-1258"
+msgstr "Windows-1258"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "With errors"
+msgstr "Có lỗi"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__wizard_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__wizard_id
+msgid "Wizard"
+msgstr "Công cụ"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Write off"
+msgstr "Xử lý chênh lệch"
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__write_off
+msgid "Write off the difference"
+msgstr "Xóa nợ phần chênh lệch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__account_id
+msgid "Write-off account"
+msgstr "Tài khoản xử lý chênh lệch"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Write-off: difference of %s"
+msgstr "Xóa nợ: chênh lệch %s"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Writing off to a receivable or payable account leaves an open item."
+msgstr "Xóa nợ vào tài khoản phải thu/phải trả sẽ để lại một khoản mở."
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%y-%m-%d
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%y-%m-%d
+msgid "YYYY-MM-DD"
+msgstr "YYYY-MM-DD"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "You can view the transactions but not reconcile them."
+msgstr "Bạn xem được giao dịch nhưng không đối soát được."
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "all"
+msgstr "tất cả"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "auto-match errors"
+msgstr "lỗi tự động ghép"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "e.g. Transfer from customer"
+msgstr "ví dụ: Chuyển khoản từ khách hàng"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "e.g. VCB 11/01 – 11/15"
+msgstr "ví dụ: VCB 01/11 – 15/11"
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "e.g. VCB statement (XLSX)"
+msgstr "ví dụ: Sao kê VCB (XLSX)"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "for the partner you choose"
+msgstr "cho đối tác bạn chọn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "for this partner ·"
+msgstr "của đối tác này ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "match ·"
+msgstr "ghép ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "matches"
+msgstr "matches"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "move ·"
+msgstr "di chuyển ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "on the partner's account"
+msgstr "vào tài khoản của đối tác"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "open"
+msgstr "open"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "open items"
+msgstr "khoản mở"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "post ·"
+msgstr "hạch toán ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "reconciled"
+msgstr "đã đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "search ·"
+msgstr "tìm ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to reconcile"
+msgstr "cần đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to reconcile ·"
+msgstr "cần đối soát ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to review ·"
+msgstr "cần xem lại ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "validate ·"
+msgstr "xác nhận ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "will be booked in"
+msgstr "sẽ được ghi vào"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "· due"
+msgstr "· hạn"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— book the extra"
+msgstr "— ghi phần thừa"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— how should it be booked?"
+msgstr "— hạch toán thế nào?"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— leave"
+msgstr "— để mở"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "← Transactions"
+msgstr "← Giao dịch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "★ Suggested match ·"
+msgstr "★ Đề xuất ghép ·"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✓ Balanced"
+msgstr "✓ Khớp"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✓ Reconciled"
+msgstr "✓ Đã đối soát"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✕ Differs by"
+msgstr "✕ Lệch"
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✕ Starting balance differs from the previous statement"
+msgstr "✕ Số dư đầu khác sao kê trước"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py
+msgid "You can only start an auto-match run for yourself."
+msgstr "Bạn chỉ có thể chạy đối soát tự động cho chính mình."
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py
+msgid "The user and the trigger of an auto-match run cannot be changed."
+msgstr "Không thể đổi người chạy và cách kích hoạt của một lượt đối soát tự động."

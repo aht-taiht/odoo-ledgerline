@@ -1,0 +1,102 @@
+// Part of Ledgerline. See LICENSE file for full copyright and licensing details.
+// S-04 layout only; colours come from the Odoo variables.
+.o_ledgerline_bank_reco {
+    > .o_content {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .o_ll_panes {
+        min-height: 0;
+    }
+    .o_ll_list_pane {
+        width: 40%;
+        min-width: 320px;
+        max-width: 560px;
+    }
+    .o_ll_row {
+        cursor: pointer;
+        &:hover {
+            background-color: $o-gray-100;
+        }
+        &.o_ll_row_selected {
+            background-color: mix($o-brand-primary, $o-view-background-color, 12%);
+            box-shadow: inset 3px 0 0 $o-brand-primary;
+        }
+        &.o_ll_row_done {
+            opacity: 0.6;
+        }
+    }
+    .o_ll_list:focus-visible,
+    .o_ll_candidate:focus-visible {
+        outline: 2px solid $o-brand-primary;
+        outline-offset: -2px;
+    }
+    .o_ll_label {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .o_ll_badge_brand {
+        background-color: mix($o-brand-primary, $o-view-background-color, 18%);
+        color: $o-brand-primary;
+    }
+    .o_ll_big_amount {
+        font-size: 1.5rem;
+    }
+    .o_ll_suggestion {
+        border-color: $o-brand-primary;
+        .card-header {
+            background-color: mix($o-brand-primary, $o-view-background-color, 10%);
+        }
+    }
+    .o_ll_candidate {
+        cursor: pointer;
+    }
+    .o_ll_picker {
+        min-width: 180px;
+    }
+    .o_ll_footer {
+        background-color: $o-view-background-color;
+    }
+    kbd {
+        font-size: 0.7rem;
+        padding: 0.05rem 0.3rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
+    }
+    // < 768px: list, then the transaction full screen (`04` §5.4.8)
+    @include media-breakpoint-down(md) {
+        .o_ll_list_pane {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+        }
+        .o_ll_detail_pane {
+            display: none !important;
+        }
+        .o_ll_sum_extra {
+            display: none;
+        }
+        &.o_ll_mobile_detail {
+            .o_ll_list_pane {
+                display: none !important;
+            }
+            .o_ll_detail_pane {
+                display: flex !important;
+            }
+        }
+        .o_ll_footer .btn {
+            min-height: 44px;
+        }
+        .o_ll_review_btn {
+            display: none;
+        }
+    }
+}

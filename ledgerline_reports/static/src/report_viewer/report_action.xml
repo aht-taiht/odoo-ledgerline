@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ledgerline_reports.ReportAction">
+        <div class="o_action o_ledgerline_report d-flex flex-column h-100"
+             t-att-class="'o_ll_' + this.state.density">
+            <ControlPanel>
+                <t t-set-slot="control-panel-buttons">
+                    <t t-foreach="this.report.header_actions or []" t-as="headerAction" t-key="headerAction.key">
+                        <button class="btn" t-att-class="headerAction.primary ? 'btn-primary' : 'btn-secondary'"
+                                t-on-click="() => this.runHeaderAction(headerAction.key)"
+                                t-out="headerAction.label"/>
+                    </t>
+                    <Dropdown t-if="this.payload">
+                        <button class="btn text-nowrap o_ll_export" data-hotkey="e"
+                                t-att-class="(this.report.header_actions or []).some(a => a.primary) ? 'btn-secondary' : 'btn-primary'">
+                            Export
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-set="info" t-value="this.exportInfo"/>
+                            <span class="dropdown-header" t-out="info.title"/>
+                            <DropdownItem onSelected="() => info.pdfAllowed and this.runExport('pdf')"
+                                          class="{'disabled text-muted': !info.pdfAllowed}"
+                                          attrs="{'aria-disabled': info.pdfAllowed ? 'false' : 'true'}">
+                                <div class="d-flex justify-content-between gap-4">
+                                    <span>PDF</span><span class="small text-muted" t-out="info.pdfText"/>
+                                </div>
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.runExport('xlsx')">
+                                <div class="d-flex justify-content-between gap-4">
+                                    <span>XLSX</span><span class="small text-muted" t-out="info.mode"/>
+                                </div>
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.runExport('csv')">
+                                <div class="d-flex justify-content-between gap-4">
+                                    <span>CSV</span><span class="small text-muted" t-out="info.mode"/>
+                                </div>
+                            </DropdownItem>
+                            <div class="dropdown-divider"/>
+                            <DropdownItem onSelected="() => this.openMyExports()">Go to My Exports</DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <button class="btn btn-secondary o_ll_copy_link" data-hotkey="l"
+                            t-on-click="() => this.copyLink()">
+                        <i class="oi me-1" data-icon="share" aria-hidden="true"/>Copy link
+                    </button>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <div t-if="this.report.search_bar or this.report.search_mode === 'server'"
+                         class="o_ll_search input-group" role="search">
+                        <span class="input-group-text bg-transparent border-end-0"><i class="oi" data-icon="search" aria-hidden="true"/></span>
+                        <input type="search" class="form-control border-start-0" t-ref="this.searchRef"
+                               t-att-value="this.state.searchInput"
+                               placeholder="Search accounts, partners, references…"
+                               aria-label="Search accounts, partners, entry numbers, labels and references"
+                               t-on-input="(ev) => this.onSearchInput(ev)"
+                               t-on-keydown="(ev) => this.onSearchKeydown(ev)"/>
+                        <span class="input-group-text bg-transparent text-muted small" aria-hidden="true"><kbd>/</kbd></span>
+                    </div>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-set="status" t-value="this.statusInfo"/>
+                    <div class="o_ll_status d-flex align-items-center gap-2 text-nowrap" role="status" aria-live="polite"
+                         t-att-title="status.title">
+                        <span t-if="status.cls === 'computing'" class="spinner-border spinner-border-sm text-muted" aria-hidden="true"/>
+                        <span t-else="" class="o_ll_dot" t-att-class="'o_ll_dot_' + status.cls" aria-hidden="true"/>
+                        <span t-out="status.text"/>
+                        <button t-if="status.cancel" class="btn btn-link btn-sm p-0" t-on-click="() => this.cancel()" title="Esc">Cancel</button>
+                        <button t-if="status.again" class="btn btn-link btn-sm p-0" t-on-click="() => this.refresh()">Compute again</button>
+                    </div>
+                    <button class="btn btn-secondary o_ll_refresh" data-hotkey="r" t-on-click="() => this.refresh()"
+                            title="Recompute without using saved figures">
+                        <i class="oi me-1" data-icon="refresh" aria-hidden="true"/>Refresh
+                    </button>
+                </t>
+            </ControlPanel>
+
+            <t t-if="this.payload" t-call="ledgerline_reports.ReportAction.Options"/>
+
+            <div class="o_ll_meta d-flex justify-content-between px-3 py-1 small text-muted">
+                <span t-if="this.payload" t-out="this.metaLine"/>
+                <span class="d-none d-md-inline">Press ? for keyboard shortcuts</span>
+            </div>
+
+            <t t-call="ledgerline_reports.ReportAction.Banners"/>
+
+            <div t-if="this.report.sections and this.report.sections.length" class="o_ll_sections px-3" role="tablist">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item" t-foreach="this.report.sections" t-as="section" t-key="section.id">
+                        <button class="nav-link" role="tab" t-att-class="{active: section.id === this.report.id}"
+                                t-att-aria-selected="section.id === this.report.id ? 'true' : 'false'"
+                                t-on-click="() => this.setOption({section_id: section.id})"
+                                t-out="section.name"/>
+                    </li>
+                </ul>
+            </div>
+
+            <t t-if="this.payload and this.isEmpty" t-call="ledgerline_reports.ReportAction.Empty"/>
+            <t t-else="" t-call="ledgerline_reports.ReportAction.Grid"/>
+
+            <div class="o_ll_footer d-none d-md-flex justify-content-between px-3 py-1 small text-muted border-top">
+                <span t-if="this.payload" t-out="this.footerCount"/>
+                <span>↑↓ move · →← unfold/fold · Enter see journal items · / search · ? shortcuts</span>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reports.ReportAction.Options">
+        <div class="o_ll_options d-flex flex-nowrap gap-2 px-3 py-2 border-bottom" role="toolbar" aria-label="Report options">
+            <Dropdown>
+                <button class="btn btn-secondary text-nowrap" data-hotkey="d"
+                        t-att-class="{'o_ll_mod': this.payload.options.period.preset !== this.report.default_preset}">
+                    <i class="oi me-1" data-icon="calendar_today" aria-hidden="true"/><t t-out="this.periodLabel"/>
+                    <t t-if="this.state.notApplied"> · not applied</t>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="this.periodPresets" t-as="preset" t-key="preset[0]">
+                        <DropdownItem onSelected="() => this.selectPreset(preset[0])"
+                                      class="{'selected': this.payload.options.period.preset === preset[0]}">
+                            <t t-out="preset[1]"/>
+                        </DropdownItem>
+                    </t>
+                    <div class="dropdown-divider"/>
+                    <div class="px-3 py-1 d-flex flex-column gap-1 o_ll_custom_period">
+                        <span class="small text-muted">Custom…</span>
+                        <div class="d-flex gap-1 align-items-center">
+                            <input t-if="this.payload.options.period.mode !== 'single'" type="date" class="form-control form-control-sm"
+                                   aria-label="From" t-att-value="this.payload.options.period.date_from"
+                                   t-on-change="(ev) => { this.state.customFrom = ev.target.value; }"/>
+                            <input type="date" class="form-control form-control-sm" aria-label="To"
+                                   t-att-value="this.payload.options.period.date_to"
+                                   t-on-change="(ev) => { this.state.customTo = ev.target.value; }"/>
+                            <button class="btn btn-sm btn-primary" t-on-click="() => this.applyCustomPeriod()">Apply</button>
+                        </div>
+                    </div>
+                </t>
+            </Dropdown>
+
+            <Dropdown t-if="this.filters.period_comparison">
+                <button class="btn btn-secondary text-nowrap"
+                        t-att-class="{'o_ll_mod': this.payload.options.comparison.mode !== 'none'}"
+                        t-out="this.comparisonLabel"/>
+                <t t-set-slot="content">
+                    <DropdownItem onSelected="() => this.selectComparison('none', 0)">None</DropdownItem>
+                    <DropdownItem onSelected="() => this.selectComparison('previous')">Previous period</DropdownItem>
+                    <DropdownItem onSelected="() => this.selectComparison('last_year')">Same period last year</DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <div class="px-3 py-1 d-flex align-items-center gap-2">
+                        <label class="small text-muted text-nowrap" for="ll_cmp_count">Number of periods</label>
+                        <input id="ll_cmp_count" type="number" min="1" max="12" class="form-control form-control-sm"
+                               t-att-value="this.payload.options.comparison.count or 1"
+                               t-on-change="(ev) => this.onComparisonCountChange(ev)"
+                               t-on-keydown="(ev) => this.onComparisonCountKeydown(ev)"/>
+                    </div>
+                </t>
+            </Dropdown>
+
+            <Dropdown t-if="this.filters.journals" onOpened="() => this.onJournalsOpened()">
+                <button class="btn btn-secondary text-nowrap"
+                        t-att-class="{'o_ll_mod': this.payload.options.journal_ids.length}"
+                        t-out="this.journalsLabel"/>
+                <t t-set-slot="content">
+                    <DropdownItem onSelected="() => this.clearJournals()">All journals</DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <t t-foreach="this.journals" t-as="journal" t-key="journal.id">
+                        <DropdownItem closingMode="'none'" onSelected="() => this.toggleJournal(journal.id)"
+                                      class="{'selected': this.isJournalSelected(journal.id)}">
+                            <i class="oi me-1 o_ll_check" t-att-data-icon="this.isJournalSelected(journal.id) ? 'check' : ''" aria-hidden="true"/>
+                            <t t-out="journal.name"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+
+            <Dropdown t-if="this.filters.show_draft or this.filters.unreconciled or (this.filters.hierarchy and this.filters.hierarchy !== 'never')">
+                <button class="btn btn-secondary text-nowrap"
+                        t-att-class="{'o_ll_mod': this.payload.options.include_draft or this.payload.options.unreconciled_only}">
+                    <t t-if="this.payload.options.include_draft">Includes draft entries</t>
+                    <t t-else="">Posted entries</t>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-if="this.filters.show_draft" closingMode="'none'" onSelected="() => this.toggleOption('include_draft')">
+                        <i class="oi me-1 o_ll_check" t-att-data-icon="this.payload.options.include_draft ? 'check' : ''" aria-hidden="true"/>Include draft entries
+                    </DropdownItem>
+                    <DropdownItem t-if="this.filters.unreconciled" closingMode="'none'" onSelected="() => this.toggleOption('unreconciled_only')">
+                        <i class="oi me-1 o_ll_check" t-att-data-icon="this.payload.options.unreconciled_only ? 'check' : ''" aria-hidden="true"/>Unreconciled only
+                    </DropdownItem>
+                    <DropdownItem t-if="this.filters.hierarchy and this.filters.hierarchy !== 'never'" closingMode="'none'" onSelected="() => this.toggleOption('hierarchy')">
+                        <i class="oi me-1 o_ll_check" t-att-data-icon="this.payload.options.hierarchy ? 'check' : ''" aria-hidden="true"/>Account hierarchy
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+
+            <Dropdown t-if="this.report.variants and this.report.variants.length">
+                <button class="btn btn-secondary text-nowrap">Variant</button>
+                <t t-set-slot="content">
+                    <t t-foreach="this.report.variants" t-as="variant" t-key="variant.id">
+                        <DropdownItem onSelected="() => this.setOption({variant_id: variant.id})"
+                                      class="{'selected': variant.id === this.report.id}">
+                            <t t-out="variant.name"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+
+            <t t-foreach="this.extraChoices" t-as="choice" t-key="choice.key">
+                <Dropdown>
+                    <button class="btn btn-secondary text-nowrap" t-out="choice.label"/>
+                    <t t-set-slot="content">
+                        <t t-foreach="choice.values" t-as="value" t-key="value[0]">
+                            <DropdownItem onSelected="() => this.selectExtra(choice.key, value[0])"
+                                          class="{'selected': value[0] === choice.current}">
+                                <t t-out="value[1]"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </t>
+
+            <span class="vr mx-1" aria-hidden="true"/>
+
+            <Dropdown>
+                <button class="btn btn-secondary text-nowrap"
+                        t-att-class="{'o_ll_mod': this.state.hideZero or this.state.rounding !== 'u'}">
+                    <i class="oi me-1" data-icon="tune" aria-hidden="true"/>View
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem closingMode="'none'" onSelected="() => this.setHideZero(!this.state.hideZero)">
+                        <i class="oi me-1 o_ll_check" t-att-data-icon="this.state.hideZero ? 'check' : ''" aria-hidden="true"/>Hide zero lines
+                    </DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <span class="dropdown-header">Rounding</span>
+                    <DropdownItem onSelected="() => this.setRounding('u')" class="{'selected': this.state.rounding === 'u'}">Units</DropdownItem>
+                    <DropdownItem onSelected="() => this.setRounding('k')" class="{'selected': this.state.rounding === 'k'}">Thousands</DropdownItem>
+                    <DropdownItem onSelected="() => this.setRounding('m')" class="{'selected': this.state.rounding === 'm'}">Millions</DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <DropdownItem onSelected="() => this.unfoldAll()">Unfold all</DropdownItem>
+                    <DropdownItem onSelected="() => this.foldAll()">Fold all</DropdownItem>
+                    <div class="dropdown-divider"/>
+                    <span class="dropdown-header">Density</span>
+                    <DropdownItem onSelected="() => this.setDensity('comfortable')" class="{'selected': this.state.density === 'comfortable'}">Comfortable</DropdownItem>
+                    <DropdownItem onSelected="() => this.setDensity('compact')" class="{'selected': this.state.density === 'compact'}">Compact</DropdownItem>
+                </t>
+            </Dropdown>
+
+            <button t-if="this.isModified" class="btn btn-link text-nowrap" t-on-click="() => this.resetOptions()">Reset options</button>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reports.ReportAction.Banners">
+        <div class="o_ll_banners px-3">
+            <div t-if="this.state.error" class="alert alert-danger d-flex justify-content-between align-items-center py-2 my-1" role="alert">
+                <span t-out="this.state.error"/>
+                <button class="btn btn-sm btn-secondary" t-on-click="() => this.refresh()">Retry</button>
+            </div>
+            <div t-if="this.ignoredMessage" class="alert alert-warning d-flex justify-content-between align-items-center py-2 my-1" role="status">
+                <span t-out="this.ignoredMessage"/>
+                <button class="btn btn-sm btn-link" t-on-click="() => { this.state.ignored = []; }">Dismiss</button>
+            </div>
+            <t t-foreach="(this.report.warnings or []).concat(this.payload?.warnings or [])" t-as="warning" t-key="warning_index">
+                <div class="alert py-2 my-1" t-att-class="warning.level === 'danger' ? 'alert-danger' : 'alert-warning'"
+                     t-att-role="warning.level === 'danger' ? 'alert' : 'status'" t-out="warning.message"/>
+            </t>
+            <div t-if="this.searchSummary" class="alert alert-info py-2 my-1" role="status">
+                <t t-out="this.searchSummary"/> Exports will contain matching lines only.
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reports.ReportAction.Empty">
+        <div class="o_ll_empty o_view_nocontent flex-grow-1 position-relative">
+            <div class="o_nocontent_help">
+                <t t-if="this.payload.options.search">
+                    <p class="o_view_nocontent_empty_folder" t-out="this.noMatchText"/>
+                    <p>Search looks at account codes and names, partners, entry numbers, labels and references.</p>
+                    <button class="btn btn-primary" t-on-click="() => this.clearSearch()">Clear search</button>
+                </t>
+                <t t-else="">
+                    <p class="o_view_nocontent_empty_folder" t-out="this.noDataText"/>
+                    <button t-if="this.filters.show_draft and !this.payload.options.include_draft" class="btn btn-secondary me-2"
+                            t-on-click="() => this.setOption({include_draft: true})">Include draft entries</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.selectPreset('previous_month')">Previous month</button>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reports.ReportAction.Grid">
+        <t t-set="win" t-value="this.windowRows"/>
+        <t t-set="cols" t-value="this.columns"/>
+        <t t-set="growthOn" t-value="this.growthIndexes"/>
+        <div class="o_ll_grid_wrapper flex-grow-1 position-relative mx-3 mb-2"
+             t-att-class="{'o_ll_updating': this.state.status === 'updating', 'o_ll_stale': this.state.cacheState === 'stale'}">
+            <div t-if="this.state.status === 'updating'" class="o_ll_progress" aria-hidden="true"/>
+            <div class="o_ll_grid" t-ref="this.gridRef" role="treegrid" tabindex="0"
+                 t-att-aria-label="this.report.name"
+                 t-att-aria-rowcount="this.ariaRowCount"
+                 t-att-aria-colcount="cols.length + 1 + (growthOn ? 1 : 0)"
+                 t-att-aria-busy="this.state.status === 'computing' or this.state.status === 'updating' ? 'true' : 'false'"
+                 t-att-aria-activedescendant="this.activeDescendant"
+                 t-att-style="'--ll-row-h:' + this.rowHeight + 'px; --ll-cols:' + cols.length + (growthOn ? 1 : 0)"
+                 t-on-keydown="(ev) => this.onGridKeydown(ev)"
+                 t-on-scroll="(ev) => this.onScroll(ev)">
+                <div class="o_ll_head" role="rowgroup">
+                    <div t-if="this.showGroupHeader" class="o_ll_row o_ll_grouphead" role="row" aria-rowindex="1">
+                        <div class="o_ll_cell o_ll_name" role="columnheader"/>
+                        <t t-foreach="this.columnGroups" t-as="cgroup" t-key="cgroup.key + '_' + cgroup_index">
+                            <div class="o_ll_cell o_ll_num text-center" role="columnheader"
+                                 t-att-style="'grid-column: span ' + cgroup.span" t-out="cgroup.label"/>
+                        </t>
+                        <div t-if="growthOn" class="o_ll_cell o_ll_num" role="columnheader"/>
+                    </div>
+                    <div class="o_ll_row o_ll_header" role="row" t-att-aria-rowindex="this.showGroupHeader ? 2 : 1">
+                        <div class="o_ll_cell o_ll_name" role="columnheader" t-out="this.report.name"/>
+                        <t t-foreach="cols" t-as="col" t-key="col.key">
+                            <div class="o_ll_cell" role="columnheader"
+                                 t-att-class="{
+                                    'o_ll_text': col.figure_type === 'string' or col.figure_type === 'date',
+                                    'o_ll_num': col.figure_type !== 'string' and col.figure_type !== 'date',
+                                    'o_ll_sortable': (col.expression_label === 'debit' or col.expression_label === 'credit') and this.hasDetailGroups,
+                                 }"
+                                 t-att-aria-sort="this.sortIndicator(col) ? 'descending' : 'none'"
+                                 t-att-title="(col.expression_label === 'debit' or col.expression_label === 'credit') and this.hasDetailGroups ? 'Sorts journal items by amount; click again for date order' : ''"
+                                 t-on-click="() => this.toggleDetailSort(col)">
+                                <t t-out="col.label"/> <t t-out="this.sortIndicator(col)"/>
+                            </div>
+                        </t>
+                        <div t-if="growthOn" class="o_ll_cell o_ll_num" role="columnheader">%</div>
+                    </div>
+                    <t t-set="sticky" t-value="this.stickyGroup"/>
+                    <div t-if="sticky" class="o_ll_row o_ll_sticky_group" aria-hidden="true">
+                        <t t-set="progress" t-value="this.groupProgress(sticky.node)"/>
+                        <div class="o_ll_cell o_ll_name d-flex align-items-center gap-2">
+                            <i class="oi" data-icon="arrow_drop_down" aria-hidden="true"/>
+                            <span class="fw-semibold text-truncate" t-out="sticky.node.name"/>
+                            <span class="small text-muted text-nowrap" t-out="progress.text"/>
+                            <span class="o_ll_mini_progress"><span t-att-style="'width:' + progress.percent + '%'"/></span>
+                            <button class="btn btn-link btn-sm p-0" t-on-click="() => this.goGroupEdge(sticky.node.id, 'first')">First</button>
+                            <button class="btn btn-link btn-sm p-0" t-on-click="() => this.goGroupEdge(sticky.node.id, 'last')">Last</button>
+                        </div>
+                        <t t-foreach="cols" t-as="col" t-key="'s' + col.key">
+                            <div class="o_ll_cell o_ll_num fw-semibold" t-out="this.formatValue(sticky.node.v[col_index], col)"/>
+                        </t>
+                        <div t-if="growthOn" class="o_ll_cell"/>
+                    </div>
+                </div>
+                <div class="o_ll_body" role="rowgroup">
+                    <t t-if="!this.payload">
+                        <t t-foreach="[0,1,2,3,4,5,6,7]" t-as="sk" t-key="sk">
+                            <div class="o_ll_row o_ll_skeleton" aria-hidden="true">
+                                <div class="o_ll_cell o_ll_name"><span class="o_ll_bone"/></div>
+                            </div>
+                        </t>
+                    </t>
+                    <div t-att-style="'height:' + win.top + 'px'" aria-hidden="true"/>
+                    <t t-foreach="win.rows" t-as="item" t-key="item.row.id">
+                        <t t-set="entry" t-value="item.row"/>
+                        <div class="o_ll_row" role="row"
+                             t-att-id="'ll-row-' + this.domId(entry.id)"
+                             t-att="this.rowAria(entry, item.index)"
+                             t-att-class="{
+                                'o_ll_focus': item.index === this.state.focusIndex,
+                                ['o_ll_' + (entry.type === 'line' ? entry.node.kind : entry.type)]: true,
+                                'o_ll_section': entry.type === 'line' and entry.node.hl === 0,
+                             }"
+                             t-on-click="() => this.onRowClick(entry, item.index)">
+                            <t t-call="ledgerline_reports.ReportAction.Row"/>
+                        </div>
+                    </t>
+                    <div t-att-style="'height:' + win.bottom + 'px'" aria-hidden="true"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reports.ReportAction.Row">
+        <t t-set="indent" t-value="'padding-left:' + (8 + 18 * ((entry.depth or 1) - 1)) + 'px'"/>
+        <t t-if="entry.type === 'line'">
+            <div class="o_ll_cell o_ll_name" role="gridcell" t-att-style="indent" t-att-title="entry.node.name">
+                <i t-if="entry.node.foldable" class="oi o_ll_caret" aria-hidden="true"
+                   t-att-data-icon="this.tree.unfolded.has(entry.id) ? 'arrow_drop_down' : 'arrow_right'"/>
+                <span t-else="" class="o_ll_caret" aria-hidden="true"/>
+                <span class="text-truncate">
+                    <t t-foreach="this.highlight(entry.node.name)" t-as="part" t-key="part_index">
+                        <mark t-if="part.mark" t-out="part.text"/><t t-else="" t-out="part.text"/>
+                    </t>
+                </span>
+                <span t-if="this.tree.group(entry.id).loading" class="spinner-border spinner-border-sm ms-2 text-muted" aria-hidden="true"/>
+                <span t-if="entry.node.all_v and this.payload.options.search" class="small text-muted ms-2 text-nowrap"
+                      t-out="this.allLinesText(entry.node)"/>
+                <Dropdown t-if="entry.node.actions and entry.node.actions.length">
+                    <button class="btn btn-link btn-sm p-0 ms-auto o_ll_row_menu" title="Line actions (Shift+F10)"
+                            t-on-click.stop="() => {}" aria-label="Line actions">⋮</button>
+                    <t t-set-slot="content">
+                        <t t-foreach="entry.node.actions" t-as="lineAction" t-key="lineAction.key">
+                            <DropdownItem onSelected="() => this.runLineAction(entry, lineAction.key)">
+                                <t t-out="lineAction.label"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </div>
+            <t t-foreach="cols" t-as="col" t-key="col.key">
+                <t t-set="flags" t-value="this.cellFlags(entry, col_index)"/>
+                <div class="o_ll_cell" role="gridcell"
+                     t-att-class="{
+                        'o_ll_num': col.figure_type !== 'string' and col.figure_type !== 'date',
+                        'o_ll_text': col.figure_type === 'string' or col.figure_type === 'date',
+                        'o_ll_audit': this.isAuditable(entry, col_index) or this.isExplainable(entry, col_index),
+                        'o_ll_editable': this.isEditable(entry, col_index),
+                        'o_ll_cellfocus': item.index === this.state.focusIndex and col_index === this.state.focusCol,
+                     }"
+                     t-att-title="flags ? flags.text : (this.isAuditable(entry, col_index) ? this.exactValue(entry.node.v[col_index]) || 'Click to see the journal items behind this figure' : '')"
+                     t-on-click="(ev) => this.onCellClick(ev, entry, item.index, col_index)"
+                     t-on-dblclick="() => this.isEditable(entry, col_index) and this.startEdit(entry, col_index)">
+                    <input t-if="this.state.editing and this.state.editing.id === entry.id and this.state.editing.col === col_index"
+                           class="form-control form-control-sm text-end o_ll_edit" t-att-value="this.state.editing.value"
+                           aria-label="Manual value" t-on-keydown="(ev) => this.onEditKeydown(ev)"
+                           t-on-blur="(ev) => this.saveEdit(ev.target.value)"/>
+                    <t t-elif="flags and flags.blocking">— <i class="oi text-warning" data-icon="warning" aria-hidden="true"/><span class="visually-hidden" t-out="flags.text"/></t>
+                    <t t-else="">
+                        <t t-out="this.cellText(entry, col, col_index)"/>
+                        <i t-if="flags" class="oi text-warning ms-1" data-icon="warning" aria-hidden="true"/>
+                    </t>
+                </div>
+            </t>
+            <t t-if="growthOn">
+                <t t-set="g" t-value="this.growthCell(entry)"/>
+                <div class="o_ll_cell o_ll_num" role="gridcell"
+                     t-att-class="g and g.direction > 0 ? 'text-success' : (g and g.direction &lt; 0 ? 'text-danger' : '')">
+                    <t t-if="g"><t t-if="g.direction > 0">▲ </t><t t-elif="g.direction &lt; 0">▼ </t><t t-out="g.text"/></t>
+                </div>
+            </t>
+        </t>
+        <t t-elif="entry.type === 'initial'">
+            <div class="o_ll_cell o_ll_name fst-italic text-muted" role="gridcell" t-att-style="indent">Initial balance</div>
+            <t t-foreach="cols" t-as="col" t-key="col.key">
+                <div class="o_ll_cell fst-italic text-muted" role="gridcell"
+                     t-att-class="col.figure_type === 'string' or col.figure_type === 'date' ? 'o_ll_text' : 'o_ll_num'"
+                     t-out="this.cellText(entry, col, col_index)"/>
+            </t>
+        </t>
+        <t t-elif="entry.type === 'detail'">
+            <div class="o_ll_cell o_ll_name" role="gridcell" t-att-style="indent">
+                <a href="#" class="text-truncate" t-on-click.prevent.stop="(ev) => this.openMove(entry.row, ev.ctrlKey or ev.metaKey)">
+                    <t t-foreach="this.highlight(entry.row.m and entry.row.m.move_name)" t-as="part" t-key="part_index">
+                        <mark t-if="part.mark" t-out="part.text"/><t t-else="" t-out="part.text"/>
+                    </t>
+                </a>
+            </div>
+            <t t-foreach="cols" t-as="col" t-key="col.key">
+                <div class="o_ll_cell" role="gridcell"
+                     t-att-class="{
+                        'o_ll_num': col.figure_type !== 'string' and col.figure_type !== 'date',
+                        'o_ll_text': col.figure_type === 'string' or col.figure_type === 'date',
+                        'o_ll_cellfocus': item.index === this.state.focusIndex and col_index === this.state.focusCol,
+                     }"
+                     t-att-title="col.expression_label === 'balance' and (entry.row.rb === null or entry.row.rb === undefined) ? 'Running balance is shown in date order only, without search' : ''">
+                    <t t-if="col.figure_type === 'string'">
+                        <t t-foreach="this.highlight(this.cellText(entry, col, col_index))" t-as="part" t-key="part_index">
+                            <mark t-if="part.mark" t-out="part.text"/><t t-else="" t-out="part.text"/>
+                        </t>
+                    </t>
+                    <t t-else="" t-out="this.cellText(entry, col, col_index)"/>
+                </div>
+            </t>
+        </t>
+        <t t-elif="entry.type === 'gap'">
+            <div class="o_ll_cell o_ll_name o_ll_gapcell" role="gridcell" t-att-style="indent">
+                <span class="text-muted me-2" t-out="this.gapText(entry)"/>
+                <button class="btn btn-link btn-sm p-0" t-on-click.stop="() => this.onGapClick(entry)">Continue from here ↓</button>
+            </div>
+        </t>
+        <t t-elif="entry.type === 'gapfill'">
+            <div class="o_ll_cell o_ll_name o_ll_gapfill" role="gridcell" aria-hidden="true"/>
+        </t>
+        <t t-elif="entry.type === 'loader'">
+            <div class="o_ll_cell o_ll_name" role="gridcell" t-att-style="indent">
+                <span class="o_ll_bone me-2" aria-hidden="true"/>
+                <span class="small text-muted" t-out="this.loaderText(entry)"/>
+                <button t-if="this.tree.group(entry.groupId).error" class="btn btn-link btn-sm p-0 ms-2"
+                        t-on-click.stop="() => { this.tree.group(entry.groupId).error = false; this.loadVisibleLoaders(); }">Retry</button>
+            </div>
+        </t>
+    </t>
+
+</templates>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ledgerline_reconcile.RecordPicker">
+        <div class="o_ll_picker" t-att-aria-label="this.props.ariaLabel">
+            <AutoComplete value="this.displayValue" sources="this.sources" placeholder="this.props.placeholder"
+                          id="this.props.id" autoSelect="true" title="this.props.ariaLabel"/>
+        </div>
+    </t>
+</templates>

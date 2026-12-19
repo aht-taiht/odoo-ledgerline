@@ -1,0 +1,1243 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ledgerline_deferral
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 03:03+0000\n"
+"PO-Revision-Date: 2026-12-03 03:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "%(count)s deferral entries created, from %(first)s to %(last)s."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,description:base.module_ledgerline_deferral
+msgid ""
+"====================\n"
+"Ledgerline Deferrals\n"
+"====================\n"
+"\n"
+"Spread prepaid expenses and deferred revenue over the periods they cover, in\n"
+"Odoo 20 Community.\n"
+"\n"
+"What it does\n"
+"============\n"
+"\n"
+"* Add a **Start Date** and **End Date** on bill or invoice lines (the columns\n"
+"  appear once *Settings › Accounting › Ledgerline — Deferrals* is enabled).\n"
+"* On validation, Ledgerline creates one deferral entry that moves the line to\n"
+"  the prepaid expense or deferred revenue account, plus one recognition entry\n"
+"  per period. Future entries are left as drafts that Community posts on their\n"
+"  date (the standard *Auto-post draft entries* cron).\n"
+"* Days, Months and Full months computations, monthly, quarterly or yearly\n"
+"  periods, with the rounding absorbed by the last period.\n"
+"* Reset the document to draft (or cancel it) and the deferral entries are\n"
+"  removed, cancelled or reversed following the Community rules for locked and\n"
+"  hashed periods.\n"
+"* A credit note copies the dates of the original line and gets its own reverse\n"
+"  schedule; it never rewrites the schedule of the original document.\n"
+"* **Deferred Expense** and **Deferred Revenue** reports show Total, Before,\n"
+"  Current period and Later per account and document, with a banner when the\n"
+"  entries differ from the schedule.\n"
+"* Manual mode: generate one grouped period-end entry (and its first-day\n"
+"  reversal) from the report with **Generate entries**.\n"
+"\n"
+"Notes\n"
+"=====\n"
+"\n"
+"* Deferral entries are normal journal entries in the company currency. They\n"
+"  carry no taxes and keep the analytic distribution of the invoice line.\n"
+"* Background generation runs as OdooBot through the\n"
+"  *Ledgerline: generate deferral entries* cron. Keep the Community\n"
+"  *Auto-post draft entries* cron enabled if you want future recognition\n"
+"  entries to be posted automatically on their date.\n"
+"* Do not install another deferral application in the same database: two\n"
+"  schedules would post twice.\n"
+"* Uninstalling removes the columns and the link between documents and entries;\n"
+"  the entries themselves remain valid journal entries and continue to post on\n"
+"  their date. Reset documents that are still deferred before uninstalling.\n"
+"\n"
+"License: LGPL-3.\n"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.constraint,message:ledgerline_deferral.constraint_ledgerline_deferral_batch_active_unique
+msgid ""
+"A period-end deferral entry already exists for this date. Replace it from "
+"the report."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__account_id
+msgid "Account"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__state__active
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Active"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_move_action
+msgid ""
+"Add a start and end date on invoice lines to spread their amount over "
+"several periods."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_move_ids
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_move_ids
+msgid "All Deferral Entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__amount_total
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__amount_total
+msgid "Amount Total"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+msgid ""
+"An active period-end deferral entry cannot be deleted. Replace it from the "
+"report."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid ""
+"An entry already exists for %(date)s. Tick 'Replace the existing entry' to "
+"replace it."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "An entry already exists for this date."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__analytic_distribution
+msgid "Analytic Distribution"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_before
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_before
+msgid "Before"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_res_company
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__company_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__create_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__create_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Credit"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__currency_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__currency_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_current
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_current
+msgid "Current period"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__date
+msgid "Date"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__date_from
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__day
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__day
+msgid "Days"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Debit"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__origin
+msgid "Deferral"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__deferral_account_id
+msgid "Deferral Account"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_move_action
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_move_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_move_count
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_entries
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral Entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_role
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_role
+msgid "Deferral Type"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Deferral at %(date)s"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral entries are being generated."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral entries could not be generated. See the message below."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral entries could not be generated: %(error)s"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Deferral entries differ from the schedule by %(amount)s. An entry was "
+"probably changed manually."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Deferral entries for %(document)s are being generated in the background."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Deferral entries removed: %(deleted)s deleted, %(cancelled)s cancelled, "
+"%(reversed)s reversed."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_account_invoice_filter_ledgerline_deferral
+msgid "Deferral failed"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_kind
+msgid "Deferral kind derived from the account type."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral of %(document)s"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral of %(document)s (%(index)s/%(count)s)"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__unwind
+msgid "Deferral reversal"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__group_ledgerline_deferral
+msgid "Deferrals"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_account_invoice_filter_ledgerline_deferral
+msgid "Deferred"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_origin_move_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_origin_move_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferred Document"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:account.report,name:ledgerline_deferral.report_deferred_expense
+#: model:ir.actions.client,name:ledgerline_deferral.ledgerline_report_action_deferred_expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move_line__ledgerline_deferral_kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_generate_wizard__kind__expense
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_expense
+msgid "Deferred Expense"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred_expense
+msgid "Deferred Expense Handler"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred Expense report"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred
+msgid "Deferred Report Handler"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:account.report,name:ledgerline_deferral.report_deferred_revenue
+#: model:ir.actions.client,name:ledgerline_deferral.ledgerline_report_action_deferred_revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move_line__ledgerline_deferral_kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_generate_wizard__kind__revenue
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_revenue
+msgid "Deferred Revenue"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred_revenue
+msgid "Deferred Revenue Handler"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred Revenue report"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_source_line_id
+msgid "Deferred Source Line"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Deferred expense"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_account_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_account_id
+msgid "Deferred expense account"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_journal_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_journal_id
+msgid "Deferred expense journal"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+msgid "Deferred expenses"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred expenses:"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Deferred lines"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Deferred revenue"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_account_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_account_id
+msgid "Deferred revenue account"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_journal_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_journal_id
+msgid "Deferred revenue journal"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred revenue:"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_expense__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_revenue__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Documents changed since the entry of %(date)s (difference %(amount)s). "
+"Generate again to replace it."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "End"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_end_date
+msgid "End Date"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_form
+msgid "Entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid "Entries cannot be dated on %(date)s: %(locks)s."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Entries cannot be posted in a locked period."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__date
+msgid "Entry date"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__existing_batch_id
+msgid "Existing entry"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_method
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_method
+msgid "Expense computation"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_periodicity
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_periodicity
+msgid "Expense period"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_start_date
+msgid ""
+"First day covered by this line. Set an end date to spread the amount over "
+"the periods in between."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Fix the deferral of %(document)s"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__full_months
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__full_months
+msgid "Full months"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_future_posting
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_future_posting
+msgid "Future deferral entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Future entries:"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_generate_wizard
+msgid "Generate Period-end Deferral Entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_mode
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_mode
+msgid "Generate deferred expenses"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_mode
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_mode
+msgid "Generate deferred revenue"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Generate entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_generate_wizard_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Generate period-end entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__generated
+msgid "Generated"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_chart_template__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_expense__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_revenue__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_source_line_id
+msgid "Invoice line whose schedule produced this deferral entry line."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_origin_move_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move__ledgerline_deferral_origin_move_id
+msgid "Invoice or bill whose schedule produced this deferral entry."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Journal items"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_journal_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_journal_id
+msgid ""
+"Journal of the entries that move bill lines to the deferred expense account."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_journal_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_journal_id
+msgid ""
+"Journal of the entries that move invoice lines to the deferred revenue "
+"account."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__kind
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Label"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__write_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__write_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_end_date
+msgid "Last day covered by this line."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_later
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_later
+msgid "Later"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_batch_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_batch_id
+msgid "Ledgerline Deferral Batch"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_kind
+msgid "Ledgerline Deferral Kind"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_state
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_state
+msgid "Ledgerline Deferral State"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,shortdesc:base.module_ledgerline_deferral
+msgid "Ledgerline Deferrals"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Ledgerline — Deferrals"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.actions.server,name:ledgerline_deferral.ir_cron_ledgerline_deferral_generate_ir_actions_server
+msgid "Ledgerline: generate deferral entries"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Line '%(line)s' has deferral dates but its account %(account)s is not an "
+"income or expense account."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Line '%(line)s' was not deferred: its whole period falls in the invoice "
+"period."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Lines"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__lock_message
+msgid "Lock Message"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid ""
+"Manual mode posts one grouped entry per period from the Deferred Expense "
+"report."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid ""
+"Manual mode posts one grouped entry per period from the Deferred Revenue "
+"report."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_mode__manual
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_mode__manual
+msgid "Manually, from the report"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Month"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__month
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__month
+msgid "Monthly"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__month
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__month
+msgid "Months"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__move_id
+msgid "Move"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__move_data
+msgid "Move Data"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__name
+msgid "Name"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_move_action
+msgid "No deferral entries yet"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "No deferred lines to post for this date."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "No deferred lines to post for this period."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_batch_action
+msgid "No period-end deferral entry yet"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_mode__on_validation
+msgid "On bill validation"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_mode__on_validation
+msgid "On invoice validation"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Only an Accounting Administrator can generate period-end entries."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_batch_action
+msgid "Open Deferred Expense or Deferred Revenue and use Generate entries."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Overdue drafts"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Partner"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_batch
+msgid "Period-end Deferral Entry"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_generate_wizard_line
+msgid "Period-end Deferral Preview Line"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_batch_action
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_batches
+msgid "Period-end Deferrals"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__period
+msgid "Period-end deferral"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__period_reversal
+msgid "Period-end deferral reversal"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Period-end entry not generated for %(date)s. Use Generate entries to post "
+"it."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_future_posting__at_date
+msgid "Post automatically on their date"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_future_posting__now
+msgid "Post immediately"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Posted"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__preview_move_data
+msgid "Preview Move Data"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__quarter
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__quarter
+msgid "Quarterly"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__recognition
+msgid "Recognition"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__replace_existing
+msgid "Replace Existing"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Replace the existing entry"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__state__replaced
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Replaced"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__report_options
+msgid "Report Options"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid "Reset the document to draft to change its deferral dates."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Retry"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_method
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_method
+msgid "Revenue computation"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_periodicity
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_periodicity
+msgid "Revenue period"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__reversal_move_id
+msgid "Reversal Move"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Reversal of deferral at %(date)s"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__reversed
+msgid "Reversed deferral"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid ""
+"Set both the deferral start date and the deferral end date, or leave both "
+"empty."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Set the deferred %(kind)s account and journal in Settings first."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Set the deferred %(kind)s account and journal in Settings to defer this "
+"document."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Set the deferred expense or revenue account and journal in Settings to defer"
+" invoice lines."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Settings"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__source_line_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__source_line_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__source_line_count
+msgid "Source Line Count"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__group_ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Spread bill and invoice lines over the periods they cover."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,summary:base.module_ledgerline_deferral
+msgid ""
+"Spread prepaid expenses and deferred revenue over the periods they cover"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Start"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_start_date
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Start Date"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__state
+msgid "State"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Status"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_state
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move__ledgerline_deferral_state
+msgid "Status of the automatic deferral entries of this document."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid "The deferral end date must be on or after the start date."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid "The deferral journal must be a Miscellaneous Operations journal."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid ""
+"The deferred %(kind)s account cannot be an income, expense, receivable or "
+"payable account."
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "The following journal entries will be created"
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"This entry is part of the deferral of %(document)s. Reset the document to "
+"draft to remove its deferral entries."
+msgstr ""
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_total
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_total
+msgid "Total"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_list
+msgid "Total deferred"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Type"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:res.groups,name:ledgerline_deferral.group_ledgerline_deferral
+msgid "Use deferrals (Ledgerline)"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__user_id
+msgid "User"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__year
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__year
+msgid "Yearly"
+msgstr ""

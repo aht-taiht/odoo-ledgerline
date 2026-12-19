@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_ledgerline_deferral_batch_readonly,deferral batch readonly,ledgerline.deferral.batch,account.group_account_readonly,r,
+access_ledgerline_deferral_batch_manager,deferral batch manager,ledgerline.deferral.batch,account.group_account_manager,crud,
+ledgerline_deferral_batch_company_rule,Deferral batches: allowed companies,ledgerline.deferral.batch,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_deferral_generate_wizard_manager,deferral generate wizard manager,ledgerline.deferral.generate.wizard,account.group_account_manager,crud,
+access_ledgerline_deferral_generate_wizard_line_manager,deferral generate wizard line manager,ledgerline.deferral.generate.wizard.line,account.group_account_manager,crud,

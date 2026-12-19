@@ -1,0 +1,406 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 10:57+0000\n"
+"PO-Revision-Date: 2026-12-18 10:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s income, expense or result accounts still have a balance from "
+"%(start)s to %(end)s (%(accounts)s): the closing entries to 911 and 4212 are"
+" missing — locking is allowed"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.module.module,description:base.module_l10n_vn_tt99_closing
+msgid ""
+"==================================\n"
+"Vietnam - TT99 Period Closing\n"
+"==================================\n"
+"\n"
+"Joins ``ledgerline_closing`` (lock dates) with the Vietnamese statements. It installs itself when both are installed.\n"
+"\n"
+"Before a lock date moves forward\n"
+"================================\n"
+"\n"
+"The pre-lock checks of Ledgerline get four more rows for a company on the Vietnam chart. They are warnings: locking stays allowed.\n"
+"\n"
+"* **Closing entries to 911** — on the last day of the fiscal year, income and expense accounts (511, 515, 521, 632, 635, 641, 642, 711, 811, 821) and 911 must be at zero.\n"
+"* **Statement of financial position** — total assets (280) equal total resources (440) at the lock date.\n"
+"* **Accounts outside the statement** — every account with a balance is read by a line of B01-DN.\n"
+"* **Retained earnings 4212 / 4211** — the profit of previous years left on 4212 is moved to 4211.\n"
+"\n"
+"End-of-period closing entries\n"
+"=============================\n"
+"\n"
+"*Accounting > Accounting > Closing Entries to 911* (Accountant). Choose a period (previous month by default), review the accounts and the\n"
+"result, then post. One entry is posted: each account against 911 (one 911 line per account), then the result of 911 to 4212 (credit when\n"
+"profit, debit when loss). Closing again finds nothing left to close. The income statement B02-DN does not change, because it leaves the\n"
+"closing entries out.\n"
+"\n"
+"Production cost accounts (621, 622, 623, 627, 631) are not closed here: they go through 154 and 632 first.\n"
+"\n"
+"If the closing date is locked the wizard refuses (Odoo would otherwise move the entry to the next open day).\n"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__account_id
+msgid "Account"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+#: code:addons/l10n_vn_tt99_closing/wizard/retained_transfer_wizard.py:0
+msgid "Account %(codes)s is not in the chart of accounts of %(company)s."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model,name:l10n_vn_tt99_closing.model_l10n_vn_tt99_closing_wizard_line
+msgid "Account to Close"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_closing.selection__ledgerline_lock_check__kind__vn_unmapped
+msgid "Accounts outside the statement"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__line_ids
+msgid "Accounts to close"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_retained_transfer_wizard_form
+msgid ""
+"At the start of the fiscal year, the undistributed profit of the previous years moves from 4212 to 4211,\n"
+"                    so that the statement of financial position shows it on line 420a."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__balance
+msgid "Balance to close"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_closing_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_retained_transfer_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid "Closing %(code)s to 911"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.actions.act_window,name:l10n_vn_tt99_closing.action_vn_closing_wizard
+#: model:ir.model,name:l10n_vn_tt99_closing.model_l10n_vn_tt99_closing_wizard
+#: model:ir.ui.menu,name:l10n_vn_tt99_closing.menu_vn_closing_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_closing_wizard_form
+msgid "Closing Entries to 911"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid "Closing entries %(start)s - %(end)s"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_closing.selection__ledgerline_lock_check__kind__vn_closing
+msgid "Closing entries to 911"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__create_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__create_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__currency_id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__currency_id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__date
+msgid "Date"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,help:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__balance
+msgid ""
+"Debit minus credit of the period: a credit balance (income) is negative."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_ledgerline_lock_check__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_ledgerline_lock_date_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__draft_count
+msgid "Draft entries"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_closing_wizard_form
+msgid ""
+"Draft entries in this period are not closed, post or delete them first:"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid "Every account with a balance on %(date)s is read by the statement"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__date_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_ledgerline_lock_check__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_ledgerline_lock_date_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid "Income and expense accounts and 911 are closed on %(date)s"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__journal_id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_ledgerline_lock_check__kind
+msgid "Kind"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__write_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__write_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model,name:l10n_vn_tt99_closing.model_ledgerline_lock_date_wizard
+msgid "Lock Dates"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/retained_transfer_wizard.py:0
+msgid "Loss of previous years to 4211"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_closing_wizard_form
+msgid "No income or expense account has a balance in this period."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid ""
+"Nothing to close between %(start)s and %(end)s: every income and expense "
+"account is at zero and 911 holds no result."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/retained_transfer_wizard.py:0
+msgid "Nothing to move: account 4212 holds no result of the previous years."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_closing_wizard_form
+msgid "Post closing entries"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_closing.view_vn_retained_transfer_wizard_form
+msgid "Post the transfer"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model,name:l10n_vn_tt99_closing.model_ledgerline_lock_check
+msgid "Pre-lock Check"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,help:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__result
+msgid "Profit (positive) or loss (negative) that goes to account 4212."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.actions.act_window,name:l10n_vn_tt99_closing.action_vn_retained_transfer_wizard
+#: model:ir.model,name:l10n_vn_tt99_closing.model_l10n_vn_tt99_retained_transfer_wizard
+#: model:ir.ui.menu,name:l10n_vn_tt99_closing.menu_vn_retained_transfer_wizard
+msgid "Profit of Previous Years to 4211"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/retained_transfer_wizard.py:0
+msgid "Profit of previous years to 4211"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__amount
+msgid "Profit to move"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__result
+msgid "Result of the period"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid "Result to 4212"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_closing.selection__ledgerline_lock_check__kind__vn_retained
+msgid "Retained earnings 4212 / 4211"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid "Revenue deductions %(code)s to %(revenue)s"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_closing.selection__ledgerline_lock_check__kind__vn_unbalanced
+msgid "Statement of financial position"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid ""
+"The closing entries are dated %(date)s, which is locked (%(locks)s). Ask an "
+"accounting advisor for a lock exception or choose another period."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/closing_wizard.py:0
+msgid "The period must end after it starts."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid "The profit of previous years is on 4211"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/retained_transfer_wizard.py:0
+msgid ""
+"The transfer is dated %(date)s, which is locked (%(locks)s). Ask an "
+"accounting advisor for a lock exception or choose another date."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard__date_to
+msgid "To"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid "Total assets and total resources agree on %(date)s"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,help:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__amount
+msgid ""
+"Undistributed profit of the previous years still on 4212 (negative: a loss)."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,help:l10n_vn_tt99_closing.field_l10n_vn_tt99_retained_transfer_wizard__date
+msgid "Usually the first day of the fiscal year."
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tt99_closing
+msgid "Vietnam - TT99 Period Closing (Ledgerline)"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.module.module,summary:base.module_l10n_vn_tt99_closing
+msgid ""
+"Vietnam checks before locking a year and the closing entries to 911 and 4212"
+" (Circular 99/2025/TT-BTC)"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#: model:ir.model.fields,field_description:l10n_vn_tt99_closing.field_l10n_vn_tt99_closing_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: l10n_vn_tt99_closing
+#. odoo-python
+#: code:addons/l10n_vn_tt99_closing/wizard/lock_date_wizard.py:0
+msgid "locking is allowed"
+msgstr ""

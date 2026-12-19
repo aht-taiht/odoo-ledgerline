@@ -1,0 +1,121 @@
+<!-- Vietnam - TT99 Period Closing - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Period Closing</h1>
+      <p class="lead" style="font-size:20px;">The Vietnamese checks before a lock date moves forward, and the
+      end-of-period closing entries to 911 and 4212.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/02_closing_entries_to_911.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Closing Entries to 911 wizard"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>Before a year is locked, the accountant checks that the income and expense accounts have been closed
+      to 911, that total assets equal total resources, and that the profit of previous years has moved from
+      4212 to 4211. Done by hand from the trial balance, one check gets skipped, and after the lock date the
+      correction costs an exception and a second closing.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>The pre-lock checks of <em>Ledgerline Lock Dates</em> get four more rows for a company on the
+      Vietnamese chart of accounts, and a wizard posts the closing entries to 911 and 4212 in one entry.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>Four checks before the lock date</h3>
+      <ul>
+        <li><b>Closing entries to 911</b> &mdash; on the last day of the fiscal year, the income and expense
+        accounts (511, 515, 521, 632, 635, 641, 642, 711, 811, 821) and 911 are at zero.</li>
+        <li><b>Statement of financial position</b> &mdash; total assets (code 280) equal total resources
+        (code 440) at the lock date.</li>
+        <li><b>Accounts outside the statement</b> &mdash; every account with a balance is read by a line of
+        B01-DN.</li>
+        <li><b>Retained earnings</b> &mdash; the result of previous years left on 4212 is moved to 4211.</li>
+      </ul>
+      <p>They are warnings: the lock date can still move. Each one opens the list of what it found.</p>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/01_pre_lock_checks.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Warnings and passed checks before a lock date"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-12">
+      <h3>Closing entries to 911</h3>
+      <ul>
+        <li><em>Accounting &gt; Accounting &gt; Closing Entries to 911</em>, for accountants.</li>
+        <li>Choose a period (the previous month by default), review the balance of each account and the
+        result of the period, then post.</li>
+        <li>One entry is posted: the revenue deductions (521) first go to 511, then each account goes against
+        911, then the result of 911 to 4212 (credit for a profit, debit for a loss).</li>
+        <li>Draft entries of the period are counted and shown before you post.</li>
+        <li>Closing the same period again finds nothing left to close.</li>
+        <li>B02-DN does not change: the income statement leaves the closing entries out.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-12">
+      <h3>Start of the year: 4212 to 4211</h3>
+      <ul>
+        <li><em>Accounting &gt; Accounting &gt; Profit of Previous Years to 4211</em> moves the undistributed profit
+        of the previous years from 4212 to 4211 (the reverse for a loss), so that B01-DN shows it on line 420a.</li>
+        <li>It moves only what 4212 held at the end of the previous year, so running it twice moves nothing more.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The account lists and the statement codes used by the checks were prepared from secondary sources and
+    from the account structure of the Odoo Vietnamese localization. They have <b>not</b> been checked line by
+    line against the official text of Circular 99/2025/TT-BTC. Have your closing procedure reviewed by a
+    Vietnamese chief accountant.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The production cost accounts (621, 622, 623, 627, 631) are not closed here: they go through 154 and
+      632 first.</li>
+      <li>When the closing date is locked, the wizard refuses instead of letting Odoo move the entry to the
+      next open day.</li>
+      <li>The checks look at the company on the Vietnamese chart of accounts only.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>The module installs itself when <em>Ledgerline Lock Dates</em> and <em>Vietnam - TT99 Financial
+      Statements</em> are installed.</li>
+      <li>At the end of a period, run <em>Closing Entries to 911</em>.</li>
+      <li>Before moving a lock date, read the checks in <em>Lock Dates</em>, then save.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Do the checks block the lock date?</b><br/>No. They are warnings, so that a lock is never held back
+    by a check you have decided to accept.</p>
+    <p><b>Can I undo a closing entry?</b><br/>It is a standard journal entry: reverse it or reset it to draft
+    like any other, as long as its date is not locked.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

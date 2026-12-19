@@ -1,0 +1,3443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- B01-DN (Circular 99/2025/TT-BTC). Generated from 03_functional_spec.md 6.4.2; items marked [CD] in the spec need review by a Vietnamese chief accountant (README). -->
+    <record id="vn_report_b01" model="account.report">
+        <field name="name">B01-DN Statement of Financial Position</field>
+        <field name="ledgerline_handler">ledgerline.handler.vn.b01</field>
+        <field name="availability_condition">coa</field>
+        <field name="chart_template">vn</field>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="column_ids">
+            <record id="vn_b01_col_code" model="account.report.column">
+                <field name="name">Code</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b01_col_note" model="account.report.column">
+                <field name="name">Note</field>
+                <field name="expression_label">note</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b01_col_balance" model="account.report.column">
+                <field name="name">Closing balance</field>
+                <field name="expression_label">balance</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="vn_b01_col_opening" model="account.report.column">
+                <field name="name">Opening balance</field>
+                <field name="expression_label">opening</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+        <record id="vn_b01_l_100" model="account.report.line">
+            <field name="name">A – SHORT-TERM ASSETS</field>
+            <field name="code">B01_100</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="10"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_100_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">100</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_100_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_110.balance + B01_120.balance + B01_130.balance + B01_140.balance + B01_150.balance + B01_160.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_100_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_110.opening + B01_120.opening + B01_130.opening + B01_140.opening + B01_150.opening + B01_160.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_110" model="account.report.line">
+            <field name="name">I. Cash and cash equivalents</field>
+            <field name="code">B01_110</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="20"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_110_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">110</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_110_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_111.balance + B01_112.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_110_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_111.opening + B01_112.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_111" model="account.report.line">
+            <field name="name">1. Cash</field>
+            <field name="code">B01_111</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="30"/>
+            <field name="parent_id" ref="vn_b01_l_110"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_111_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">111</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_111_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash(S(111)+S(112~1121)+S(113))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_111_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash(S(111)+S(112~1121)+S(113))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_112" model="account.report.line">
+            <field name="name">2. Cash equivalents</field>
+            <field name="code">B01_112</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="40"/>
+            <field name="parent_id" ref="vn_b01_l_110"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_112_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">112</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_112_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">12811D+12881D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_112_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">12811D+12881D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_120" model="account.report.line">
+            <field name="name">II. Short-term financial investments</field>
+            <field name="code">B01_120</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="50"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_120_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">120</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_120_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_121.balance + B01_122.balance + B01_123.balance + B01_124.balance + B01_125.balance + B01_126.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_120_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_121.opening + B01_122.opening + B01_123.opening + B01_124.opening + B01_125.opening + B01_126.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_121" model="account.report.line">
+            <field name="name">1. Trading securities</field>
+            <field name="code">B01_121</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="60"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_121_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">121</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_121_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">121D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_121_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">121D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_122" model="account.report.line">
+            <field name="name">2. Provision for diminution in value of trading securities (*)</field>
+            <field name="code">B01_122</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="70"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_122_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">122</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_122_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">229\(2292,2293,2294,2295)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_122_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">229\(2292,2293,2294,2295)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_123" model="account.report.line">
+            <field name="name">3. Short-term held-to-maturity investments</field>
+            <field name="code">B01_123</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="80"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_123_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">123</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_123_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">128\(12811,12881,12813,12823,12883,12832)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_123_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">128\(12811,12881,12813,12823,12883,12832)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_124" model="account.report.line">
+            <field name="name">4. Provision for short-term held-to-maturity investments (*)</field>
+            <field name="code">B01_124</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="90"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_124_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">124</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_124_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">0</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_124_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">0</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_125" model="account.report.line">
+            <field name="name">5. Other short-term investments</field>
+            <field name="code">B01_125</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="100"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_125_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">125</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_125_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">228\(2288,22812)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_125_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">228\(2288,22812)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_126" model="account.report.line">
+            <field name="name">6. Provision for losses on other short-term investments (*)</field>
+            <field name="code">B01_126</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="110"/>
+            <field name="parent_id" ref="vn_b01_l_120"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_126_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">126</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_126_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2292\(22923,22924)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_126_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2292\(22923,22924)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_130" model="account.report.line">
+            <field name="name">III. Short-term receivables</field>
+            <field name="code">B01_130</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="120"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_130_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">130</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_130_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_131.balance + B01_132.balance + B01_133.balance + B01_134.balance + B01_135.balance + B01_136.balance + B01_137.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_130_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_131.opening + B01_132.opening + B01_133.opening + B01_134.opening + B01_135.opening + B01_136.opening + B01_137.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_131" model="account.report.line">
+            <field name="name">1. Short-term trade receivables</field>
+            <field name="code">B01_131</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="130"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_131_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">131</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_131_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(131~1312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_131_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(131~1312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_132" model="account.report.line">
+            <field name="name">2. Short-term prepayments to suppliers</field>
+            <field name="code">B01_132</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="140"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_132_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">132</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_132_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(331~3312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_132_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(331~3312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_133" model="account.report.line">
+            <field name="name">3. Short-term internal receivables</field>
+            <field name="code">B01_133</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="150"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_133_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">133</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_133_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">136\(1361,13622,13632,13682)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_133_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">136\(1361,13622,13632,13682)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_134" model="account.report.line">
+            <field name="name">4. Receivables under construction contract progress billing</field>
+            <field name="code">B01_134</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="160"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_134_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">134</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_134_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">337D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_134_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">337D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_135" model="account.report.line">
+            <field name="name">5. Other short-term receivables</field>
+            <field name="code">B01_135</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="170"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_135_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">135</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_135_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(138~1381,1383,13882)+N(141~1412)+N(244~2442)+ND(334~3342)+ND(335~3352)+ND(338~3381,3382,3383,3384,3386,3387,33882)+N(3381~33812)+N(3382~33822)+N(3383~33832)+N(3384~33842)+N(3386~33862))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_135_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(138~1381,1383,13882)+N(141~1412)+N(244~2442)+ND(334~3342)+ND(335~3352)+ND(338~3381,3382,3383,3384,3386,3387,33882)+N(3381~33812)+N(3382~33822)+N(3383~33832)+N(3384~33842)+N(3386~33862))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_136" model="account.report.line">
+            <field name="name">6. Provision for doubtful short-term receivables (*)</field>
+            <field name="code">B01_136</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="180"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_136_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">136</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_136_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2293\(22932)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_136_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2293\(22932)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_137" model="account.report.line">
+            <field name="name">7. Shortage of assets awaiting resolution</field>
+            <field name="code">B01_137</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="190"/>
+            <field name="parent_id" ref="vn_b01_l_130"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_137_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">137</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_137_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1381D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_137_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1381D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_140" model="account.report.line">
+            <field name="name">IV. Inventories</field>
+            <field name="code">B01_140</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="200"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_140_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">140</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_140_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_141.balance + B01_142.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_140_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_141.opening + B01_142.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_141" model="account.report.line">
+            <field name="name">1. Inventories</field>
+            <field name="code">B01_141</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="210"/>
+            <field name="parent_id" ref="vn_b01_l_140"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_141_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">141</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_141_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">151D+152D+153\(1532)D+154\(1542)D+155D+156D+157D+158D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_141_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">151D+152D+153\(1532)D+154\(1542)D+155D+156D+157D+158D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_142" model="account.report.line">
+            <field name="name">2. Provision for devaluation of inventories (*)</field>
+            <field name="code">B01_142</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="220"/>
+            <field name="parent_id" ref="vn_b01_l_140"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_142_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">142</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_142_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2294\(22942,22943)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_142_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2294\(22942,22943)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_150" model="account.report.line">
+            <field name="name">V. Short-term biological assets</field>
+            <field name="code">B01_150</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="230"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_150_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">150</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_150_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_151.balance + B01_152.balance + B01_153.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_150_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_151.opening + B01_152.opening + B01_153.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_151" model="account.report.line">
+            <field name="name">1. Short-term livestock raised for one-time products</field>
+            <field name="code">B01_151</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="240"/>
+            <field name="parent_id" ref="vn_b01_l_150"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_151_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">151</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_151_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2152\(21522)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_151_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2152\(21522)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_152" model="account.report.line">
+            <field name="name">2. Short-term seasonal or one-time harvest crops</field>
+            <field name="code">B01_152</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="250"/>
+            <field name="parent_id" ref="vn_b01_l_150"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_152_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">152</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_152_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2153\(21532)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_152_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2153\(21532)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_153" model="account.report.line">
+            <field name="name">3. Provision for losses on short-term biological assets (*)</field>
+            <field name="code">B01_153</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="260"/>
+            <field name="parent_id" ref="vn_b01_l_150"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_153_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">153</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_153_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2295\(22952)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_153_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2295\(22952)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_160" model="account.report.line">
+            <field name="name">VI. Other short-term assets</field>
+            <field name="code">B01_160</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="270"/>
+            <field name="parent_id" ref="vn_b01_l_100"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_160_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">160</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_160_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_161.balance + B01_162.balance + B01_163.balance + B01_164.balance + B01_165.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_160_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_161.opening + B01_162.opening + B01_163.opening + B01_164.opening + B01_165.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_161" model="account.report.line">
+            <field name="name">1. Short-term deferred expenses</field>
+            <field name="code">B01_161</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="280"/>
+            <field name="parent_id" ref="vn_b01_l_160"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_161_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">161</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_161_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">242\(2422)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_161_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">242\(2422)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_162" model="account.report.line">
+            <field name="name">2. Deductible VAT</field>
+            <field name="code">B01_162</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="290"/>
+            <field name="parent_id" ref="vn_b01_l_160"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_162_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">162</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_162_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">133D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_162_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">133D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_163" model="account.report.line">
+            <field name="name">3. Taxes and other receivables from the State</field>
+            <field name="code">B01_163</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="300"/>
+            <field name="parent_id" ref="vn_b01_l_160"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_163_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">163</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_163_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">333D+1383D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_163_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">333D+1383D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_164" model="account.report.line">
+            <field name="name">4. Government bond repurchase transactions</field>
+            <field name="code">B01_164</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="310"/>
+            <field name="parent_id" ref="vn_b01_l_160"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_164_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">164</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_164_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">171D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_164_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">171D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_165" model="account.report.line">
+            <field name="name">5. Other short-term assets</field>
+            <field name="code">B01_165</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="320"/>
+            <field name="parent_id" ref="vn_b01_l_160"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_165_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">165</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_165_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_with_restricted(short, N(1121)+N(2288~22882))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_165_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_with_restricted(short, N(1121)+N(2288~22882))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_200" model="account.report.line">
+            <field name="name">B – LONG-TERM ASSETS</field>
+            <field name="code">B01_200</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_200_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">200</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_200_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_210.balance + B01_220.balance + B01_230.balance + B01_240.balance + B01_250.balance + B01_260.balance + B01_270.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_200_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_210.opening + B01_220.opening + B01_230.opening + B01_240.opening + B01_250.opening + B01_260.opening + B01_270.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_210" model="account.report.line">
+            <field name="name">I. Long-term receivables</field>
+            <field name="code">B01_210</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="340"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_210_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">210</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_210_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_211.balance + B01_212.balance + B01_213.balance + B01_214.balance + B01_215.balance + B01_216.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_210_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_211.opening + B01_212.opening + B01_213.opening + B01_214.opening + B01_215.opening + B01_216.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_211" model="account.report.line">
+            <field name="name">1. Long-term trade receivables</field>
+            <field name="code">B01_211</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="350"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_211_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">211</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_211_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(1312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_211_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(1312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_212" model="account.report.line">
+            <field name="name">2. Long-term prepayments to suppliers</field>
+            <field name="code">B01_212</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="360"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_212_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">212</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_212_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(3312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_212_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(3312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_213" model="account.report.line">
+            <field name="name">3. Working capital in affiliated units</field>
+            <field name="code">B01_213</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="370"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_213_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">213</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_213_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1361D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_213_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1361D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_214" model="account.report.line">
+            <field name="name">4. Long-term internal receivables</field>
+            <field name="code">B01_214</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="380"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_214_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">214</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_214_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">13622D+13632D+13682D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_214_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">13622D+13632D+13682D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_215" model="account.report.line">
+            <field name="name">5. Other long-term receivables</field>
+            <field name="code">B01_215</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="390"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_215_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">215</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_215_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(13882)+N(1412)+N(2442))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_215_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(ND(13882)+N(1412)+N(2442))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_216" model="account.report.line">
+            <field name="name">6. Provision for doubtful long-term receivables (*)</field>
+            <field name="code">B01_216</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="400"/>
+            <field name="parent_id" ref="vn_b01_l_210"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_216_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">216</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_216_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22932C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_216_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22932C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_220" model="account.report.line">
+            <field name="name">II. Fixed assets</field>
+            <field name="code">B01_220</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="410"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_220_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">220</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_220_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_221.balance + B01_224.balance + B01_227.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_220_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_221.opening + B01_224.opening + B01_227.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_221" model="account.report.line">
+            <field name="name">1. Tangible fixed assets</field>
+            <field name="code">B01_221</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="420"/>
+            <field name="parent_id" ref="vn_b01_l_220"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_221_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">221</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_221_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_222.balance + B01_223.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_221_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_222.opening + B01_223.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_222" model="account.report.line">
+            <field name="name">– Cost</field>
+            <field name="code">B01_222</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="430"/>
+            <field name="parent_id" ref="vn_b01_l_221"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_222_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">222</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_222_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">211D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_222_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">211D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_223" model="account.report.line">
+            <field name="name">– Accumulated depreciation (*)</field>
+            <field name="code">B01_223</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="440"/>
+            <field name="parent_id" ref="vn_b01_l_221"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_223_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">223</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_223_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">214\(2142,2143,2147)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_223_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">214\(2142,2143,2147)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_224" model="account.report.line">
+            <field name="name">2. Finance lease fixed assets</field>
+            <field name="code">B01_224</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="450"/>
+            <field name="parent_id" ref="vn_b01_l_220"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_224_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">224</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_224_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_225.balance + B01_226.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_224_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_225.opening + B01_226.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_225" model="account.report.line">
+            <field name="name">– Cost</field>
+            <field name="code">B01_225</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="460"/>
+            <field name="parent_id" ref="vn_b01_l_224"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_225_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">225</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_225_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">212D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_225_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">212D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_226" model="account.report.line">
+            <field name="name">– Accumulated depreciation (*)</field>
+            <field name="code">B01_226</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="470"/>
+            <field name="parent_id" ref="vn_b01_l_224"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_226_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">226</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_226_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2142C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_226_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2142C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_227" model="account.report.line">
+            <field name="name">3. Intangible fixed assets</field>
+            <field name="code">B01_227</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="480"/>
+            <field name="parent_id" ref="vn_b01_l_220"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_227_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">227</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_227_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_228.balance + B01_229.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_227_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_228.opening + B01_229.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_228" model="account.report.line">
+            <field name="name">– Cost</field>
+            <field name="code">B01_228</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="490"/>
+            <field name="parent_id" ref="vn_b01_l_227"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_228_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">228</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_228_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">213D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_228_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">213D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_229" model="account.report.line">
+            <field name="name">– Accumulated amortization (*)</field>
+            <field name="code">B01_229</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="500"/>
+            <field name="parent_id" ref="vn_b01_l_227"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_229_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">229</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_229_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2143C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_229_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2143C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_230" model="account.report.line">
+            <field name="name">III. Long-term biological assets</field>
+            <field name="code">B01_230</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="510"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_230_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">230</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_230_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_231.balance + B01_236.balance + B01_237.balance + B01_238.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_230_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_231.opening + B01_236.opening + B01_237.opening + B01_238.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_231" model="account.report.line">
+            <field name="name">1. Livestock raised for periodic products</field>
+            <field name="code">B01_231</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="520"/>
+            <field name="parent_id" ref="vn_b01_l_230"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_231_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">231</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_231_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_232.balance + B01_233.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_231_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_232.opening + B01_233.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_232" model="account.report.line">
+            <field name="name">a) Livestock not yet mature</field>
+            <field name="code">B01_232</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="530"/>
+            <field name="parent_id" ref="vn_b01_l_231"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_232_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">232</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_232_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">215\(2152,2153,21512)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_232_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">215\(2152,2153,21512)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_233" model="account.report.line">
+            <field name="name">b) Mature livestock</field>
+            <field name="code">B01_233</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="540"/>
+            <field name="parent_id" ref="vn_b01_l_231"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_233_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">233</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_233_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_234.balance + B01_235.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_233_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_234.opening + B01_235.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_234" model="account.report.line">
+            <field name="name">– Cost</field>
+            <field name="code">B01_234</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="550"/>
+            <field name="parent_id" ref="vn_b01_l_233"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_234_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">234</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_234_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21512\(215122)D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_234_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21512\(215122)D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_235" model="account.report.line">
+            <field name="name">– Accumulated depreciation of mature livestock (*)</field>
+            <field name="code">B01_235</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="560"/>
+            <field name="parent_id" ref="vn_b01_l_233"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_235_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">235</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_235_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">215122C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_235_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">215122C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_236" model="account.report.line">
+            <field name="name">2. Long-term livestock raised for one-time products</field>
+            <field name="code">B01_236</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="570"/>
+            <field name="parent_id" ref="vn_b01_l_230"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_236_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">236</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_236_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21522D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_236_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21522D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_237" model="account.report.line">
+            <field name="name">3. Long-term seasonal or one-time harvest crops</field>
+            <field name="code">B01_237</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="580"/>
+            <field name="parent_id" ref="vn_b01_l_230"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_237_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">237</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_237_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21532D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_237_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">21532D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_238" model="account.report.line">
+            <field name="name">4. Provision for losses on long-term biological assets (*)</field>
+            <field name="code">B01_238</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="590"/>
+            <field name="parent_id" ref="vn_b01_l_230"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_238_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">238</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_238_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22952C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_238_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22952C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_240" model="account.report.line">
+            <field name="name">IV. Investment property</field>
+            <field name="code">B01_240</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="600"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_240_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">240</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_240_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_241.balance + B01_242.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_240_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_241.opening + B01_242.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_241" model="account.report.line">
+            <field name="name">– Cost</field>
+            <field name="code">B01_241</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="610"/>
+            <field name="parent_id" ref="vn_b01_l_240"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_241_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">241</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_241_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">217D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_241_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">217D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_242" model="account.report.line">
+            <field name="name">– Accumulated depreciation (*)</field>
+            <field name="code">B01_242</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="620"/>
+            <field name="parent_id" ref="vn_b01_l_240"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_242_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">242</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_242_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2147C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_242_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2147C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_250" model="account.report.line">
+            <field name="name">V. Long-term assets in progress</field>
+            <field name="code">B01_250</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="630"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_250_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">250</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_250_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_251.balance + B01_252.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_250_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_251.opening + B01_252.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_251" model="account.report.line">
+            <field name="name">1. Long-term work in progress</field>
+            <field name="code">B01_251</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="640"/>
+            <field name="parent_id" ref="vn_b01_l_250"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_251_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">251</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_251_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1542D+22942C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_251_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1542D+22942C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_252" model="account.report.line">
+            <field name="name">2. Construction in progress</field>
+            <field name="code">B01_252</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="650"/>
+            <field name="parent_id" ref="vn_b01_l_250"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_252_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">252</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_252_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">241D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_252_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">241D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_260" model="account.report.line">
+            <field name="name">VI. Long-term financial investments</field>
+            <field name="code">B01_260</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="660"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_260_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">260</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_260_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_261.balance + B01_262.balance + B01_263.balance + B01_264.balance + B01_265.balance + B01_266.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_260_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_261.opening + B01_262.opening + B01_263.opening + B01_264.opening + B01_265.opening + B01_266.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_261" model="account.report.line">
+            <field name="name">1. Investments in subsidiaries</field>
+            <field name="code">B01_261</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="670"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_261_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">261</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_261_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">221D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_261_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">221D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_262" model="account.report.line">
+            <field name="name">2. Investments in joint ventures and associates</field>
+            <field name="code">B01_262</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="680"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_262_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">262</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_262_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">222D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_262_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">222D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_263" model="account.report.line">
+            <field name="name">3. Equity investments in other entities</field>
+            <field name="code">B01_263</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="690"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_263_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">263</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_263_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22812D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_263_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22812D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_264" model="account.report.line">
+            <field name="name">4. Provision for losses on long-term investments in other entities (*)</field>
+            <field name="code">B01_264</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="700"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_264_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">264</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_264_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22923C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_264_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22923C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_265" model="account.report.line">
+            <field name="name">5. Long-term held-to-maturity investments</field>
+            <field name="code">B01_265</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="710"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_265_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">265</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_265_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">12813D+12823D+12832D+12883D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_265_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">12813D+12823D+12832D+12883D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_266" model="account.report.line">
+            <field name="name">6. Provision for long-term held-to-maturity investments (*)</field>
+            <field name="code">B01_266</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="720"/>
+            <field name="parent_id" ref="vn_b01_l_260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_266_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">266</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_266_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22924C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_266_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">22924C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_270" model="account.report.line">
+            <field name="name">VII. Other long-term assets</field>
+            <field name="code">B01_270</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="730"/>
+            <field name="parent_id" ref="vn_b01_l_200"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_270_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">270</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_270_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_271.balance + B01_272.balance + B01_273.balance + B01_274.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_270_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_271.opening + B01_272.opening + B01_273.opening + B01_274.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_271" model="account.report.line">
+            <field name="name">1. Long-term deferred expenses</field>
+            <field name="code">B01_271</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="740"/>
+            <field name="parent_id" ref="vn_b01_l_270"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_271_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">271</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_271_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2422D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_271_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">2422D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_272" model="account.report.line">
+            <field name="name">2. Deferred tax assets</field>
+            <field name="code">B01_272</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="750"/>
+            <field name="parent_id" ref="vn_b01_l_270"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_272_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">272</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_272_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">243D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_272_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">243D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_273" model="account.report.line">
+            <field name="name">3. Long-term spare parts, supplies and equipment</field>
+            <field name="code">B01_273</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="760"/>
+            <field name="parent_id" ref="vn_b01_l_270"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_273_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">273</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_273_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1532D+22943C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_273_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">1532D+22943C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_274" model="account.report.line">
+            <field name="name">4. Other long-term assets</field>
+            <field name="code">B01_274</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="770"/>
+            <field name="parent_id" ref="vn_b01_l_270"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_274_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">274</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_274_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_with_restricted(long, N(22882))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_274_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_with_restricted(long, N(22882))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_280" model="account.report.line">
+            <field name="name">TOTAL ASSETS (280 = 100 + 200)</field>
+            <field name="code">B01_280</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="780"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_280_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">280</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_280_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_100.balance + B01_200.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_280_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_100.opening + B01_200.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_300" model="account.report.line">
+            <field name="name">C – LIABILITIES</field>
+            <field name="code">B01_300</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="790"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_300_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">300</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_300_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_310.balance + B01_330.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_300_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_310.opening + B01_330.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_310" model="account.report.line">
+            <field name="name">I. Short-term liabilities</field>
+            <field name="code">B01_310</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="800"/>
+            <field name="parent_id" ref="vn_b01_l_300"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_310_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">310</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_310_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_311.balance + B01_312.balance + B01_313.balance + B01_314.balance + B01_315.balance + B01_316.balance + B01_317.balance + B01_318.balance + B01_319.balance + B01_320.balance + B01_321.balance + B01_322.balance + B01_323.balance + B01_324.balance + B01_325.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_310_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_311.opening + B01_312.opening + B01_313.opening + B01_314.opening + B01_315.opening + B01_316.opening + B01_317.opening + B01_318.opening + B01_319.opening + B01_320.opening + B01_321.opening + B01_322.opening + B01_323.opening + B01_324.opening + B01_325.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_311" model="account.report.line">
+            <field name="name">1. Short-term trade payables</field>
+            <field name="code">B01_311</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="810"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_311_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">311</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_311_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(331~3312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_311_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(331~3312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_312" model="account.report.line">
+            <field name="name">2. Short-term advances from customers</field>
+            <field name="code">B01_312</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="820"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_312_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">312</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_312_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(131~1312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_312_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(131~1312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_313" model="account.report.line">
+            <field name="name">3. Dividends and profits payable</field>
+            <field name="code">B01_313</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="830"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_313_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">313</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_313_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-332C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_313_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-332C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_314" model="account.report.line">
+            <field name="name">4. Short-term taxes and amounts payable to the State</field>
+            <field name="code">B01_314</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="840"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_314_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">314</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_314_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-333\(33322,33342,33362,33372)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_314_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-333\(33322,33342,33362,33372)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_315" model="account.report.line">
+            <field name="name">5. Payables to employees</field>
+            <field name="code">B01_315</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="850"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_315_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">315</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_315_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(334~3342))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_315_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(334~3342))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_316" model="account.report.line">
+            <field name="name">6. Short-term accrued expenses</field>
+            <field name="code">B01_316</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="860"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_316_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">316</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_316_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(335~3352))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_316_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(335~3352))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_317" model="account.report.line">
+            <field name="name">7. Short-term internal payables</field>
+            <field name="code">B01_317</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="870"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_317_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">317</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_317_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-336\(3361,33622,33632,33682)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_317_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-336\(3361,33622,33632,33682)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_318" model="account.report.line">
+            <field name="name">8. Short-term payables under construction contract progress billing</field>
+            <field name="code">B01_318</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="880"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_318_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">318</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_318_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-337C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_318_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-337C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_319" model="account.report.line">
+            <field name="name">9. Short-term unearned revenue</field>
+            <field name="code">B01_319</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="890"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_319_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">319</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_319_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3387\(33872)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_319_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3387\(33872)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_320" model="account.report.line">
+            <field name="name">10. Other short-term payables</field>
+            <field name="code">B01_320</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="900"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_320_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">320</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_320_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(C(3381~33812)+C(3382~33822)+C(3383~33832)+C(3384~33842)+C(3386~33862)+CD(338~3381,3382,3383,3384,3386,3387,33882)+CD(138~1381,1383,13882)+C(344~3442)+C(1121))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_320_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(C(3381~33812)+C(3382~33822)+C(3383~33832)+C(3384~33842)+C(3386~33862)+CD(338~3381,3382,3383,3384,3386,3387,33882)+CD(138~1381,1383,13882)+C(344~3442)+C(1121))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_321" model="account.report.line">
+            <field name="name">11. Short-term borrowings and finance lease liabilities</field>
+            <field name="code">B01_321</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="910"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_321_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">321</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_321_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-341\(34112,34122)C-343\(34312,3432)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_321_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-341\(34112,34122)C-343\(34312,3432)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_322" model="account.report.line">
+            <field name="name">12. Short-term provisions</field>
+            <field name="code">B01_322</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="920"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_322_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">322</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_322_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-352\(35212,35222,35232,35252)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_322_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-352\(35212,35222,35232,35252)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_323" model="account.report.line">
+            <field name="name">13. Bonus and welfare fund</field>
+            <field name="code">B01_323</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="930"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_323_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">323</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_323_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-353C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_323_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-353C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_324" model="account.report.line">
+            <field name="name">14. Price stabilization fund</field>
+            <field name="code">B01_324</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="940"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_324_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">324</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_324_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-357C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_324_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-357C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_325" model="account.report.line">
+            <field name="name">15. Government bond repurchase transactions</field>
+            <field name="code">B01_325</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="950"/>
+            <field name="parent_id" ref="vn_b01_l_310"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_325_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">325</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_325_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-171C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_325_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-171C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_330" model="account.report.line">
+            <field name="name">II. Long-term liabilities</field>
+            <field name="code">B01_330</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="960"/>
+            <field name="parent_id" ref="vn_b01_l_300"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_330_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">330</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_330_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_331.balance + B01_332.balance + B01_333.balance + B01_334.balance + B01_335.balance + B01_336.balance + B01_337.balance + B01_338.balance + B01_339.balance + B01_340.balance + B01_341.balance + B01_342.balance + B01_343.balance + B01_344.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_330_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_331.opening + B01_332.opening + B01_333.opening + B01_334.opening + B01_335.opening + B01_336.opening + B01_337.opening + B01_338.opening + B01_339.opening + B01_340.opening + B01_341.opening + B01_342.opening + B01_343.opening + B01_344.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_331" model="account.report.line">
+            <field name="name">1. Long-term trade payables</field>
+            <field name="code">B01_331</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="970"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_331_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">331</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_331_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(3312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_331_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(3312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_332" model="account.report.line">
+            <field name="name">2. Long-term advances from customers</field>
+            <field name="code">B01_332</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="980"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_332_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">332</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_332_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(1312))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_332_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(CD(1312))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_333" model="account.report.line">
+            <field name="name">3. Long-term taxes and amounts payable to the State</field>
+            <field name="code">B01_333</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="990"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_333_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">333</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_333_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33322C-33342C-33362C-33372C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_333_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33322C-33342C-33362C-33372C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_334" model="account.report.line">
+            <field name="name">4. Long-term accrued expenses</field>
+            <field name="code">B01_334</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1000"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_334_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">334</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_334_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3352C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_334_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3352C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_335" model="account.report.line">
+            <field name="name">5. Internal payables for working capital</field>
+            <field name="code">B01_335</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1010"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_335_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">335</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_335_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3361C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_335_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3361C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_336" model="account.report.line">
+            <field name="name">6. Long-term internal payables</field>
+            <field name="code">B01_336</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1020"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_336_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">336</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_336_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33622C-33632C-33682C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_336_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33622C-33632C-33682C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_337" model="account.report.line">
+            <field name="name">7. Long-term unearned revenue</field>
+            <field name="code">B01_337</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1030"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_337_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">337</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_337_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33872C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_337_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-33872C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_338" model="account.report.line">
+            <field name="name">8. Other long-term payables</field>
+            <field name="code">B01_338</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1040"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_338_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">338</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_338_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(C(33812)+C(33822)+C(33832)+C(33842)+C(33862)+CD(33882)+C(3442)+C(3342))</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_338_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_balance(C(33812)+C(33822)+C(33832)+C(33842)+C(33862)+CD(33882)+C(3442)+C(3342))</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_339" model="account.report.line">
+            <field name="name">9. Long-term borrowings and finance lease liabilities</field>
+            <field name="code">B01_339</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1050"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_339_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">339</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_339_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-34112C-34122C-34312C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_339_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-34112C-34122C-34312C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_340" model="account.report.line">
+            <field name="name">10. Convertible bonds</field>
+            <field name="code">B01_340</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1060"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_340_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">340</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_340_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3432C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_340_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-3432C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_341" model="account.report.line">
+            <field name="name">11. Preferred shares</field>
+            <field name="code">B01_341</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1070"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_341_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">341</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_341_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-411121C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_341_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-411121C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_342" model="account.report.line">
+            <field name="name">12. Deferred tax liabilities</field>
+            <field name="code">B01_342</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1080"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_342_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">342</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_342_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-347C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_342_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-347C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_343" model="account.report.line">
+            <field name="name">13. Long-term provisions</field>
+            <field name="code">B01_343</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1090"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_343_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">343</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_343_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-35212C-35222C-35232C-35252C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_343_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-35212C-35222C-35232C-35252C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_344" model="account.report.line">
+            <field name="name">14. Science and technology development fund</field>
+            <field name="code">B01_344</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1100"/>
+            <field name="parent_id" ref="vn_b01_l_330"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_344_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">344</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_344_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-356C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_344_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-356C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_400" model="account.report.line">
+            <field name="name">D – OWNERS' EQUITY</field>
+            <field name="code">B01_400</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1110"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_400_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">400</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_400_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_411.balance + B01_412.balance + B01_413.balance + B01_414.balance + B01_415.balance + B01_416.balance + B01_417.balance + B01_418.balance + B01_419.balance + B01_420.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_400_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_411.opening + B01_412.opening + B01_413.opening + B01_414.opening + B01_415.opening + B01_416.opening + B01_417.opening + B01_418.opening + B01_419.opening + B01_420.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_411" model="account.report.line">
+            <field name="name">1. Owners' contributed capital</field>
+            <field name="code">B01_411</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1120"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_411_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">411</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_411_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_411a.balance + B01_411b.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_411_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_411a.opening + B01_411b.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_411a" model="account.report.line">
+            <field name="name">– Ordinary shares with voting rights</field>
+            <field name="code">B01_411a</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1130"/>
+            <field name="parent_id" ref="vn_b01_l_411"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_411a_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">411a</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_411a_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-411\(41112,4112,4113,4118)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_411a_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-411\(41112,4112,4113,4118)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_411b" model="account.report.line">
+            <field name="name">– Preferred shares</field>
+            <field name="code">B01_411b</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1140"/>
+            <field name="parent_id" ref="vn_b01_l_411"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_411b_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">411b</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_411b_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-41112\(411121)C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_411b_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-41112\(411121)C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_412" model="account.report.line">
+            <field name="name">2. Share premium</field>
+            <field name="code">B01_412</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1150"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_412_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">412</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_412_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4112</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_412_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4112</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_413" model="account.report.line">
+            <field name="name">3. Conversion options on convertible bonds</field>
+            <field name="code">B01_413</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1160"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_413_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">413</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_413_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4113C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_413_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4113C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_414" model="account.report.line">
+            <field name="name">4. Other owners' capital</field>
+            <field name="code">B01_414</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1170"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_414_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">414</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_414_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4118C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_414_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-4118C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_415" model="account.report.line">
+            <field name="name">5. Treasury shares (*)</field>
+            <field name="code">B01_415</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1180"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_415_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">415</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_415_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-419D</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_415_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-419D</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_416" model="account.report.line">
+            <field name="name">6. Asset revaluation differences</field>
+            <field name="code">B01_416</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1190"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_416_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">416</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_416_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-412</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_416_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-412</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_417" model="account.report.line">
+            <field name="name">7. Foreign exchange differences</field>
+            <field name="code">B01_417</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1200"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_417_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">417</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_417_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-413</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_417_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-413</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_418" model="account.report.line">
+            <field name="name">8. Investment and development fund</field>
+            <field name="code">B01_418</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1210"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_418_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">418</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_418_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-414C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_418_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-414C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_419" model="account.report.line">
+            <field name="name">9. Other funds belonging to owners' equity</field>
+            <field name="code">B01_419</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1220"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_419_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">419</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_419_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-418C</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_419_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-418C</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_420" model="account.report.line">
+            <field name="name">10. Undistributed profit after tax</field>
+            <field name="code">B01_420</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1230"/>
+            <field name="parent_id" ref="vn_b01_l_400"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_420_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">420</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_420_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_420a.balance + B01_420b.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_420_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_420a.opening + B01_420b.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_420a" model="account.report.line">
+            <field name="name">– Accumulated undistributed profit to the end of the prior period</field>
+            <field name="code">B01_420a</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1240"/>
+            <field name="parent_id" ref="vn_b01_l_420"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_420a_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">420a</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_420a_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_retained(prior)</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_420a_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_retained(prior)</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_420b" model="account.report.line">
+            <field name="name">– Undistributed profit of the current period</field>
+            <field name="code">B01_420b</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1250"/>
+            <field name="parent_id" ref="vn_b01_l_420"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_420b_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">420b</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_420b_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_retained(current)</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_420b_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_retained(current)</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b01_l_440" model="account.report.line">
+            <field name="name">TOTAL RESOURCES (440 = 300 + 400)</field>
+            <field name="code">B01_440</field>
+            <field name="report_id" ref="vn_report_b01"/>
+            <field name="sequence" eval="1260"/>
+            <field name="expression_ids">
+                <record id="vn_b01_l_440_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">440</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b01_l_440_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_300.balance + B01_400.balance</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="vn_b01_l_440_opening" model="account.report.expression">
+                    <field name="label">opening</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_300.opening + B01_400.opening</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+            </field>
+        </record></odoo>

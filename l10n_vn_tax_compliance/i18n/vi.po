@@ -1,0 +1,162 @@
+# Translation of Odoo Server.
+# * l10n_vn_tax_compliance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tax_compliance
+msgid "Amount (VND)"
+msgstr "Số tiền (VND)"
+
+#. module: l10n_vn_tax_compliance
+msgid "Annual Business License Fee"
+msgstr "Lệ phí môn bài hằng năm"
+
+#. module: l10n_vn_tax_compliance
+msgid "Company"
+msgstr "Công ty"
+
+#. module: l10n_vn_tax_compliance
+msgid "Declaration"
+msgstr "Tờ khai"
+
+#. module: l10n_vn_tax_compliance
+msgid "Declaration number"
+msgstr "Số phiếu khai thuế"
+
+#. module: l10n_vn_tax_compliance
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tax_compliance
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: l10n_vn_tax_compliance
+msgid "Due date"
+msgstr "Hạn thanh toán"
+
+#. module: l10n_vn_tax_compliance
+msgid "Exported"
+msgstr "Đã xuất"
+
+#. module: l10n_vn_tax_compliance
+msgid "Fee name"
+msgstr "Tên lệ phí"
+
+#. module: l10n_vn_tax_compliance
+msgid "GDT XML file"
+msgstr "Tệp XML gửi cơ quan thuế"
+
+#. module: l10n_vn_tax_compliance
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tax_compliance
+msgid "License Fees"
+msgstr "Lệ phí môn bài"
+
+#. module: l10n_vn_tax_compliance
+msgid "Lines"
+msgstr "Dòng"
+
+#. module: l10n_vn_tax_compliance
+msgid "Mark as Paid"
+msgstr "Đánh dấu đã nộp"
+
+#. module: l10n_vn_tax_compliance
+msgid "Paid"
+msgstr "Đã thanh toán"
+
+#. module: l10n_vn_tax_compliance
+msgid "Product or service"
+msgstr "Hàng hoá, dịch vụ"
+
+#. module: l10n_vn_tax_compliance
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: l10n_vn_tax_compliance
+msgid "Tax Compliance"
+msgstr "Tuân thủ thuế"
+
+#. module: l10n_vn_tax_compliance
+msgid "Tax period"
+msgstr "Kỳ thuế"
+
+#. module: l10n_vn_tax_compliance
+msgid "The business license fee was abolished from %(year)s."
+msgstr "Lệ phí môn bài đã bãi bỏ từ năm %(year)s."
+
+#. module: l10n_vn_tax_compliance
+msgid "The eTax XML export of the VAT declaration is not supported yet."
+msgstr "Chưa hỗ trợ xuất XML tờ khai GTGT theo mẫu eTax."
+
+#. module: l10n_vn_tax_compliance
+msgid "Total amount"
+msgstr "Thành tiền"
+
+#. module: l10n_vn_tax_compliance
+msgid "Unit price"
+msgstr "Đơn giá"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT Declaration Line"
+msgstr "Dòng tờ khai GTGT"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT Declaration with GDT XML Export"
+msgstr "Tờ khai GTGT xuất XML cho cơ quan thuế"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT Declarations"
+msgstr "Tờ khai thuế GTGT"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT amount"
+msgstr "Tiền thuế GTGT"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT declaration lines for the tax authority and the business license fee register (Circular 99/2025/TT-BTC)"
+msgstr "Dòng tờ khai thuế GTGT và sổ lệ phí môn bài (Thông tư 99/2025/TT-BTC)"
+
+#. module: l10n_vn_tax_compliance
+msgid "VAT rate"
+msgstr "Thuế suất GTGT"
+
+#. module: l10n_vn_tax_compliance
+msgid "Vietnam - Tax Compliance (Ledgerline)"
+msgstr "Việt Nam - Tuân thủ thuế (Ledgerline)"
+
+#. module: l10n_vn_tax_compliance
+msgid "XML file name"
+msgstr "Tên tệp XML"
+
+#. module: l10n_vn_tax_compliance
+msgid "Year"
+msgstr "Năm"
+
+#. module: l10n_vn_tax_compliance
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: l10n_vn_tax_compliance
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: l10n_vn_tax_compliance
+msgid "Last Updated by"
+msgstr "Người cập nhật cuối"
+
+#. module: l10n_vn_tax_compliance
+msgid "Last Updated on"
+msgstr "Ngày cập nhật cuối"
+
+#. module: l10n_vn_tax_compliance
+msgid "State"
+msgstr "Trạng thái"

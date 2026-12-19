@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vn_closing_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.closing.wizard.form</field>
+        <field name="model">l10n_vn_tt99.closing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Closing Entries to 911">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="journal_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not draft_count">
+                    Draft entries in this period are not closed, post or delete them first: <field name="draft_count" class="oe_inline"/>
+                </div>
+                <p class="text-muted" invisible="line_ids">
+                    No income or expense account has a balance in this period.
+                </p>
+                <field name="line_ids" nolabel="1" readonly="1" invisible="not line_ids">
+                    <list create="0" delete="0" no_open="1">
+                        <field name="account_id"/>
+                        <field name="balance" width="180"/>
+                        <field name="currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <group>
+                    <group>
+                        <field name="result"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="Post closing entries"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vn_closing_wizard" model="ir.actions.act_window">
+        <field name="name">Closing Entries to 911</field>
+        <field name="res_model">l10n_vn_tt99.closing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vn_closing_wizard"
+              name="Closing Entries to 911"
+              parent="account.account_closing_menu"
+              action="action_vn_closing_wizard"
+              groups="account.group_account_user"
+              sequence="30"/>
+</odoo>

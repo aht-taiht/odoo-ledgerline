@@ -1,0 +1,117 @@
+<!-- Vietnam - TT99 Ledgers - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Accounting Books</h1>
+      <p class="lead" style="font-size:20px;">The books of the S-series with the counterpart account of every
+      row, paged on screen and printed in the statutory layout.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_s03b_general_ledger.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="S03b General Ledger"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>A Vietnamese book shows, on every row, the account on the other side of the entry. The general ledger
+      of Odoo shows the journal item, not what it was booked against, so the books are rebuilt in a spreadsheet
+      every month, and the rebuild breaks on the first entry with several accounts on one side.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Each entry is split into pairs of a debit account, a credit account and an amount: a debit of 330
+      against 300 of revenue and 30 of VAT gives two pairs. The book of the debit account shows two rows, each
+      with its own counterpart account. The totals are read from the journal items, so they agree with every
+      other report.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>The books</h3>
+      <ul>
+        <li><b>Journals</b> &mdash; S03a General Journal; the special journals S03a1 Cash Receipts, S03a2 Cash
+        Disbursements, S03a3 Purchases and S03a4 Sales.</li>
+        <li><b>Ledgers</b> &mdash; S03b General Ledger and S38 Account Detail.</li>
+        <li><b>Cash and bank</b> &mdash; S07a Cash Book (detailed cash book) and S08 Bank Book (demand deposits).</li>
+        <li><b>Partners</b> &mdash; S31 Receivable Ledger and S31 Payable Ledger, printed with a debit and a credit
+        balance column like the form (one signed column if the company prefers).</li>
+        <li><b>Registers</b> &mdash; Sales Register and Purchase Register, one row per invoice (no form number:
+        Appendix III leaves the detail books to the needs of the company).</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_s03a1_cash_receipts.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="S03a1 Cash Receipts Journal"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>On screen</h3>
+      <ul>
+        <li>The ledgers have one group per account or partner, with its opening balance, debit, credit and
+        running balance; unfold a group to read its rows. The journals list the entries by date.</li>
+        <li>Rows are read a page at a time, so a year of a busy bank account opens as fast as a quiet one.</li>
+        <li>Search, filter by journal, posted or draft entries, and open the entry behind any row.</li>
+        <li>Export to XLSX, CSV or PDF.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>On paper</h3>
+      <ul>
+        <li>The statutory layout of the Vietnamese statements: the reporting entity, the form reference, the
+        numbered columns and the signature block.</li>
+        <li>Dates are printed day first and amounts with dots, whatever the language of the user.</li>
+        <li>The names of the books and of their columns are available in Vietnamese.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The book numbers follow the list of Appendix III of Circular 99/2025/TT-BTC; their columns and the account
+    lists were prepared from secondary sources and from the account structure of the Odoo Vietnamese
+    localization. Have the books you keep reviewed by a Vietnamese chief accountant.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>When an entry has several accounts on both sides, the split follows the pairing rules of
+      <em>Vietnam - TT99 Counterpart Account Engine</em>, then the order of the account codes. Another split
+      would be just as valid: check the rules against the entries you post most often.</li>
+      <li>Pairs are built when an entry is posted, and for the entries already posted when the engine is
+      installed; after a change of the rules, rebuild them with the recompute wizard of the engine.</li>
+      <li>The inventory ledger by product is a separate module, <em>Vietnam - TT99 Stock Ledger</em>.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module; it brings the counterpart accounts and the Vietnamese statements with it.</li>
+      <li>Open <em>Accounting &gt; TT99 &gt; Accounting Ledgers</em> and choose a book.</li>
+      <li>Pick the period, unfold an account, print or export.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes. It needs the Odoo Vietnamese localization and
+    <em>Ledgerline Reports</em>, both free.</p>
+    <p><b>Why do the rows of a book add up to more rows than journal items?</b><br/>A journal item booked
+    against several accounts is shown once per counterpart account, as a Vietnamese book is written. The
+    totals are those of the journal items.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

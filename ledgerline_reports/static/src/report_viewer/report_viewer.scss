@@ -1,0 +1,281 @@
+// Ledgerline report viewer (S-01). Layout only; colours come from Odoo variables.
+
+.o_ledgerline_report {
+    --ll-name-w: 420px;
+    --ll-num-w: 130px;
+    background-color: $o-view-background-color;
+    min-height: 0;
+
+    .o_ll_search {
+        min-width: 260px;
+        max-width: 520px;
+
+        kbd {
+            font-size: 0.75em;
+        }
+    }
+
+    .o_ll_dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: $o-gray-500;
+
+        &.o_ll_dot_fresh {
+            background-color: $o-success;
+        }
+
+        &.o_ll_dot_stale {
+            background-color: $o-warning;
+        }
+
+        &.o_ll_dot_error {
+            background-color: $o-danger;
+        }
+    }
+
+    .o_ll_options {
+        overflow-x: auto;
+
+        .o_ll_mod {
+            border-color: $o-action;
+            box-shadow: inset 0 0 0 1px $o-action;
+        }
+    }
+
+    .o_ll_grid_wrapper {
+        min-height: 0;
+        border: 1px solid $o-gray-300;
+        border-radius: $border-radius;
+
+        &.o_ll_updating .o_ll_body,
+        &.o_ll_stale .o_ll_body {
+            opacity: 0.6;
+        }
+    }
+
+    .o_ll_progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 40%;
+        z-index: 3;
+        background-color: $o-action;
+        animation: o_ll_progress 1.2s ease-in-out infinite;
+    }
+
+    .o_ll_grid {
+        position: absolute;
+        inset: 0;
+        overflow: auto;
+        outline: none;
+
+        &:focus-visible {
+            box-shadow: inset 0 0 0 2px $o-action;
+        }
+    }
+
+    .o_ll_head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background-color: $o-view-background-color;
+    }
+
+    .o_ll_row {
+        display: grid;
+        grid-template-columns: var(--ll-name-w) repeat(var(--ll-cols, 1), minmax(var(--ll-num-w), 1fr));
+        min-width: calc(var(--ll-name-w) + var(--ll-cols, 1) * var(--ll-num-w));
+        height: var(--ll-row-h, 32px);
+        align-items: center;
+        border-bottom: 1px solid $o-gray-200;
+        cursor: default;
+    }
+
+    .o_ll_header,
+    .o_ll_grouphead {
+        font-weight: $font-weight-bold;
+        border-bottom-color: $o-gray-300;
+    }
+
+    .o_ll_sticky_group {
+        background-color: $o-gray-100;
+        border-bottom-color: $o-gray-300;
+    }
+
+    .o_ll_cell {
+        padding: 0 8px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_ll_name {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 100%;
+        background-color: inherit;
+    }
+
+    .o_ll_body .o_ll_row,
+    .o_ll_head .o_ll_row {
+        background-color: $o-view-background-color;
+    }
+
+    .o_ll_num {
+        text-align: right;
+    }
+
+    .o_ll_caret {
+        width: 24px;
+        min-width: 24px;
+        text-align: center;
+    }
+
+    .o_ll_account,
+    .o_ll_group {
+        font-weight: 600;
+    }
+
+    .o_ll_section {
+        font-weight: $font-weight-bold;
+        border-top: 2px solid $o-gray-400;
+    }
+
+    .o_ll_total {
+        font-weight: $font-weight-bold;
+        border-top: 1px solid $o-gray-700;
+    }
+
+    .o_ll_undistributed .o_ll_name {
+        font-style: italic;
+    }
+
+    .o_ll_detail {
+        font-size: 0.95em;
+    }
+
+    .o_ll_audit {
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline dotted;
+        }
+    }
+
+    .o_ll_focus {
+        background-color: $o-gray-100 !important;
+        box-shadow: inset 2px 0 0 $o-action;
+    }
+
+    .o_ll_cellfocus {
+        outline: 2px solid $o-action;
+        outline-offset: -2px;
+    }
+
+    mark {
+        padding: 0;
+        background-color: rgba($o-warning, 0.35);
+    }
+
+    .o_ll_bone {
+        display: inline-block;
+        width: 120px;
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, $o-gray-200 25%, $o-gray-100 50%, $o-gray-200 75%);
+        background-size: 200% 100%;
+        animation: o_ll_shimmer 1.4s infinite;
+    }
+
+    .o_ll_mini_progress {
+        display: inline-block;
+        width: 80px;
+        height: 4px;
+        background-color: $o-gray-200;
+        border-radius: 2px;
+
+        > span {
+            display: block;
+            height: 100%;
+            background-color: $o-action;
+            border-radius: 2px;
+        }
+    }
+
+    &.o_ll_compact {
+        font-size: 0.93em;
+    }
+
+    @include media-breakpoint-down(md) {
+        --ll-name-w: 220px;
+        --ll-num-w: 110px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .o_ll_bone,
+        .o_ll_progress {
+            animation: none;
+        }
+    }
+}
+
+@keyframes o_ll_shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes o_ll_progress {
+    0% {
+        left: -40%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.o_ledgerline_report .o_ll_check,
+.dropdown-menu .o_ll_check {
+    display: inline-block;
+    width: 1.2em;
+}
+
+.o_ledgerline_report {
+    .o_ll_sortable {
+        cursor: pointer;
+        text-decoration: underline dotted;
+    }
+
+    .o_ll_editable {
+        background-color: rgba($o-action, 0.06);
+        cursor: text;
+    }
+
+    .o_ll_row_menu {
+        visibility: hidden;
+        min-width: 24px;
+    }
+
+    .o_ll_row:hover .o_ll_row_menu,
+    .o_ll_focus .o_ll_row_menu {
+        visibility: visible;
+    }
+
+    .o_ll_gapfill {
+        border-bottom: 0;
+        background: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba($o-gray-300, 0.25) 6px, rgba($o-gray-300, 0.25) 12px);
+    }
+}

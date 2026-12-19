@@ -1,0 +1,2664 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ledgerline_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 07:45+0000\n"
+"PO-Revision-Date: 2026-11-19 07:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "%(lines)s lines · %(unfolded)s unfolded"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid ""
+"%(lines)s matching lines in %(groups)s accounts · searched every journal "
+"item of the period."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "%s (adjustment)"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "%s accounts"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "%s comparison periods"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+msgid "%s days"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.module.module,description:base.module_ledgerline_reports
+msgid ""
+"==================\n"
+"Ledgerline Reports\n"
+"==================\n"
+"\n"
+"Fast General Ledger and Trial Balance for Odoo 20 Community, computed on the\n"
+"``account.report`` definitions of Odoo (no parallel report model).\n"
+"\n"
+"Highlights\n"
+"==========\n"
+"\n"
+"* One database scan for every period and comparison column.\n"
+"* Journal items load page by page (keyset pagination): opening an account with\n"
+"  hundreds of thousands of lines shows the first page immediately, with an exact\n"
+"  running balance on every page.\n"
+"* Search runs on every journal item of the period, not only on loaded lines.\n"
+"* Figures are reused while the ledger has not changed, always shown with the\n"
+"  time they were computed (\"Up to date · computed 09:41\").\n"
+"* Keyboard first: arrows, Enter, ``/``, ``?``; ARIA treegrid.\n"
+"\n"
+"Requirements\n"
+"============\n"
+"\n"
+"* PostgreSQL 16 or later (required by Odoo 20).\n"
+"* The ``unaccent`` extension is optional: when present, search ignores accents.\n"
+"\n"
+"For developers\n"
+"==============\n"
+"\n"
+"* Reports are ``account.report`` records with the ``ledgerline_handler`` field set to\n"
+"  an AbstractModel inheriting ``ledgerline.report.handler``. See the hooks of that\n"
+"  model to add a report without changing the engine.\n"
+"* Cached figures are invalidated by ORM writes on journal entries, reconciliations,\n"
+"  manual report values and accounts. A module writing journal items with raw SQL\n"
+"  must call ``env[\"ledgerline.ledger.change\"].ledgerline_mark_ledger_changed(company_ids)``;\n"
+"  otherwise cached figures expire after 24 hours or on *Refresh*.\n"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.constraint,message:ledgerline_reports.constraint_ledgerline_report_cache_key_unique
+msgid "A cache key is unique."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.constraint,message:ledgerline_reports.constraint_ledgerline_ledger_change_company_txid_unique
+msgid "A transaction is logged once per company."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_account
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_account
+#: model:ir.model,name:ledgerline_reports.model_account_account
+msgid "Account"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Account hierarchy"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_account_report
+msgid "Accounting Report"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_account_report_external_value
+msgid "Accounting Report External Value"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_aged
+msgid "Aged Partner Balance Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_aged_payable
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_aged_payable
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_aged_payable
+msgid "Aged Payable"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_aged_payable
+msgid "Aged Payable Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_aged_receivable
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_aged_receivable
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_aged_receivable
+msgid "Aged Receivable"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_aged_receivable
+msgid "Aged Receivable Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_aging_basis
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_aging_basis
+msgid "Aging based on"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_aging_interval
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_aging_interval
+msgid "Aging period length (days)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_aging_periods
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_aging_periods
+msgid "Aging periods"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py:0
+msgid "Aging periods: 1 to 12 periods of 1 to 365 days."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "All exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "All journals"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Alt"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+#: model:account.report.column,name:ledgerline_reports.report_bank_reconciliation_column_amount
+msgid "Amount"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_amount_currency
+msgid "Amount Currency"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Amounts in %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Amounts in millions of %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Amounts in thousands of %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Apply"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/computation.py:0
+msgid "As of %(date)s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "As of %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_ta
+msgid "Assets"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__attachment_id
+msgid "Attachment"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__expires_at
+msgid "Available until"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_export_threshold
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_export_threshold
+msgid "Background export from (rows)"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_balance_sheet_column_balance
+#: model:account.report.column,name:ledgerline_reports.report_cash_flow_column_balance
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_balance
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_balance
+#: model:account.report.column,name:ledgerline_reports.report_profit_loss_column_balance
+msgid "Balance"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_balance_sheet
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_balance_sheet
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_balance_sheet
+msgid "Balance Sheet"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_balance_sheet
+msgid "Balance Sheet Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Balance of %(account)s per the general ledger"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_bank_reconciliation
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_bank_reconciliation
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_bank_reconciliation
+msgid "Bank Reconciliation Report"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_bank_reconciliation
+msgid "Bank Reconciliation Report Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_ba
+msgid "Bank and Cash Accounts"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py:0
+msgid "Between 1 and 10 exports can run at the same time."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__file_format__csv
+msgid "CSV"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Cancel"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__cancel_requested
+msgid "Cancel Requested"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "Cancel the export before deleting it."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Cancelled · figures from %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_cash_flow
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_cash_flow
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_cash_flow
+msgid "Cash Flow Statement"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_cash_flow
+msgid "Cash Flow Statement Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash and cash equivalents, beginning of period"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash and cash equivalents, closing balance"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid ""
+"Cash at beginning plus cash movements differs from cash at end by %(amount)s"
+" (%(period)s)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash flows from financing activities"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash flows from investing activities"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash flows from operating activities"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid "Cash flows from unclassified activities"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_ledger_change__changed_at
+msgid "Changed At"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__checkpoint
+msgid "Checkpoint"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Clear search"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Clear the search, then cancel the computation"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Comfortable"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_communication
+msgid "Communication"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Compact"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: model:ir.model,name:ledgerline_reports.model_res_company
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__company_id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_ledger_change__company_id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__company_ids_key
+msgid "Company Ids Key"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Compare: %(label)s × %(count)s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Compare: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Compare: none"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Comparison"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Compute again"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__computed_at
+msgid "Computed At"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Computed at"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Computing…"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml:0
+msgid "Condition:"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Continue from here ↓"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Copy link"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_cor
+msgid "Cost of Revenue"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Create a bank journal to use this report."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_credit
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_credit
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_credit
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_credit
+msgid "Credit"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_cc
+msgid "Credit Cards"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Ctrl"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_amount_currency
+msgid "Currency"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_ca
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_cas
+msgid "Current Assets"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_cl
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_cli
+msgid "Current Liabilities"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_cye
+msgid "Current Year Earnings"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Custom…"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "D"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_date
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_date
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_date
+msgid "Date"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_debit
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_debit
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_debit
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_debit
+msgid "Debit"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Default columns of the aged receivable and payable reports."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__definition_version
+msgid "Definition Version"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Density"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_dep
+msgid "Depreciation"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Difference"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Dismiss"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_account__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_move__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_partial_reconcile__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_report__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_report_external_value__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged_payable__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged_receivable__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_balance_sheet__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_bank_reconciliation__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_cash_flow__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_general_ledger__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_generic_tax__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_journal__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_ledger__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_partner_ledger__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_trial_balance__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_ledger_change__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_handler__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__display_name
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Download"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_aged_payable_column_date_maturity
+#: model:account.report.column,name:ledgerline_reports.report_aged_receivable_column_date_maturity
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_date_maturity
+msgid "Due Date"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__res_company__ledgerline_aging_basis__due_date
+msgid "Due date"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "End"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "End of last fiscal year"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "End of last month"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "End of last quarter"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+msgid "Ending"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_ending_credit
+msgid "Ending Credit"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_ending_debit
+msgid "Ending Debit"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Enter"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Enter a number."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_eq
+msgid "Equity"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Esc"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Exact: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_exp
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_opex
+msgid "Expenses"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Export"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml:0
+msgid "Export CSV"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml:0
+msgid "Export XLSX"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Export again"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "Export failed: %(name)s. %(reason)s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js:0
+msgid "Export failed: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_export_retention_days
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_export_retention_days
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Export files are deleted after this number of days."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py:0
+msgid "Export files can be kept between 1 and 365 days."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py:0
+msgid "Export limits must be greater than 0."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid ""
+"Export started — %(name)s · about %(rows)s rows. Keep working — we will "
+"notify you when the file is ready."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Export with current options · about %s rows"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_export_concurrency
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_export_concurrency
+msgid "Exports running at the same time"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Exports will contain matching lines only."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Exports with more rows run in the background, so you can keep working."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_export_threshold
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_export_threshold
+msgid ""
+"Exports with more rows run in the background; smaller ones download "
+"immediately."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__failed
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.module.module,summary:base.module_ledgerline_reports
+msgid ""
+"Fast financial reports for Odoo Community: balance sheet, P&L, ledgers, aged"
+" balances, tax and cash flow, with background exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Figures may be outdated — refreshing…"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__file_format
+msgid "File Format"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__file_size
+msgid "File Size"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Filtered by search: \"%s\""
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Filters"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__finished_at
+msgid "Finished At"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "First"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "First / last line of the group"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_fa
+msgid "Fixed Assets"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Fold all"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Fold the line, or go to its parent"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Format"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Formula error: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Formula error: circular reference"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Formula error: division by zero (shown as 0)"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "From"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_general_ledger
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_general_ledger
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_general_ledger
+msgid "General Ledger"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_general_ledger
+msgid "General Ledger Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_generic_tax
+msgid "Generic Tax Report Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Go to My Exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_gp
+msgid "Gross Profit"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Group code"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Group name"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Hide zero lines"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__hit_count
+msgid "Hit Count"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Hold Alt anywhere in Odoo to see the letters of every button."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Home"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml:0
+msgid "How this figure is computed"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_account__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_move__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_move_line__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_partial_reconcile__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_report__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_report_external_value__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged_payable__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_aged_receivable__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_balance_sheet__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_bank_reconciliation__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_cash_flow__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_general_ledger__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_generic_tax__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_journal__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_ledger__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_partner_ledger__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_handler_trial_balance__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_ledger_change__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_handler__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__message_has_error
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Include draft entries"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/models/account_report.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Includes draft entries"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Initial balance"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Instant download"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: model:account.report.column,name:ledgerline_reports.report_aged_payable_column_invoice_date
+#: model:account.report.column,name:ledgerline_reports.report_aged_receivable_column_invoice_date
+msgid "Invoice Date"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__res_company__ledgerline_aging_basis__invoice_date
+msgid "Invoice date"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_journal
+msgid "Journal"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Journal Items"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_journal
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_journal
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_journal
+msgid "Journal Report"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_journal
+msgid "Journal Report Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Journals: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Journals: %s selected"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Journals: All"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_export_retention_days
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_export_retention_days
+msgid "Keep export files (days)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__key
+msgid "Key"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "L"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_label
+msgid "Label"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__lang
+msgid "Lang"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.actions.act_window,help:ledgerline_reports.ledgerline_export_job_action
+msgid ""
+"Large exports from any report run here in the background, so you can keep "
+"working. Use Export on a report to start one."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Last"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__last_hit_at
+msgid "Last Hit At"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Last fiscal year"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Last month"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Last quarter"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Last statement ending balance"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_ledger_change
+msgid "Ledger Change Log"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_ledger
+msgid "Ledger Handler (base)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_report_handler
+msgid "Ledgerline Report Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.module.module,shortdesc:base.module_ledgerline_reports
+msgid "Ledgerline Reports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_account_report__ledgerline_handler
+msgid "Ledgerline handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.actions.report,name:ledgerline_reports.action_report_pdf
+msgid "Ledgerline report"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Ledgerline — Exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Ledgerline — Reports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.actions.server,name:ledgerline_reports.ir_cron_ledgerline_reports_cleanup_ir_actions_server
+msgid "Ledgerline: clean up exports and report cache"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.actions.server,name:ledgerline_reports.ir_cron_ledgerline_export_runner_ir_actions_server
+msgid "Ledgerline: run background exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_ledgers
+msgid "Ledgers"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Level"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_tl
+msgid "Liabilities"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_le
+msgid "Liabilities + Equity"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Line actions"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Line actions (Shift+F10)"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+#: model:account.report.column,name:ledgerline_reports.report_bank_reconciliation_column_count
+msgid "Lines"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid ""
+"Link copied. People who open it see the same options, within their own "
+"access rights."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Loaded %(loaded)s of %(total)s lines"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Loading lines %(from)s–%(to)s…"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_pdf_max_rows
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_pdf_max_rows
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Longer reports can be exported as XLSX or CSV only."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Manual value"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_partner_ledger_column_matching
+msgid "Matching"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_export_concurrency
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_export_concurrency
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid "Maximum number of background exports running at once for this company."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Millions"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__res_company__ledgerline_tax_periodicity__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Move"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js:0
+#: model:ir.actions.act_window,name:ledgerline_reports.ledgerline_export_job_action
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_my_exports
+msgid "My Exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "My exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__name
+msgid "Name"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "Net"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_nep
+msgid "Net Profit"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Next figure in the line"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.actions.act_window,help:ledgerline_reports.ledgerline_export_job_action
+msgid "No exports yet"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "No lines match \"%(search)s\" in %(period)s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "No posted journal items in %s."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_nca
+msgid "Non-current Assets"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_nl
+msgid "Non-current Liabilities"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "None"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: model:account.report.column,name:ledgerline_reports.report_aged_payable_column_not_due
+#: model:account.report.column,name:ledgerline_reports.report_aged_receivable_column_not_due
+msgid "Not Due"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Not computed"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Not supported by this version: %s. Other lines are computed normally."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Number of periods"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: model:account.report.column,name:ledgerline_reports.report_aged_payable_column_older
+#: model:account.report.column,name:ledgerline_reports.report_aged_receivable_column_older
+msgid "Older"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "One screen up / down"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Only accounting administrators can change manual values."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+msgid "Open partner"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_form
+msgid "Open the report"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+msgid "Opening"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_opening_credit
+msgid "Opening Credit"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.column,name:ledgerline_reports.report_trial_balance_column_opening_debit
+msgid "Opening Debit"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__options
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Options"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__options_summary
+msgid "Options Summary"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_oex
+msgid "Other Expenses"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_oi
+msgid "Other Income"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Other entries on the bank account, not from transactions"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Outstanding payments"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Outstanding receipts"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__own_txid
+msgid "Own Txid"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__file_format__pdf
+msgid "PDF"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_pdf_max_rows
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_pdf_max_rows
+msgid "PDF limit (rows)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_account_partial_reconcile
+msgid "Partial Reconcile"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py:0
+#: model:account.report.column,name:ledgerline_reports.report_general_ledger_column_partner
+msgid "Partner"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_partner_ledger
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_partner_ledger
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_partner_ledger
+msgid "Partner Ledger"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_partner_ledger
+msgid "Partner Ledger Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+msgid "Partners: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_pay
+msgid "Payables"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__payload
+msgid "Payload"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__payload_size
+msgid "Payload Size"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Period"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid ""
+"Period used by reports that open on the current or previous tax return."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "PgDn"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "PgUp"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Posted entries"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Posted entries only"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_pre
+msgid "Prepayments"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Press ? for keyboard shortcuts"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Previous / next line"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_pye
+msgid "Previous Years Unallocated Earnings"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Previous month"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Previous period"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_profit_loss
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_profit_loss
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_profit_loss
+msgid "Profit and Loss"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__progress
+msgid "Progress"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.constraint,message:ledgerline_reports.constraint_ledgerline_export_job_progress_range
+msgid "Progress is a percentage."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "Purchases"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__res_company__ledgerline_tax_periodicity__quarterly
+msgid "Quarterly"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "R"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__done
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "Ready"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_rec
+msgid "Receivables"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Recompute without using saved figures"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_cache_enabled
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_cache_enabled
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.res_config_settings_view_form
+msgid ""
+"Reopening a report while the ledger has not changed shows the figures "
+"computed earlier, with the time they were computed."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__report_id
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__report_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "Report"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_export_job
+msgid "Report Export"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_report_cache
+msgid "Report Result Cache"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Report options"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Requested"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__user_id
+msgid "Requested by"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Reset options"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_re
+msgid "Retained Earnings"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Retry"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_cache_enabled
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_cache_enabled
+msgid "Reuse computed report figures"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_profit_loss_line_rev
+msgid "Revenue"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Rounding"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__rows_done
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Rows"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__rows_estimated
+msgid "Rows (estimated)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__state__running
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "Running"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Runs in background"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "Sales"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Same period last year"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Search"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Search accounts, partners, entry numbers, labels and references"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Search accounts, partners, references…"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid ""
+"Search looks at account codes and names, partners, entry numbers, labels and"
+" references."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Search: \"%s\""
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "See the journal items behind a figure, or open the entry"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid ""
+"Selected companies use different currencies. Currency translation will be "
+"available in a later version. Showing %(company)s only."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Single-key shortcuts (/, ?, *)"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__file_size_label
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+msgid "Size"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_report_cache__snapshot
+msgid "Snapshot"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py:0
+msgid ""
+"Some cash movements are not classified. Add the Operating, Investing or "
+"Financing tag to the counterpart accounts to classify them."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Some filters from the link were ignored: %s."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_export_job__state
+msgid "State"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_search
+msgid "Status"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Still computing — large period"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Tab"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "Tax"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_tax
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_tax
+msgid "Tax Report"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_tax_amount
+msgid "Tax amount"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_tax_base
+msgid "Tax base"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_company__ledgerline_tax_periodicity
+#: model:ir.model.fields,field_description:ledgerline_reports.field_res_config_settings__ledgerline_tax_periodicity
+msgid "Tax return periodicity"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+msgid "Tax summary · %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: model:account.report.column,name:ledgerline_reports.report_journal_column_taxes
+msgid "Taxes"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_account_report__ledgerline_handler
+msgid ""
+"Technical name of the handler model computing this report in Ledgerline "
+"(empty: the root report's handler, then the generic engine)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid ""
+"The bank account balance differs from the statements by %(amount)s. Check "
+"the lines above (transactions not in a statement, other entries)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "The export could not be completed (%(error)s). Retry is safe."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "The export failed."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "The link could not be copied. Copy it from the address bar."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py:0
+msgid "The report options changed. Reload the report."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid ""
+"The server did not answer (timeout after 120 s). Your previous figures are "
+"still shown."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "The server did not answer."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py:0
+msgid "The sort order changed. Reload the lines."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml:0
+msgid "This PDF would be too long"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid ""
+"This PDF would be too long. Export the same figures as XLSX or CSV instead."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.js:0
+msgid ""
+"This PDF would have about %(rows)s lines (limit: %(max)s). Export the same "
+"figures as XLSX or CSV instead, or fold some lines and try again."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "This action is not available on this line."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "This action is not available on this report."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "This export has no file to download."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "This figure cannot be edited."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "This figure cannot be traced to journal items."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "This figure has no explanation."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "This fiscal year"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_report_handler.py:0
+msgid "This line has no journal items to show."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "This list"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "This month"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py:0
+#: code:addons/ledgerline_reports/models/ledgerline_report_handler.py:0
+msgid "This page link is no longer valid. Reload the report."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "This quarter"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid ""
+"This report is not available for %(company)s (country or chart of accounts)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Thousands"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "To"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Today"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Too large — max %s rows"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Top / bottom of the report"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: code:addons/ledgerline_reports/handlers/journal.py:0
+#: code:addons/ledgerline_reports/handlers/ledger_base.py:0
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml:0
+#: model:account.report.column,name:ledgerline_reports.report_aged_payable_column_total
+#: model:account.report.column,name:ledgerline_reports.report_aged_receivable_column_total
+msgid "Total"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/balance_sheet.py:0
+msgid ""
+"Total assets differ from liabilities + equity by %(amount)s (%(period)s). "
+"Check entries posted on off-balance or unclassified accounts."
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_report_cache__own_txid
+msgid ""
+"Transaction id of the computation, when it had one (same-transaction "
+"changes)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Transactions not in a statement"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report,name:ledgerline_reports.report_trial_balance
+#: model:ir.actions.client,name:ledgerline_reports.ledgerline_report_action_trial_balance
+#: model:ir.ui.menu,name:ledgerline_reports.ledgerline_reports_menu_trial_balance
+msgid "Trial Balance"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model,name:ledgerline_reports.model_ledgerline_handler_trial_balance
+msgid "Trial Balance Handler"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,field_description:ledgerline_reports.field_ledgerline_ledger_change__txid
+msgid "Txid"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:account.report.line,name:ledgerline_reports.report_balance_sheet_line_unal
+msgid "Unallocated Earnings"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/payload.py:0
+msgid "Undefined"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py:0
+msgid "Undistributed Profits/Losses"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Unfold all"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Unfold every child line"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml:0
+msgid "Unfold the line"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Unfolded lines were not saved in the link."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Units"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py:0
+msgid "Unknown Partner"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Unknown file format."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Unknown page direction."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py:0
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Unreconciled only"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py:0
+msgid "Unreconciled transactions (information)"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Up to date · computed %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "Updating…"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_res_company__ledgerline_tax_periodicity
+#: model:ir.model.fields,help:ledgerline_reports.field_res_config_settings__ledgerline_tax_periodicity
+msgid ""
+"Used by reports that open on the current or previous tax return period."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "Variant"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "View"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "View in My Exports"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model:ir.model.fields,help:ledgerline_reports.field_ledgerline_export_job__checkpoint
+msgid "Where an interrupted export resumes (technical)."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reports.selection__ledgerline_export_job__file_format__xlsx
+msgid "XLSX"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js:0
+msgid "Your export is ready — %(name)s · %(rows)s rows"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "Your export is ready: %(name)s · %(rows)s rows."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "all lines: %s"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py:0
+msgid "invoice_date"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "previous period"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "purchase"
+msgstr ""
+
+#. module: ledgerline_reports
+#: model_terms:ir.ui.view,arch_db:ledgerline_reports.ledgerline_export_job_view_kanban
+msgid "rows"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "same period last year"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py:0
+msgid "tax"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid "· not applied"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js:0
+msgid "… %s lines not loaded"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml:0
+msgid ""
+"↑↓ move · →← unfold/fold · Enter see journal items · / search · ? shortcuts"
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "An export can only keep the file it produced."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py:0
+msgid "Reports are available to accounting users with read-only access or more."
+msgstr ""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py:0
+msgid "The export stopped making progress and was cancelled after %(count)s tries. Export fewer rows or use XLSX or CSV instead."
+msgstr ""

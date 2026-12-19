@@ -1,0 +1,382 @@
+# Translation of Odoo Server.
+# * l10n_vn_tt99_ledgers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Posting date"
+msgstr "Ngày ghi sổ"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Voucher"
+msgstr "Chứng từ"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Description"
+msgstr "Diễn giải"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Partner"
+msgstr "Đối tượng"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Counterpart account"
+msgstr "TK đối ứng"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Debit"
+msgstr "Nợ"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Credit"
+msgstr "Có"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Balance"
+msgstr "Số dư"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Receipts"
+msgstr "Thu"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Payments"
+msgstr "Chi"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Deposited"
+msgstr "Gửi vào"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Withdrawn"
+msgstr "Rút ra"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Cash in hand"
+msgstr "Tồn quỹ"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Balance in bank"
+msgstr "Số dư tiền gửi"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Receivable balance"
+msgstr "Dư nợ phải thu"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Payable balance"
+msgstr "Dư có phải trả"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03b General Ledger"
+msgstr "Sổ Cái (S03b)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S38 Account Detail"
+msgstr "Sổ chi tiết tài khoản (S38)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S07a Cash Book"
+msgstr "Sổ kế toán chi tiết quỹ tiền mặt (S07a)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S08 Bank Book"
+msgstr "Sổ tiền gửi không kỳ hạn (S08)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "%(count)s journal items of this period have no counterpart pair (entries posted before the counterpart module was installed, or draft entries): they are in the totals but not in the rows. Recompute the pairs from Accounting > TT99."
+msgstr "%(count)s dòng bút toán của kỳ này chưa có cặp đối ứng (bút toán ghi sổ trước khi cài module đối ứng, hoặc bút toán nháp): số tiền có trong tổng nhưng không có trong các dòng. Hãy tính lại cặp đối ứng ở Kế toán > TT99."
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam - TT99 Ledgers (Ledgerline)"
+msgstr "Việt Nam - Sổ kế toán TT99 (Ledgerline)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Ledgers read by Counterpart Pairs (mixin)"
+msgstr "Sổ Việt Nam đọc theo cặp đối ứng (mixin)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S02c Cash Book Handler"
+msgstr "Bộ xử lý sổ quỹ tiền mặt S02c"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03b General Ledger Handler"
+msgstr "Bộ xử lý sổ Cái S03b"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S31 Bank Book Handler"
+msgstr "Bộ xử lý sổ tiền gửi ngân hàng S31"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S38 Account Detail Handler"
+msgstr "Bộ xử lý sổ chi tiết tài khoản S38"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Receivable balance (debit +, credit -)"
+msgstr "Số dư phải thu (Nợ +, Có -)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Payable balance (debit +, credit -)"
+msgstr "Số dư phải trả (Nợ +, Có -)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S31 Receivable Ledger"
+msgstr "Sổ chi tiết thanh toán với người mua (S31)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S31 Payable Ledger"
+msgstr "Sổ chi tiết thanh toán với người bán (S31)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Debit - Credit"
+msgstr "Nợ - Có"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Tax code"
+msgstr "Mã số thuế"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Total"
+msgstr "Tổng cộng"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Tax"
+msgstr "Thuế"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Untaxed amount"
+msgstr "Chưa thuế"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Revenue"
+msgstr "Doanh thu"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Receivables"
+msgstr "Phải thu"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Payables"
+msgstr "Phải trả"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Expenses"
+msgstr "Chi phí"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Inventory"
+msgstr "Hàng tồn kho"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Other"
+msgstr "Khác"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03a General Journal"
+msgstr "Sổ Nhật ký chung (S03a)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Sales Register"
+msgstr "Sổ bán hàng theo hoá đơn"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Purchase Register"
+msgstr "Sổ mua hàng theo hoá đơn"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03a1 Cash Receipts Journal"
+msgstr "Nhật ký thu tiền (S03a1)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03a2 Cash Disbursements Journal"
+msgstr "Nhật ký chi tiền (S03a2)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03a3 Purchases Journal"
+msgstr "Nhật ký mua hàng (S03a3)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "S03a4 Sales Journal"
+msgstr "Nhật ký bán hàng (S03a4)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry of Finance)"
+msgstr "(Ban hành kèm theo Thông tư số 99/2025/TT-BTC ngày 27/10/2025 của Bộ Tài chính)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "ACCOUNT DETAIL LEDGER"
+msgstr "SỔ CHI TIẾT TÀI KHOẢN"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "DEMAND DEPOSIT BOOK"
+msgstr "SỔ TIỀN GỬI KHÔNG KỲ HẠN"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "DETAILED CASH BOOK"
+msgstr "SỔ KẾ TOÁN CHI TIẾT QUỸ TIỀN MẶT"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "CASH DISBURSEMENTS JOURNAL"
+msgstr "NHẬT KÝ CHI TIỀN"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "CASH RECEIPTS JOURNAL"
+msgstr "NHẬT KÝ THU TIỀN"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Form No. %(code)s"
+msgstr "Mẫu số %(code)s"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "GENERAL JOURNAL"
+msgstr "SỔ NHẬT KÝ CHUNG"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "GENERAL LEDGER"
+msgstr "SỔ CÁI"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "DETAILED LEDGER OF PAYMENTS WITH SUPPLIERS"
+msgstr "SỔ CHI TIẾT THANH TOÁN VỚI NGƯỜI BÁN"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "PURCHASE REGISTER"
+msgstr "SỔ MUA HÀNG"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "PURCHASES JOURNAL"
+msgstr "NHẬT KÝ MUA HÀNG"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "DETAILED LEDGER OF PAYMENTS WITH CUSTOMERS"
+msgstr "SỔ CHI TIẾT THANH TOÁN VỚI NGƯỜI MUA"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "SALES JOURNAL"
+msgstr "NHẬT KÝ BÁN HÀNG"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "SALES REGISTER"
+msgstr "SỔ BÁN HÀNG"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Invoice Register Handler (base)"
+msgstr "Bộ xử lý sổ hoá đơn Việt Nam (nền)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03a General Journal Handler"
+msgstr "Bộ xử lý sổ Nhật ký chung S03a"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03a1 Cash Receipts Journal Handler"
+msgstr "Bộ xử lý nhật ký thu tiền S03a1"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03a2 Cash Disbursements Journal Handler"
+msgstr "Bộ xử lý nhật ký chi tiền S03a2"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03a3 Purchases Journal Handler"
+msgstr "Bộ xử lý nhật ký mua hàng S03a3"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S03a4 Sales Journal Handler"
+msgstr "Bộ xử lý nhật ký bán hàng S03a4"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S07 Sales Register Handler"
+msgstr "Bộ xử lý sổ bán hàng S07"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S08 Purchase Register Handler"
+msgstr "Bộ xử lý sổ mua hàng S08"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S10 Receivable Ledger Handler"
+msgstr "Bộ xử lý sổ phải thu S10"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S21 Payable Ledger Handler"
+msgstr "Bộ xử lý sổ phải trả S21"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Special Journal Handler (base)"
+msgstr "Bộ xử lý nhật ký đặc thù Việt Nam (nền)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnamese accounting books S-series (Circular 99/2025/TT-BTC) with counterpart accounts, paged and printable"
+msgstr "Sổ kế toán S-series theo Thông tư 99/2025/TT-BTC, có tài khoản đối ứng, phân trang và in được"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "TT99 Counterpart Pair"
+msgstr "Cặp đối ứng TT99"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Company"
+msgstr "Công ty"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Config Settings"
+msgstr "Thiết lập cấu hình"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Partner ledgers: balance in debit and credit columns"
+msgstr "Sổ công nợ: số dư tách cột Nợ và cột Có"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Print the receivable and payable ledgers (S31-DN) with a debit and a credit balance column, as in Appendix III of Circular 99. Untick to print one signed balance column."
+msgstr "In sổ chi tiết thanh toán với người mua, người bán (S31-DN) có cột số dư Nợ và cột số dư Có như mẫu tại Phụ lục III Thông tư 99. Bỏ chọn để in một cột số dư có dấu."
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Transactions"
+msgstr "Số phát sinh"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Partner Ledger (S31-DN) Base Handler"
+msgstr "Bộ xử lý gốc sổ chi tiết thanh toán (S31-DN)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Purchase Register Handler"
+msgstr "Bộ xử lý sổ mua hàng theo hoá đơn"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S07a Cash Book Handler"
+msgstr "Bộ xử lý sổ kế toán chi tiết quỹ tiền mặt (S07a)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S08 Bank Book Handler"
+msgstr "Bộ xử lý sổ tiền gửi không kỳ hạn (S08)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S31 Payable Ledger Handler"
+msgstr "Bộ xử lý sổ chi tiết thanh toán với người bán (S31)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam S31 Receivable Ledger Handler"
+msgstr "Bộ xử lý sổ chi tiết thanh toán với người mua (S31)"
+
+#. module: l10n_vn_tt99_ledgers
+msgid "Vietnam Sales Register Handler"
+msgstr "Bộ xử lý sổ bán hàng theo hoá đơn"

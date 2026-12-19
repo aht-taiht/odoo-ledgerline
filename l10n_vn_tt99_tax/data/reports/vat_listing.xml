@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vn_tax_vat_listing" model="account.report">
+        <field name="name">List of VAT Invoices</field>
+        <field name="ledgerline_handler">ledgerline.handler.vn.vat.listing</field>
+        <field name="availability_condition">coa</field>
+        <field name="chart_template">vn</field>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">never</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="column_ids">
+            <record id="vn_tax_vat_listing_col_date" model="account.report.column">
+                <field name="name">Invoice date</field><field name="expression_label">date</field><field name="figure_type">date</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_voucher" model="account.report.column">
+                <field name="name">Invoice number</field><field name="expression_label">voucher</field><field name="figure_type">string</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_partner" model="account.report.column">
+                <field name="name">Partner</field><field name="expression_label">partner</field><field name="figure_type">string</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_vat" model="account.report.column">
+                <field name="name">Tax code</field><field name="expression_label">vat</field><field name="figure_type">string</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_count" model="account.report.column">
+                <field name="name">Invoices</field><field name="expression_label">count</field><field name="figure_type">integer</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_base" model="account.report.column">
+                <field name="name">Taxable amount</field><field name="expression_label">base</field><field name="figure_type">monetary</field>
+            </record>
+            <record id="vn_tax_vat_listing_col_tax" model="account.report.column">
+                <field name="name">VAT</field><field name="expression_label">tax</field><field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+</odoo>

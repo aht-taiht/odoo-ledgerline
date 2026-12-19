@@ -1,0 +1,2343 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ledgerline_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 07:45+0000\n"
+"PO-Revision-Date: 2026-11-19 07:45+0000\n"
+"Last-Translator: \n"
+"Language: vi_VN\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "%(lines)s lines · %(unfolded)s unfolded"
+msgstr "%(lines)s dòng · %(unfolded)s đang mở"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "%(lines)s matching lines in %(groups)s accounts · searched every journal item of the period."
+msgstr "%(lines)s dòng khớp trong %(groups)s tài khoản · đã tìm trên mọi bút toán chi tiết của kỳ."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+#, python-format
+msgid "%s (adjustment)"
+msgstr "%s (điều chỉnh)"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "%s accounts"
+msgstr "%s tài khoản"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+#, python-format
+msgid "%s comparison periods"
+msgstr "%s kỳ so sánh"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+#, python-format
+msgid "%s days"
+msgstr "%s ngày"
+
+#. module: ledgerline_reports
+msgid ""
+"==================\n"
+"Ledgerline Reports\n"
+"==================\n"
+"\n"
+"Fast General Ledger and Trial Balance for Odoo 20 Community, computed on the\n"
+"``account.report`` definitions of Odoo (no parallel report model).\n"
+"\n"
+"Highlights\n"
+"==========\n"
+"\n"
+"* One database scan for every period and comparison column.\n"
+"* Journal items load page by page (keyset pagination): opening an account with\n"
+"  hundreds of thousands of lines shows the first page immediately, with an exact\n"
+"  running balance on every page.\n"
+"* Search runs on every journal item of the period, not only on loaded lines.\n"
+"* Figures are reused while the ledger has not changed, always shown with the\n"
+"  time they were computed (\"Up to date · computed 09:41\").\n"
+"* Keyboard first: arrows, Enter, ``/``, ``?``; ARIA treegrid.\n"
+"\n"
+"Requirements\n"
+"============\n"
+"\n"
+"* PostgreSQL 16 or later (required by Odoo 20).\n"
+"* The ``unaccent`` extension is optional: when present, search ignores accents.\n"
+"\n"
+"For developers\n"
+"==============\n"
+"\n"
+"* Reports are ``account.report`` records with the ``ledgerline_handler`` field set to\n"
+"  an AbstractModel inheriting ``ledgerline.report.handler``. See the hooks of that\n"
+"  model to add a report without changing the engine.\n"
+"* Cached figures are invalidated by ORM writes on journal entries, reconciliations,\n"
+"  manual report values and accounts. A module writing journal items with raw SQL\n"
+"  must call ``env[\"ledgerline.ledger.change\"].ledgerline_mark_ledger_changed(company_ids)``;\n"
+"  otherwise cached figures expire after 24 hours or on *Refresh*.\n"
+msgstr ""
+
+#. module: ledgerline_reports
+msgid "A cache key is unique."
+msgstr "Khoá bộ nhớ đệm phải là duy nhất."
+
+#. module: ledgerline_reports
+msgid "A transaction is logged once per company."
+msgstr "Mỗi giao dịch chỉ được ghi một lần cho mỗi công ty."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Account hierarchy"
+msgstr "Phân cấp tài khoản"
+
+#. module: ledgerline_reports
+msgid "Accounting Report"
+msgstr "Báo cáo kế toán"
+
+#. module: ledgerline_reports
+msgid "Accounting Report External Value"
+msgstr "Giá trị nhập tay của báo cáo kế toán"
+
+#. module: ledgerline_reports
+msgid "Action Needed"
+msgstr "Cần xử lý"
+
+#. module: ledgerline_reports
+msgid "Aged Partner Balance Handler"
+msgstr "Bộ xử lý tuổi nợ"
+
+#. module: ledgerline_reports
+msgid "Aged Payable"
+msgstr "Tuổi nợ phải trả"
+
+#. module: ledgerline_reports
+msgid "Aged Payable Handler"
+msgstr "Bộ xử lý tuổi nợ phải trả"
+
+#. module: ledgerline_reports
+msgid "Aged Receivable"
+msgstr "Tuổi nợ phải thu"
+
+#. module: ledgerline_reports
+msgid "Aged Receivable Handler"
+msgstr "Bộ xử lý tuổi nợ phải thu"
+
+#. module: ledgerline_reports
+msgid "Aging based on"
+msgstr "Tính tuổi nợ theo"
+
+#. module: ledgerline_reports
+msgid "Aging period length (days)"
+msgstr "Độ dài mỗi khoảng tuổi nợ (ngày)"
+
+#. module: ledgerline_reports
+msgid "Aging periods"
+msgstr "Số khoảng tuổi nợ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py
+msgid "Aging periods: 1 to 12 periods of 1 to 365 days."
+msgstr "Khoảng tuổi nợ: từ 1 đến 12 khoảng, mỗi khoảng 1 đến 365 ngày."
+
+#. module: ledgerline_reports
+msgid "All exports"
+msgstr "Tất cả tệp xuất"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "All journals"
+msgstr "Tất cả sổ nhật ký"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Alt"
+msgstr "Alt"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Amount Currency"
+msgstr "Số tiền nguyên tệ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Amounts in %s"
+msgstr "Số tiền tính bằng %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Amounts in millions of %s"
+msgstr "Số tiền tính bằng triệu %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Amounts in thousands of %s"
+msgstr "Số tiền tính bằng nghìn %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/computation.py
+#, python-format
+msgid "As of %(date)s"
+msgstr "Tại ngày %(date)s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "As of %s"
+msgstr "Tại ngày %s"
+
+#. module: ledgerline_reports
+msgid "Assets"
+msgstr "Tài sản"
+
+#. module: ledgerline_reports
+msgid "Attachment"
+msgstr "Tệp đính kèm"
+
+#. module: ledgerline_reports
+msgid "Attachment Count"
+msgstr "Số tệp đính kèm"
+
+#. module: ledgerline_reports
+msgid "Available until"
+msgstr "Có đến ngày"
+
+#. module: ledgerline_reports
+msgid "Background export from (rows)"
+msgstr "Xuất chạy nền từ (số dòng)"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Balance"
+msgstr "Số dư"
+
+#. module: ledgerline_reports
+msgid "Balance Sheet"
+msgstr "Bảng cân đối kế toán"
+
+#. module: ledgerline_reports
+msgid "Balance Sheet Handler"
+msgstr "Bộ xử lý Bảng cân đối kế toán"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+#, python-format
+msgid "Balance of %(account)s per the general ledger"
+msgstr "Số dư %(account)s theo sổ cái"
+
+#. module: ledgerline_reports
+msgid "Bank Reconciliation Report"
+msgstr "Báo cáo đối chiếu ngân hàng"
+
+#. module: ledgerline_reports
+msgid "Bank Reconciliation Report Handler"
+msgstr "Bộ xử lý báo cáo đối chiếu ngân hàng"
+
+#. module: ledgerline_reports
+msgid "Bank and Cash Accounts"
+msgstr "Tiền và tài khoản ngân hàng"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py
+msgid "Between 1 and 10 exports can run at the same time."
+msgstr "Có thể chạy đồng thời từ 1 đến 10 lượt xuất."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "CSV"
+msgstr "CSV"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. module: ledgerline_reports
+msgid "Cancel Requested"
+msgstr "Đã yêu cầu huỷ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+msgid "Cancel the export before deleting it."
+msgstr "Hãy huỷ lượt xuất trước khi xoá."
+
+#. module: ledgerline_reports
+msgid "Cancelled"
+msgstr "Đã huỷ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Cancelled · figures from %s"
+msgstr "Đã huỷ · số liệu lúc %s"
+
+#. module: ledgerline_reports
+msgid "Cash Flow Statement"
+msgstr "Báo cáo lưu chuyển tiền tệ"
+
+#. module: ledgerline_reports
+msgid "Cash Flow Statement Handler"
+msgstr "Bộ xử lý báo cáo lưu chuyển tiền tệ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash and cash equivalents, beginning of period"
+msgstr "Tiền và tương đương tiền đầu kỳ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash and cash equivalents, closing balance"
+msgstr "Tiền và tương đương tiền cuối kỳ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+#, python-format
+msgid "Cash at beginning plus cash movements differs from cash at end by %(amount)s (%(period)s)."
+msgstr "Tiền đầu kỳ cộng lưu chuyển trong kỳ lệch với tiền cuối kỳ %(amount)s (%(period)s)."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash flows from financing activities"
+msgstr "Lưu chuyển tiền từ hoạt động tài chính"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash flows from investing activities"
+msgstr "Lưu chuyển tiền từ hoạt động đầu tư"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash flows from operating activities"
+msgstr "Lưu chuyển tiền từ hoạt động kinh doanh"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Cash flows from unclassified activities"
+msgstr "Lưu chuyển tiền chưa phân loại"
+
+#. module: ledgerline_reports
+msgid "Changed At"
+msgstr "Thay đổi lúc"
+
+#. module: ledgerline_reports
+msgid "Checkpoint"
+msgstr "Điểm tiếp tục"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Clear search"
+msgstr "Xoá tìm kiếm"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Clear the search, then cancel the computation"
+msgstr "Xoá tìm kiếm, sau đó huỷ lượt tính"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Close"
+msgstr "Đóng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Comfortable"
+msgstr "Thoáng"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+msgid "Communication"
+msgstr "Diễn giải"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Compact"
+msgstr "Gọn"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Company"
+msgstr "Công ty"
+
+#. module: ledgerline_reports
+msgid "Company Ids Key"
+msgstr "Khoá danh sách công ty"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Compare: %(label)s × %(count)s"
+msgstr "So sánh: %(label)s × %(count)s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Compare: %s"
+msgstr "So sánh: %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Compare: none"
+msgstr "So sánh: không"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Comparison"
+msgstr "So sánh"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Compute again"
+msgstr "Tính lại"
+
+#. module: ledgerline_reports
+msgid "Computed At"
+msgstr "Tính lúc"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Computed at"
+msgstr "Tính lúc"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Computing…"
+msgstr "Đang tính…"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml
+msgid "Condition:"
+msgstr "Điều kiện:"
+
+#. module: ledgerline_reports
+msgid "Config Settings"
+msgstr "Thiết lập cấu hình"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Continue from here ↓"
+msgstr "Tải tiếp từ đây ↓"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Copy link"
+msgstr "Sao chép liên kết"
+
+#. module: ledgerline_reports
+msgid "Cost of Revenue"
+msgstr "Giá vốn hàng bán"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Create a bank journal to use this report."
+msgstr "Hãy tạo sổ ngân hàng để dùng báo cáo này."
+
+#. module: ledgerline_reports
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: ledgerline_reports
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+#: code:addons/ledgerline_reports/handlers/journal.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+msgid "Credit"
+msgstr "Có"
+
+#. module: ledgerline_reports
+msgid "Credit Cards"
+msgstr "Thẻ tín dụng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+msgid "Currency"
+msgstr "Nguyên tệ"
+
+#. module: ledgerline_reports
+msgid "Current Assets"
+msgstr "Tài sản ngắn hạn"
+
+#. module: ledgerline_reports
+msgid "Current Liabilities"
+msgstr "Nợ ngắn hạn"
+
+#. module: ledgerline_reports
+msgid "Current Year Earnings"
+msgstr "Lợi nhuận năm nay"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Custom…"
+msgstr "Tuỳ chọn…"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "D"
+msgstr "D"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+#: code:addons/ledgerline_reports/handlers/journal.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Date"
+msgstr "Ngày"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+#: code:addons/ledgerline_reports/handlers/journal.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+msgid "Debit"
+msgstr "Nợ"
+
+#. module: ledgerline_reports
+msgid "Default columns of the aged receivable and payable reports."
+msgstr "Cột mặc định của báo cáo tuổi nợ phải thu và phải trả."
+
+#. module: ledgerline_reports
+msgid "Definition Version"
+msgstr "Phiên bản định nghĩa"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Density"
+msgstr "Mật độ"
+
+#. module: ledgerline_reports
+msgid "Depreciation"
+msgstr "Khấu hao"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Difference"
+msgstr "Chênh lệch"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
+#. module: ledgerline_reports
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js
+msgid "Download"
+msgstr "Tải về"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Due Date"
+msgstr "Hạn thanh toán"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "Due date"
+msgstr "Hạn thanh toán"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "End"
+msgstr "End"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "End of last fiscal year"
+msgstr "Cuối năm tài chính trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "End of last month"
+msgstr "Cuối tháng trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "End of last quarter"
+msgstr "Cuối quý trước"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+msgid "Ending"
+msgstr "Cuối kỳ"
+
+#. module: ledgerline_reports
+msgid "Ending Credit"
+msgstr "Có cuối kỳ"
+
+#. module: ledgerline_reports
+msgid "Ending Debit"
+msgstr "Nợ cuối kỳ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Enter"
+msgstr "Enter"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Enter a number."
+msgstr "Hãy nhập một số."
+
+#. module: ledgerline_reports
+msgid "Equity"
+msgstr "Vốn chủ sở hữu"
+
+#. module: ledgerline_reports
+msgid "Error Message"
+msgstr "Thông báo lỗi"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Esc"
+msgstr "Esc"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Exact: %s"
+msgstr "Chính xác: %s"
+
+#. module: ledgerline_reports
+msgid "Expenses"
+msgstr "Chi phí"
+
+#. module: ledgerline_reports
+msgid "Expired"
+msgstr "Hết hạn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Export"
+msgstr "Xuất"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml
+msgid "Export CSV"
+msgstr "Xuất CSV"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml
+msgid "Export XLSX"
+msgstr "Xuất XLSX"
+
+#. module: ledgerline_reports
+msgid "Export again"
+msgstr "Xuất lại"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+#, python-format
+msgid "Export failed: %(name)s. %(reason)s"
+msgstr "Xuất thất bại: %(name)s. %(reason)s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js
+#, python-format
+msgid "Export failed: %s"
+msgstr "Xuất thất bại: %s"
+
+#. module: ledgerline_reports
+msgid "Export files are deleted after this number of days."
+msgstr "Tệp xuất sẽ bị xoá sau số ngày này."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py
+msgid "Export files can be kept between 1 and 365 days."
+msgstr "Tệp xuất được giữ từ 1 đến 365 ngày."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/res_company.py
+msgid "Export limits must be greater than 0."
+msgstr "Giới hạn xuất phải lớn hơn 0."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Export started — %(name)s · about %(rows)s rows. Keep working — we will notify you when the file is ready."
+msgstr "Đã bắt đầu xuất — %(name)s · khoảng %(rows)s dòng. Bạn cứ tiếp tục làm việc — hệ thống sẽ báo khi tệp sẵn sàng."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Export with current options · about %s rows"
+msgstr "Xuất theo tham số hiện tại · khoảng %s dòng"
+
+#. module: ledgerline_reports
+msgid "Exports running at the same time"
+msgstr "Số lượt xuất chạy đồng thời"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Exports will contain matching lines only."
+msgstr "Tệp xuất sẽ chỉ gồm các dòng khớp."
+
+#. module: ledgerline_reports
+msgid "Exports with more rows run in the background, so you can keep working."
+msgstr "Tệp xuất có nhiều dòng hơn sẽ chạy nền để bạn tiếp tục làm việc."
+
+#. module: ledgerline_reports
+msgid "Exports with more rows run in the background; smaller ones download immediately."
+msgstr "Tệp xuất nhiều dòng hơn chạy nền; tệp nhỏ tải về ngay."
+
+#. module: ledgerline_reports
+msgid "Failed"
+msgstr "Thất bại"
+
+#. module: ledgerline_reports
+msgid "Fast financial reports for Odoo Community: balance sheet, P&L, ledgers, aged balances, tax and cash flow, with background exports"
+msgstr "Báo cáo tài chính nhanh cho Odoo Community: cân đối kế toán, kết quả kinh doanh, sổ cái, tuổi nợ, thuế và lưu chuyển tiền tệ, xuất tệp chạy nền"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Figures may be outdated — refreshing…"
+msgstr "Số liệu có thể đã cũ — đang tính lại…"
+
+#. module: ledgerline_reports
+msgid "File Format"
+msgstr "Định dạng tệp"
+
+#. module: ledgerline_reports
+msgid "File Name"
+msgstr "Tên tệp"
+
+#. module: ledgerline_reports
+msgid "File Size"
+msgstr "Dung lượng tệp"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Filtered by search: \"%s\""
+msgstr "Lọc theo tìm kiếm: \"%s\""
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Filters"
+msgstr "Bộ lọc"
+
+#. module: ledgerline_reports
+msgid "Finished At"
+msgstr "Hoàn tất lúc"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "First"
+msgstr "Đầu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "First / last line of the group"
+msgstr "Dòng đầu / cuối của nhóm"
+
+#. module: ledgerline_reports
+msgid "Fixed Assets"
+msgstr "Tài sản cố định"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Fold all"
+msgstr "Gập tất cả"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Fold the line, or go to its parent"
+msgstr "Gập dòng, hoặc về dòng cha"
+
+#. module: ledgerline_reports
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: ledgerline_reports
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (đối tác)"
+
+#. module: ledgerline_reports
+msgid "Format"
+msgstr "Định dạng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Formula error: %s"
+msgstr "Lỗi công thức: %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Formula error: circular reference"
+msgstr "Lỗi công thức: tham chiếu vòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Formula error: division by zero (shown as 0)"
+msgstr "Lỗi công thức: chia cho 0 (hiển thị là 0)"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "From"
+msgstr "Từ"
+
+#. module: ledgerline_reports
+msgid "General Ledger"
+msgstr "Sổ cái"
+
+#. module: ledgerline_reports
+msgid "General Ledger Handler"
+msgstr "Bộ xử lý Sổ cái"
+
+#. module: ledgerline_reports
+msgid "Generic Tax Report Handler"
+msgstr "Bộ xử lý báo cáo thuế"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Go to My Exports"
+msgstr "Đến Tệp xuất của tôi"
+
+#. module: ledgerline_reports
+msgid "Gross Profit"
+msgstr "Lợi nhuận gộp"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Group code"
+msgstr "Mã nhóm"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Group name"
+msgstr "Tên nhóm"
+
+#. module: ledgerline_reports
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Hide zero lines"
+msgstr "Ẩn dòng bằng 0"
+
+#. module: ledgerline_reports
+msgid "Hit Count"
+msgstr "Số lần dùng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Hold Alt anywhere in Odoo to see the letters of every button."
+msgstr "Giữ Alt ở bất kỳ đâu trong Odoo để thấy phím tắt của mọi nút."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Home"
+msgstr "Home"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml
+msgid "How this figure is computed"
+msgstr "Số này được tính thế nào"
+
+#. module: ledgerline_reports
+msgid "ID"
+msgstr "ID"
+
+#. module: ledgerline_reports
+msgid "If checked, new messages require your attention."
+msgstr "Nếu chọn, tin nhắn mới cần bạn chú ý."
+
+#. module: ledgerline_reports
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu chọn, một số tin nhắn bị lỗi gửi."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Include draft entries"
+msgstr "Bao gồm bút toán chưa ghi sổ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/models/account_report.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Includes draft entries"
+msgstr "Bao gồm bút toán chưa ghi sổ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Initial balance"
+msgstr "Số dư đầu kỳ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Instant download"
+msgstr "Tải về ngay"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "Invoice Date"
+msgstr "Ngày hoá đơn"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "Invoice date"
+msgstr "Ngày hoá đơn"
+
+#. module: ledgerline_reports
+msgid "Is Follower"
+msgstr "Đang theo dõi"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Journal"
+msgstr "Sổ nhật ký"
+
+#. module: ledgerline_reports
+msgid "Journal Entry"
+msgstr "Bút toán"
+
+#. module: ledgerline_reports
+msgid "Journal Item"
+msgstr "Bút toán chi tiết"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Journal Items"
+msgstr "Bút toán chi tiết"
+
+#. module: ledgerline_reports
+msgid "Journal Report"
+msgstr "Báo cáo sổ nhật ký"
+
+#. module: ledgerline_reports
+msgid "Journal Report Handler"
+msgstr "Bộ xử lý báo cáo sổ nhật ký"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#, python-format
+msgid "Journals: %s"
+msgstr "Sổ nhật ký: %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Journals: %s selected"
+msgstr "Sổ nhật ký: đã chọn %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Journals: All"
+msgstr "Sổ nhật ký: Tất cả"
+
+#. module: ledgerline_reports
+msgid "Keep export files (days)"
+msgstr "Giữ tệp xuất (ngày)"
+
+#. module: ledgerline_reports
+msgid "Key"
+msgstr "Khoá"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "L"
+msgstr "L"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+msgid "Label"
+msgstr "Diễn giải"
+
+#. module: ledgerline_reports
+msgid "Lang"
+msgstr "Ngôn ngữ"
+
+#. module: ledgerline_reports
+msgid "Large exports from any report run here in the background, so you can keep working. Use Export on a report to start one."
+msgstr "Các lượt xuất lớn từ mọi báo cáo chạy nền tại đây để bạn tiếp tục làm việc. Dùng nút Xuất trên báo cáo để bắt đầu."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Last"
+msgstr "Cuối"
+
+#. module: ledgerline_reports
+msgid "Last Hit At"
+msgstr "Dùng lần cuối lúc"
+
+#. module: ledgerline_reports
+msgid "Last Updated by"
+msgstr "Người cập nhật"
+
+#. module: ledgerline_reports
+msgid "Last Updated on"
+msgstr "Cập nhật lúc"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Last fiscal year"
+msgstr "Năm tài chính trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Last month"
+msgstr "Tháng trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Last quarter"
+msgstr "Quý trước"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Last statement ending balance"
+msgstr "Số dư cuối sao kê gần nhất"
+
+#. module: ledgerline_reports
+msgid "Ledger Change Log"
+msgstr "Nhật ký thay đổi sổ"
+
+#. module: ledgerline_reports
+msgid "Ledger Handler (base)"
+msgstr "Bộ xử lý sổ (cơ sở)"
+
+#. module: ledgerline_reports
+msgid "Ledgerline Report Handler"
+msgstr "Bộ xử lý báo cáo Ledgerline"
+
+#. module: ledgerline_reports
+msgid "Ledgerline Reports"
+msgstr "Ledgerline – Báo cáo"
+
+#. module: ledgerline_reports
+msgid "Ledgerline handler"
+msgstr "Bộ xử lý Ledgerline"
+
+#. module: ledgerline_reports
+msgid "Ledgerline report"
+msgstr "Báo cáo Ledgerline"
+
+#. module: ledgerline_reports
+msgid "Ledgerline — Exports"
+msgstr "Ledgerline — Xuất tệp"
+
+#. module: ledgerline_reports
+msgid "Ledgerline — Reports"
+msgstr "Ledgerline — Báo cáo"
+
+#. module: ledgerline_reports
+msgid "Ledgerline: clean up exports and report cache"
+msgstr "Ledgerline: dọn tệp xuất và bộ nhớ đệm báo cáo"
+
+#. module: ledgerline_reports
+msgid "Ledgerline: run background exports"
+msgstr "Ledgerline: chạy xuất tệp nền"
+
+#. module: ledgerline_reports
+msgid "Ledgers"
+msgstr "Sổ sách"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Level"
+msgstr "Cấp"
+
+#. module: ledgerline_reports
+msgid "Liabilities"
+msgstr "Nợ phải trả"
+
+#. module: ledgerline_reports
+msgid "Liabilities + Equity"
+msgstr "Nợ phải trả + Vốn chủ sở hữu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Line actions"
+msgstr "Hành động dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Line actions (Shift+F10)"
+msgstr "Hành động dòng (Shift+F10)"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Lines"
+msgstr "Dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Link copied. People who open it see the same options, within their own access rights."
+msgstr "Đã sao chép liên kết. Người mở liên kết sẽ thấy cùng tham số, trong phạm vi quyền của họ."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Loaded %(loaded)s of %(total)s lines"
+msgstr "Đã tải %(loaded)s / %(total)s dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Loading lines %(from)s–%(to)s…"
+msgstr "Đang tải dòng %(from)s–%(to)s…"
+
+#. module: ledgerline_reports
+msgid "Longer reports can be exported as XLSX or CSV only."
+msgstr "Báo cáo dài hơn chỉ xuất được XLSX hoặc CSV."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Manual value"
+msgstr "Giá trị nhập tay"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Matching"
+msgstr "Mã đối soát"
+
+#. module: ledgerline_reports
+msgid "Maximum number of background exports running at once for this company."
+msgstr "Số lượt xuất nền tối đa chạy cùng lúc cho công ty này."
+
+#. module: ledgerline_reports
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: ledgerline_reports
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Millions"
+msgstr "Triệu"
+
+#. module: ledgerline_reports
+msgid "Monthly"
+msgstr "Hằng tháng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Move"
+msgstr "Di chuyển"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js
+msgid "My Exports"
+msgstr "Tệp xuất của tôi"
+
+#. module: ledgerline_reports
+msgid "My exports"
+msgstr "Tệp xuất của tôi"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+msgid "Name"
+msgstr "Tên"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "Net"
+msgstr "Giá trị tính thuế"
+
+#. module: ledgerline_reports
+msgid "Net Profit"
+msgstr "Lợi nhuận thuần"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Next figure in the line"
+msgstr "Ô số kế tiếp trong dòng"
+
+#. module: ledgerline_reports
+msgid "No exports yet"
+msgstr "Chưa có tệp xuất"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "No lines match \"%(search)s\" in %(period)s"
+msgstr "Không có dòng nào khớp \"%(search)s\" trong %(period)s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "No posted journal items in %s."
+msgstr "Không có bút toán đã ghi sổ trong %s."
+
+#. module: ledgerline_reports
+msgid "Non-current Assets"
+msgstr "Tài sản dài hạn"
+
+#. module: ledgerline_reports
+msgid "Non-current Liabilities"
+msgstr "Nợ dài hạn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "None"
+msgstr "Không"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "Not Due"
+msgstr "Chưa đến hạn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Not computed"
+msgstr "Chưa tính"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Not supported by this version: %s. Other lines are computed normally."
+msgstr "Phiên bản này chưa hỗ trợ: %s. Các dòng khác vẫn được tính bình thường."
+
+#. module: ledgerline_reports
+msgid "Number of Actions"
+msgstr "Số hành động"
+
+#. module: ledgerline_reports
+msgid "Number of errors"
+msgstr "Số lỗi"
+
+#. module: ledgerline_reports
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: ledgerline_reports
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn lỗi gửi"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Number of periods"
+msgstr "Số kỳ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "Older"
+msgstr "Quá hạn lâu hơn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "One screen up / down"
+msgstr "Lên / xuống một màn hình"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Only accounting administrators can change manual values."
+msgstr "Chỉ quản trị kế toán mới sửa được giá trị nhập tay."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Open partner"
+msgstr "Mở đối tác"
+
+#. module: ledgerline_reports
+msgid "Open the report"
+msgstr "Mở báo cáo"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+msgid "Opening"
+msgstr "Đầu kỳ"
+
+#. module: ledgerline_reports
+msgid "Opening Credit"
+msgstr "Có đầu kỳ"
+
+#. module: ledgerline_reports
+msgid "Opening Debit"
+msgstr "Nợ đầu kỳ"
+
+#. module: ledgerline_reports
+msgid "Options"
+msgstr "Tham số"
+
+#. module: ledgerline_reports
+msgid "Options Summary"
+msgstr "Tóm tắt tham số"
+
+#. module: ledgerline_reports
+msgid "Other Expenses"
+msgstr "Chi phí khác"
+
+#. module: ledgerline_reports
+msgid "Other Income"
+msgstr "Thu nhập khác"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Other entries on the bank account, not from transactions"
+msgstr "Bút toán khác trên TK ngân hàng, không tạo từ giao dịch"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Outstanding payments"
+msgstr "Khoản chi đang chờ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Outstanding receipts"
+msgstr "Khoản thu đang chờ"
+
+#. module: ledgerline_reports
+msgid "Own Txid"
+msgstr "Mã giao dịch của lượt tính"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "PDF"
+msgstr "PDF"
+
+#. module: ledgerline_reports
+msgid "PDF limit (rows)"
+msgstr "Giới hạn PDF (số dòng)"
+
+#. module: ledgerline_reports
+msgid "Partial Reconcile"
+msgstr "Đối soát một phần"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/general_ledger.py
+msgid "Partner"
+msgstr "Đối tác"
+
+#. module: ledgerline_reports
+msgid "Partner Ledger"
+msgstr "Sổ chi tiết công nợ"
+
+#. module: ledgerline_reports
+msgid "Partner Ledger Handler"
+msgstr "Bộ xử lý sổ chi tiết công nợ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#, python-format
+msgid "Partners: %s"
+msgstr "Đối tác: %s"
+
+#. module: ledgerline_reports
+msgid "Payables"
+msgstr "Phải trả"
+
+#. module: ledgerline_reports
+msgid "Payload"
+msgstr "Dữ liệu"
+
+#. module: ledgerline_reports
+msgid "Payload Size"
+msgstr "Kích thước dữ liệu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Period"
+msgstr "Kỳ"
+
+#. module: ledgerline_reports
+msgid "Period used by reports that open on the current or previous tax return."
+msgstr "Kỳ dùng cho các báo cáo mở theo kỳ kê khai thuế hiện tại hoặc trước đó."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "PgDn"
+msgstr "PgDn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "PgUp"
+msgstr "PgUp"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Posted entries"
+msgstr "Bút toán đã ghi sổ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Posted entries only"
+msgstr "Chỉ bút toán đã ghi sổ"
+
+#. module: ledgerline_reports
+msgid "Prepayments"
+msgstr "Chi phí trả trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Press ? for keyboard shortcuts"
+msgstr "Nhấn ? để xem phím tắt"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Previous / next line"
+msgstr "Dòng trước / sau"
+
+#. module: ledgerline_reports
+msgid "Previous Years Unallocated Earnings"
+msgstr "Lợi nhuận chưa phân phối các năm trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Previous month"
+msgstr "Tháng trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Previous period"
+msgstr "Kỳ trước"
+
+#. module: ledgerline_reports
+msgid "Profit and Loss"
+msgstr "Báo cáo kết quả kinh doanh"
+
+#. module: ledgerline_reports
+msgid "Progress"
+msgstr "Tiến độ"
+
+#. module: ledgerline_reports
+msgid "Progress is a percentage."
+msgstr "Tiến độ là tỷ lệ phần trăm."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "Purchases"
+msgstr "Mua vào"
+
+#. module: ledgerline_reports
+msgid "Quarterly"
+msgstr "Hằng quý"
+
+#. module: ledgerline_reports
+msgid "Queued"
+msgstr "Đang chờ"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "R"
+msgstr "R"
+
+#. module: ledgerline_reports
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+#. module: ledgerline_reports
+msgid "Receivables"
+msgstr "Phải thu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Recompute without using saved figures"
+msgstr "Tính lại, không dùng số liệu đã lưu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Refresh"
+msgstr "Làm mới"
+
+#. module: ledgerline_reports
+msgid "Reopening a report while the ledger has not changed shows the figures computed earlier, with the time they were computed."
+msgstr "Mở lại báo cáo khi sổ chưa thay đổi sẽ hiện số liệu đã tính trước đó, kèm thời điểm tính."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Report"
+msgstr "Báo cáo"
+
+#. module: ledgerline_reports
+msgid "Report Export"
+msgstr "Xuất báo cáo"
+
+#. module: ledgerline_reports
+msgid "Report Result Cache"
+msgstr "Bộ nhớ đệm kết quả báo cáo"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Report options"
+msgstr "Tham số báo cáo"
+
+#. module: ledgerline_reports
+msgid "Requested"
+msgstr "Yêu cầu lúc"
+
+#. module: ledgerline_reports
+msgid "Requested by"
+msgstr "Người yêu cầu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Reset options"
+msgstr "Đặt lại tham số"
+
+#. module: ledgerline_reports
+msgid "Retained Earnings"
+msgstr "Vốn và lợi nhuận giữ lại"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Retry"
+msgstr "Thử lại"
+
+#. module: ledgerline_reports
+msgid "Reuse computed report figures"
+msgstr "Dùng lại số liệu báo cáo đã tính"
+
+#. module: ledgerline_reports
+msgid "Revenue"
+msgstr "Doanh thu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Rounding"
+msgstr "Làm tròn"
+
+#. module: ledgerline_reports
+msgid "Rows"
+msgstr "Số dòng"
+
+#. module: ledgerline_reports
+msgid "Rows (estimated)"
+msgstr "Số dòng (ước tính)"
+
+#. module: ledgerline_reports
+msgid "Running"
+msgstr "Đang chạy"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Runs in background"
+msgstr "Chạy nền"
+
+#. module: ledgerline_reports
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "Sales"
+msgstr "Bán ra"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Same period last year"
+msgstr "Cùng kỳ năm trước"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Search accounts, partners, entry numbers, labels and references"
+msgstr "Tìm tài khoản, đối tác, số chứng từ, diễn giải và tham chiếu"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Search accounts, partners, references…"
+msgstr "Tìm tài khoản, đối tác, tham chiếu…"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Search looks at account codes and names, partners, entry numbers, labels and references."
+msgstr "Tìm kiếm trên mã và tên tài khoản, đối tác, số chứng từ, diễn giải và tham chiếu."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+#, python-format
+msgid "Search: \"%s\""
+msgstr "Tìm: \"%s\""
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "See the journal items behind a figure, or open the entry"
+msgstr "Xem bút toán chi tiết tạo nên số liệu, hoặc mở chứng từ"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+#, python-format
+msgid "Selected companies use different currencies. Currency translation will be available in a later version. Showing %(company)s only."
+msgstr "Các công ty đã chọn dùng tiền tệ khác nhau. Quy đổi tiền tệ sẽ có ở phiên bản sau. Chỉ hiển thị %(company)s."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Single-key shortcuts (/, ?, *)"
+msgstr "Phím tắt một ký tự (/, ?, *)"
+
+#. module: ledgerline_reports
+msgid "Size"
+msgstr "Dung lượng"
+
+#. module: ledgerline_reports
+msgid "Snapshot"
+msgstr "Ảnh chụp giao dịch"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/cash_flow.py
+msgid "Some cash movements are not classified. Add the Operating, Investing or Financing tag to the counterpart accounts to classify them."
+msgstr "Một số dòng tiền chưa được phân loại. Gắn nhãn Kinh doanh, Đầu tư hoặc Tài chính cho tài khoản đối ứng để phân loại."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Some filters from the link were ignored: %s."
+msgstr "Một số bộ lọc trong liên kết đã bị bỏ qua: %s."
+
+#. module: ledgerline_reports
+msgid "Started At"
+msgstr "Bắt đầu lúc"
+
+#. module: ledgerline_reports
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: ledgerline_reports
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Still computing — large period"
+msgstr "Vẫn đang tính — kỳ dữ liệu lớn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Tab"
+msgstr "Tab"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "Tax"
+msgstr "Thuế"
+
+#. module: ledgerline_reports
+msgid "Tax Report"
+msgstr "Báo cáo thuế"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+msgid "Tax amount"
+msgstr "Tiền thuế"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+msgid "Tax base"
+msgstr "Giá trị tính thuế"
+
+#. module: ledgerline_reports
+msgid "Tax return periodicity"
+msgstr "Chu kỳ kê khai thuế"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+#, python-format
+msgid "Tax summary · %s"
+msgstr "Tổng hợp thuế · %s"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/journal.py
+msgid "Taxes"
+msgstr "Thuế"
+
+#. module: ledgerline_reports
+msgid "Technical name of the handler model computing this report in Ledgerline (empty: the root report's handler, then the generic engine)."
+msgstr "Tên kỹ thuật của model xử lý báo cáo này trong Ledgerline (để trống: dùng bộ xử lý của báo cáo gốc, rồi bộ máy chung)."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+#, python-format
+msgid "The bank account balance differs from the statements by %(amount)s. Check the lines above (transactions not in a statement, other entries)."
+msgstr "Số dư tài khoản ngân hàng lệch với sao kê %(amount)s. Hãy kiểm tra các dòng trên (giao dịch chưa thuộc sao kê, bút toán khác)."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+#, python-format
+msgid "The export could not be completed (%(error)s). Retry is safe."
+msgstr "Không hoàn tất được lượt xuất (%(error)s). Có thể thử lại an toàn."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "The export failed."
+msgstr "Xuất thất bại."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "The link could not be copied. Copy it from the address bar."
+msgstr "Không sao chép được liên kết. Hãy sao chép từ thanh địa chỉ."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py
+msgid "The report options changed. Reload the report."
+msgstr "Tham số báo cáo đã thay đổi. Hãy tải lại báo cáo."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "The server did not answer (timeout after 120 s). Your previous figures are still shown."
+msgstr "Máy chủ không phản hồi (quá thời gian 120 giây). Số liệu trước đó vẫn được hiển thị."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "The server did not answer."
+msgstr "Máy chủ không phản hồi."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py
+msgid "The sort order changed. Reload the lines."
+msgstr "Thứ tự sắp xếp đã thay đổi. Hãy tải lại các dòng."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.xml
+msgid "This PDF would be too long"
+msgstr "Tệp PDF này sẽ quá dài"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+msgid "This PDF would be too long. Export the same figures as XLSX or CSV instead."
+msgstr "Tệp PDF này sẽ quá dài. Hãy xuất cùng số liệu dưới dạng XLSX hoặc CSV."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/pdf_too_long_dialog.js
+#, python-format
+msgid "This PDF would have about %(rows)s lines (limit: %(max)s). Export the same figures as XLSX or CSV instead, or fold some lines and try again."
+msgstr "Tệp PDF này sẽ có khoảng %(rows)s dòng (giới hạn: %(max)s). Hãy xuất cùng số liệu dưới dạng XLSX hoặc CSV, hoặc gập bớt dòng rồi thử lại."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "This action is not available on this line."
+msgstr "Hành động này không khả dụng trên dòng này."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "This action is not available on this report."
+msgstr "Hành động này không khả dụng trên báo cáo này."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+msgid "This export has no file to download."
+msgstr "Lượt xuất này không có tệp để tải."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "This figure cannot be edited."
+msgstr "Không sửa được số liệu này."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "This figure cannot be traced to journal items."
+msgstr "Không truy vết được số liệu này về bút toán chi tiết."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "This figure has no explanation."
+msgstr "Số liệu này không có phần giải thích."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "This fiscal year"
+msgstr "Năm tài chính này"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_report_handler.py
+msgid "This line has no journal items to show."
+msgstr "Dòng này không có bút toán chi tiết để hiển thị."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "This list"
+msgstr "Danh sách này"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "This month"
+msgstr "Tháng này"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/paging.py
+#: code:addons/ledgerline_reports/models/ledgerline_report_handler.py
+msgid "This page link is no longer valid. Reload the report."
+msgstr "Liên kết trang này không còn hợp lệ. Hãy tải lại báo cáo."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "This quarter"
+msgstr "Quý này"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+#, python-format
+msgid "This report is not available for %(company)s (country or chart of accounts)."
+msgstr "Báo cáo này không khả dụng cho %(company)s (quốc gia hoặc hệ thống tài khoản)."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Thousands"
+msgstr "Nghìn"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "To"
+msgstr "Đến"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Today"
+msgstr "Hôm nay"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Too large — max %s rows"
+msgstr "Quá lớn — tối đa %s dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Top / bottom of the report"
+msgstr "Đầu / cuối báo cáo"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+#: code:addons/ledgerline_reports/handlers/journal.py
+#: code:addons/ledgerline_reports/handlers/ledger_base.py
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/explain_dialog.xml
+msgid "Total"
+msgstr "Tổng cộng"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/balance_sheet.py
+#, python-format
+msgid "Total assets differ from liabilities + equity by %(amount)s (%(period)s). Check entries posted on off-balance or unclassified accounts."
+msgstr "Tổng tài sản lệch với nợ phải trả + vốn chủ sở hữu %(amount)s (%(period)s). Hãy kiểm tra bút toán trên tài khoản ngoài bảng hoặc chưa phân loại."
+
+#. module: ledgerline_reports
+msgid "Transaction id of the computation, when it had one (same-transaction changes)."
+msgstr "Mã giao dịch của lượt tính, nếu có (thay đổi trong cùng giao dịch)."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Transactions not in a statement"
+msgstr "Giao dịch chưa thuộc sao kê"
+
+#. module: ledgerline_reports
+msgid "Trial Balance"
+msgstr "Bảng cân đối tài khoản"
+
+#. module: ledgerline_reports
+msgid "Trial Balance Handler"
+msgstr "Bộ xử lý Bảng cân đối tài khoản"
+
+#. module: ledgerline_reports
+msgid "Txid"
+msgstr "Mã giao dịch"
+
+#. module: ledgerline_reports
+msgid "Unallocated Earnings"
+msgstr "Lợi nhuận chưa phân phối"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/payload.py
+msgid "Undefined"
+msgstr "Chưa xác định"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/trial_balance.py
+msgid "Undistributed Profits/Losses"
+msgstr "Lợi nhuận/lỗ chưa phân phối"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Unfold all"
+msgstr "Mở tất cả"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Unfold every child line"
+msgstr "Mở mọi dòng con"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/shortcuts_dialog.xml
+msgid "Unfold the line"
+msgstr "Mở dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Unfolded lines were not saved in the link."
+msgstr "Trạng thái mở dòng không được lưu trong liên kết."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Units"
+msgstr "Đơn vị"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+#: code:addons/ledgerline_reports/handlers/partner_ledger.py
+msgid "Unknown Partner"
+msgstr "Đối tác không xác định"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Unknown file format."
+msgstr "Định dạng tệp không hợp lệ."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Unknown page direction."
+msgstr "Hướng trang không hợp lệ."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reports/engine/export.py
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Unreconciled only"
+msgstr "Chỉ dòng chưa đối soát"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/bank_reconciliation.py
+msgid "Unreconciled transactions (information)"
+msgstr "Giao dịch chưa đối soát (thông tin)"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "Up to date · computed %s"
+msgstr "Đã cập nhật · tính lúc %s"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "Updating…"
+msgstr "Đang cập nhật…"
+
+#. module: ledgerline_reports
+msgid "Used by reports that open on the current or previous tax return period."
+msgstr "Dùng cho các báo cáo mở theo kỳ kê khai thuế hiện tại hoặc trước đó."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "Variant"
+msgstr "Biến thể"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "View"
+msgstr "Hiển thị"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "View in My Exports"
+msgstr "Xem trong Tệp xuất của tôi"
+
+#. module: ledgerline_reports
+msgid "Where an interrupted export resumes (technical)."
+msgstr "Điểm tiếp tục của lượt xuất bị gián đoạn (kỹ thuật)."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "XLSX"
+msgstr "XLSX"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/my_exports/export_notifier.js
+#, python-format
+msgid "Your export is ready — %(name)s · %(rows)s rows"
+msgstr "Tệp xuất đã sẵn sàng — %(name)s · %(rows)s dòng"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+#, python-format
+msgid "Your export is ready: %(name)s · %(rows)s rows."
+msgstr "Tệp xuất đã sẵn sàng: %(name)s · %(rows)s dòng."
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "all lines: %s"
+msgstr "tất cả dòng: %s"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/aged.py
+msgid "invoice_date"
+msgstr "invoice_date"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "previous period"
+msgstr "kỳ trước"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "purchase"
+msgstr "purchase"
+
+#. module: ledgerline_reports
+msgid "rows"
+msgstr "dòng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+msgid "same period last year"
+msgstr "cùng kỳ năm trước"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/handlers/generic_tax.py
+msgid "tax"
+msgstr "tax"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "· not applied"
+msgstr "· chưa áp dụng"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.js
+#, python-format
+msgid "… %s lines not loaded"
+msgstr "… %s dòng chưa tải"
+
+#. module: ledgerline_reports
+#. odoo-javascript
+#: code:addons/ledgerline_reports/static/src/report_viewer/report_action.xml
+msgid "↑↓ move · →← unfold/fold · Enter see journal items · / search · ? shortcuts"
+msgstr "↑↓ di chuyển · →← mở/gập · Enter xem bút toán chi tiết · / tìm kiếm · ? phím tắt"
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+msgid "An export can only keep the file it produced."
+msgstr "Một lượt xuất chỉ được giữ tệp do chính nó tạo ra."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/account_report.py
+msgid "Reports are available to accounting users with read-only access or more."
+msgstr "Báo cáo dành cho người dùng kế toán có quyền chỉ đọc trở lên."
+
+#. module: ledgerline_reports
+#. odoo-python
+#: code:addons/ledgerline_reports/models/ledgerline_export_job.py
+msgid "The export stopped making progress and was cancelled after %(count)s tries. Export fewer rows or use XLSX or CSV instead."
+msgstr "Lượt xuất không tiến triển thêm và đã bị huỷ sau %(count)s lần thử. Hãy xuất ít dòng hơn hoặc dùng XLSX hoặc CSV."

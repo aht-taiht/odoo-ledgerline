@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Vietnam VAT return keeps the Ledgerline generic tax handler and adds the statutory print layout. -->
+    <record id="l10n_vn.form_01_gtgt_report" model="account.report">
+        <field name="ledgerline_handler">ledgerline.handler.vn.tax</field>
+    </record>
+</odoo>

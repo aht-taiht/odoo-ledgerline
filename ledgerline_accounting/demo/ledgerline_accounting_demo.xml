@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Closing demo on "Ledgerline Demo Inc.": a closed quarter, a sales and a
+        purchase lock date, an active exception for the demo accountant and an
+        expired exception from the last audit.
+    -->
+
+    <function model="res.company" name="write">
+        <value eval="[ref('ledgerline_reports.company_ledgerline_demo')]"/>
+        <value eval="{
+            'fiscalyear_lock_date': (DateTime.today() - relativedelta(months=8, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d'),
+            'tax_lock_date': (DateTime.today() - relativedelta(months=8, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d'),
+            'sale_lock_date': (DateTime.today() - relativedelta(months=4, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d'),
+            'purchase_lock_date': (DateTime.today() - relativedelta(months=4, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d'),
+        }"/>
+    </function>
+
+    <record id="lock_exception_active" model="account.lock_exception">
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="reason">Late supplier invoice received after the closing</field>
+        <field name="lock_date_field">purchase_lock_date</field>
+        <field name="lock_date" eval="(DateTime.today() - relativedelta(months=5, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="company_lock_date" eval="(DateTime.today() - relativedelta(months=4, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="end_datetime" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="lock_exception_expired" model="account.lock_exception">
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="reason">Year-end audit adjustment</field>
+        <field name="lock_date_field">fiscalyear_lock_date</field>
+        <field name="lock_date" eval="(DateTime.today() - relativedelta(months=9, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="company_lock_date" eval="(DateTime.today() - relativedelta(months=8, day=1) - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="end_datetime" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+</odoo>

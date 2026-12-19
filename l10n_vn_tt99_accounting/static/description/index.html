@@ -1,0 +1,134 @@
+<!-- Vietnam Accounting TT99 for Community - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Accounting TT99 for Community</h1>
+      <p class="lead" style="font-size:20px;">One install for Vietnamese accounting on Odoo 20 Community:
+      statements, books, tax reports, vouchers, period closing and bank reconciliation, under Circular
+      99/2025/TT-BTC.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_tt99_menu.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="The TT99 menu of Accounting"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>A Vietnamese company needs more than the chart of accounts: the statements, the books with their
+      counterpart accounts, the tax listings, the vouchers and the closing of account 911. Collected one module
+      at a time, a piece ends up missing, or two pieces do not agree.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>This module has no data model of its own. It installs the Vietnamese modules and the Ledgerline
+      accounting suite they run on, and gathers them under one <em>TT99</em> menu in Accounting. Nothing from
+      Odoo Enterprise is needed.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>What it installs</h3>
+      <ul>
+        <li><b>Statements</b> &mdash; B01-DN, B02-DN, B03-DN (direct and indirect), notes B09-DN and the trial
+        balance of accounts, in the statutory print layout.</li>
+        <li><b>Books</b> &mdash; the 13 books of the S-series with the counterpart account of every line, and
+        the inventory ledger by product.</li>
+        <li><b>Tax</b> &mdash; VAT invoice listing, provisional and final corporate income tax, personal income
+        tax withheld, VAT declaration lines and the business license fee register.</li>
+        <li><b>Documents</b> &mdash; receipt and payment vouchers, warehouse receipt and issue slips, payroll
+        sheet.</li>
+        <li><b>Closing</b> &mdash; Vietnamese checks before a lock date and the closing entries to 911 and
+        4212.</li>
+        <li><b>Ledgerline Accounting</b> &mdash; fast reports, bank reconciliation that reads Vietnamese
+        statement files, lock dates and deferrals.</li>
+        <li><b>Migration</b> &mdash; moving the balances of a TT200 chart to the TT99 accounts.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/03_s03b_general_ledger.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="S03b General Ledger with counterpart accounts"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/04_cit_finalization.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Corporate income tax finalization"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Read from the ledger</h3>
+      <ul>
+        <li>Every report is computed from the posted journal entries; nothing is typed twice.</li>
+        <li>The amounts taken from the ledger open the journal items behind them.</li>
+        <li>Every report exports to XLSX, CSV and PDF, and the Vietnamese forms print with the form number,
+        the legal reference and the signature block.</li>
+        <li>The screens and the printed forms are available in Vietnamese.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/02_pre_lock_checks.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Pre-lock checks with the Vietnamese rows"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Closing the period</h3>
+      <ul>
+        <li>Before a lock date moves forward, the checks list what is still open: draft entries, income and
+        expense accounts not closed to 911, a balance sheet that does not balance, a result of previous years
+        left on 4212.</li>
+        <li>Each check opens the list of what it found.</li>
+        <li>The closing entries to 911 and 4212 are posted by a wizard, in one entry.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The forms, the indicator codes, the book numbers and the account formulas of the Vietnamese modules were
+    prepared from secondary sources and from the account structure of the Odoo Vietnamese localization. They
+    have <b>not</b> been checked line by line against the official text of Circular 99/2025/TT-BTC and of the
+    tax regulations. This module does not claim that its output is legally compliant: have the setup of your
+    own company reviewed by a Vietnamese chief accountant before you file a statement or a tax return.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>No file for the tax authority (HTKK, eTax) is generated.</li>
+      <li>Personal income tax by employee needs payroll, which is not part of Odoo Community: the tax withheld
+      is read from the ledger.</li>
+      <li>The retail price method and the fixed asset documents are not part of this version: they need
+      modules that Odoo 20 Community does not have.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install this module on a database that uses the Vietnamese chart of accounts.</li>
+      <li>Review the settings: the cash flow mapping, the account tags of the statements and the names of the
+      signers.</li>
+      <li>Open <em>Accounting &gt; TT99</em> and choose a statement, a book, a tax report or a document.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it need Odoo Enterprise?</b><br/>No. Everything it installs runs on Odoo 20 Community.</p>
+    <p><b>Can I install only some of the modules?</b><br/>Yes. Each module installs on its own; this one only
+    saves you from picking them one by one.</p>
+    <p><b>What happens if I uninstall it?</b><br/>The modules it installed stay installed; remove the ones you
+    no longer want from the Apps menu.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

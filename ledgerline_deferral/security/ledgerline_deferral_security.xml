@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Feature group: controls the deferral columns and buttons, not data access. -->
+    <record id="group_ledgerline_deferral" model="res.groups">
+        <field name="name">Use deferrals (Ledgerline)</field>
+    </record>
+</odoo>

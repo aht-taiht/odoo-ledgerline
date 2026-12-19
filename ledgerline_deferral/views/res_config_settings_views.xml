@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ledgerline.deferral</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="after">
+                <block title="Ledgerline — Deferrals" id="ledgerline_deferral_settings"
+                       groups="account.group_account_manager">
+                    <setting id="ledgerline_deferral_enabled" help="Spread bill and invoice lines over the periods they cover.">
+                        <field name="group_ledgerline_deferral"/>
+                    </setting>
+                    <setting id="ledgerline_deferral_expense" string="Deferred expenses:"
+                             invisible="not group_ledgerline_deferral"
+                             help="Manual mode posts one grouped entry per period from the Deferred Expense report.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_deferral_expense_journal_id" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_expense_journal_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_expense_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_expense_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_expense_mode" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_expense_mode" widget="radio" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_expense_method" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_expense_method" class="col-lg-3"/>
+                                <field name="ledgerline_deferral_expense_periodicity" class="col-lg-3"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ledgerline_deferral_revenue" string="Deferred revenue:"
+                             invisible="not group_ledgerline_deferral"
+                             help="Manual mode posts one grouped entry per period from the Deferred Revenue report.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_deferral_revenue_journal_id" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_revenue_journal_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_revenue_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_revenue_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_revenue_mode" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_revenue_mode" widget="radio" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_deferral_revenue_method" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_deferral_revenue_method" class="col-lg-3"/>
+                                <field name="ledgerline_deferral_revenue_periodicity" class="col-lg-3"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ledgerline_deferral_future" string="Future entries:"
+                             invisible="not group_ledgerline_deferral">
+                        <field name="ledgerline_deferral_future_posting" widget="radio"/>
+                    </setting>
+                    <setting id="ledgerline_deferral_reports" invisible="not group_ledgerline_deferral">
+                        <button name="%(ledgerline_deferral.ledgerline_report_action_deferred_expense)d"
+                                type="action" class="btn-link" icon="oi-arrow-right"
+                                string="Deferred Expense report"/>
+                        <button name="%(ledgerline_deferral.ledgerline_report_action_deferred_revenue)d"
+                                type="action" class="btn-link" icon="oi-arrow-right"
+                                string="Deferred Revenue report"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

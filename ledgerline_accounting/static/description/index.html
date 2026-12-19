@@ -1,0 +1,142 @@
+<!-- Ledgerline Accounting - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Accounting</h1>
+      <p class="lead" style="font-size:20px;">Financial reports, bank reconciliation, period
+      closing and deferrals in one install, inside the Accounting menus you already know.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_accounting_menu.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="The Accounting menu with the Ledgerline entries"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>Adding one accounting feature to Odoo Community usually means adding another app: a
+      second menu to learn, another set of rights to configure, and screens that sit next to
+      the standard ones instead of inside them.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Ledgerline Accounting installs the four Ledgerline modules and puts their screens in
+      the existing Accounting menus. There is no second accounting app: your accountants
+      work in the same screens they use today.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>What is included</h3>
+      <ul>
+        <li><b>Reports</b> &mdash; balance sheet, profit and loss, cash flow, general ledger,
+        trial balance, journal report, partner ledger, aged receivable and payable, tax
+        reports and the bank reconciliation report, with CSV, Excel and PDF exports in the
+        background.</li>
+        <li><b>Bank reconciliation</b> &mdash; a keyboard-first workspace, automatic matches in
+        batches and CSV/Excel statement import.</li>
+        <li><b>Closing</b> &mdash; the five lock dates on one screen, pre-lock checks and lock
+        exceptions with a reason.</li>
+        <li><b>Deferrals</b> &mdash; prepaid expenses and deferred revenue spread over the
+        periods they cover.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_general_ledger.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="General Ledger"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/03_bank_reconciliation.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Bank reconciliation workspace"/>
+    </div>
+    <div class="col-md-5">
+      <h3>And the rest of the suite</h3>
+      <ul>
+        <li>The bank reconciliation workspace with the best match preselected.</li>
+        <li>The lock dates screen with the pre-lock checks.</li>
+        <li>The deferred expense and deferred revenue reports.</li>
+        <li>The Vietnamese statements when the Vietnamese localization is installed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>One install, one menu</h3>
+      <ul>
+        <li>The bundle installs and configures the four component modules for you.</li>
+        <li>The root menu is renamed from <em>Invoicing</em> to <em>Accounting</em>
+        (<em>Kế toán</em> in Vietnamese) while the bundle is installed.</li>
+        <li>You can also install a single component module if you only need one of them; it
+        then leaves the menu label and the groups untouched.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Rights, without extra setup</h3>
+      <ul>
+        <li>Accounting administrators get Full Accounting while the bundle is installed, so
+        every report, reconciliation and closing screen is available to them without
+        configuring groups one by one.</li>
+        <li>Read-only accountants see the reconciliation and closing screens without the
+        actions they are not allowed to perform.</li>
+        <li>Uninstalling the bundle restores the original menu label and removes the group
+        implication. It does not delete the Odoo groups, and it does not change the groups
+        assigned to individual users.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install <em>Ledgerline Accounting</em> from Apps; the four component modules come
+      with it.</li>
+      <li>Work in the Accounting menus: <em>Reporting</em>, <em>Bank</em>,
+      <em>Closing</em> and the deferral screens.</li>
+      <li>Configure the auto-match and the deferral columns in
+      <em>Settings &gt; Accounting &gt; Ledgerline</em>.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>Background exports and the deferral entries need a running cron worker.</li>
+      <li>Importing a very large bank statement takes a few minutes; the import works in
+      batches and recalculates the statement totals at the end.</li>
+      <li>The deferral report recomputes its schedule when it is opened; on a company with a
+      very large number of allocated lines the first opening takes noticeably longer.</li>
+      <li>Do not install another bank reconciliation or another deferral application in the
+      same database: two applications would both post or rewrite the same records.</li>
+      <li>The Vietnamese statements are prepared from secondary sources and are meant to be
+      reviewed by a Vietnamese chief accountant before filing; see the listing of
+      <em>Ledgerline Vietnam Reports</em>.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes, it is built for Odoo 20 Community.</p>
+    <p><b>Does it replace my accounting menus?</b><br/>No. The screens are added to the
+    standard Accounting menus, and the reports shipped with Odoo Community stay available.</p>
+    <p><b>Can I install only one part?</b><br/>Yes. <em>Ledgerline Reports</em>,
+    <em>Ledgerline Bank Reconciliation</em>, <em>Ledgerline Lock Dates</em> and
+    <em>Ledgerline Deferrals</em> are published separately. The bundle is the convenient
+    route.</p>
+    <p><b>What happens when I uninstall the bundle?</b><br/>The menu label and the group
+    implication are restored. The entries, reconciliations, statements and lock exceptions you
+    created stay in place, because they are standard Odoo records.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

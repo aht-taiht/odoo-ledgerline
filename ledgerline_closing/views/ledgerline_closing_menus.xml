@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ledgerline_closing_menu_lock_dates"
+              name="Lock Dates"
+              parent="account.account_closing_menu"
+              action="ledgerline_lock_date_wizard_action"
+              groups="account.group_account_readonly,account.group_account_manager"
+              sequence="10"/>
+    <menuitem id="ledgerline_closing_menu_lock_exceptions"
+              name="Lock Exceptions"
+              parent="account.account_closing_menu"
+              action="ledgerline_lock_exception_action"
+              groups="account.group_account_readonly,account.group_account_manager"
+              sequence="20"/>
+</odoo>

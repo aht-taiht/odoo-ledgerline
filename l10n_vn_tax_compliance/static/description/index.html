@@ -1,0 +1,86 @@
+<!-- Vietnam - Tax Compliance - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Tax Compliance</h1>
+      <p class="lead" style="font-size:20px;">A register of the VAT declaration lines and of the yearly business
+      license fee, kept in Odoo next to the accounting.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_vat_declaration.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="A VAT declaration and its lines"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>What was declared to the tax office each month, and which license fees were paid for which year, often
+      lives in files on someone's computer. When the tax office asks, or when the accountant changes, nobody
+      finds it.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Two simple registers in the Accounting app, per company: the VAT declarations with their lines, and the
+      business license fees by year.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>VAT declarations</h3>
+      <ul>
+        <li>A declaration number and a tax period (month and year).</li>
+        <li>Lines of goods or services with quantity, unit price, total and VAT rate (0%, 5%, 8% or
+        10%).</li>
+        <li>The VAT of each line is computed from its total and its rate; a negative line, for an adjustment
+        or a credit, lowers the VAT.</li>
+      </ul>
+      <h3 class="mt-4">Business license fees</h3>
+      <ul>
+        <li>The fee of each year with its amount and due date, marked paid when it is settled.</li>
+        <li>The fee was abolished from 1 January 2026 (Resolution 198/2025/QH15, article 10): only the years
+        before 2026 can be recorded, for the history and for arrears.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_license_fees.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="The business license fee of 2025"/>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>This module keeps what you type. It does not check a declaration against the rules of the tax
+    authority, and the legal references above were prepared from secondary sources. Have your declarations
+    reviewed by a Vietnamese chief accountant.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The declaration lines are typed, not read from the invoices. For the figures of the ledger, use the
+      <em>List of VAT invoices</em> of <em>Vietnam - TT99 Tax Reports</em>.</li>
+      <li>No eTax XML file is exported yet; a declaration stays in Draft.</li>
+      <li>Marking a license fee as paid posts no journal entry: record the payment in Accounting as usual.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module; it brings <em>Vietnam - TT99 Tax Reports</em> with it.</li>
+      <li>Open <em>Accounting &gt; TT99 &gt; Tax Compliance</em>, then <em>VAT Declarations</em> or
+      <em>License Fees</em>.</li>
+      <li>Create a declaration for the period and type its lines, or record the fee of a year.</li>
+    </ol>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

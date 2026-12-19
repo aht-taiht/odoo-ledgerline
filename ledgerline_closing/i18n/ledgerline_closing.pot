@@ -1,0 +1,1185 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ledgerline_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 07:36+0000\n"
+"PO-Revision-Date: 2026-11-19 07:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(author)s · %(date)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(company)s · fiscal year ends %(month)s %(day)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s %(what)s on or before %(date)s (%(lock)s) — locking is allowed"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s active"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s bank transactions not reconciled on or before %(date)s — blocks "
+"the %(lock)s lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s blocking check: %(fixes)s to save."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s blocking checks: %(fixes)s to save."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s draft entries on or before %(date)s — blocks the Hard lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s entries marked To Review on or before %(date)s — locking is "
+"allowed"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"%(granter)s gave you access to %(what)s dated after %(date)s until "
+"%(until)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(lock)s: %(old)s → %(new)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "%(who)s can post %(what)s dated after %(date)s %(until)s."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1d
+msgid "1 day"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1h
+msgid "1 hour"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1w
+msgid "1 week"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid ""
+"<span class=\"text-danger\" invisible=\"company_lock_date\">This lock date "
+"is not set.</span>"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid ""
+"<span class=\"text-muted align-self-center ms-2\" invisible=\"blocking_summary or has_changes or not is_manager\">\n"
+"                        Enter a new date to lock a period.\n"
+"                    </span>"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>Current</span>"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>Exceptions</span>"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>New date</span>"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__user
+msgid "A specific user"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_account_lock_exception
+msgid "Account Lock Exception"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_domain
+msgid "Action Domain"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_model
+msgid "Action Model"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_name
+msgid "Action Name"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Active"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__active_exception_count
+msgid "Active Exception Count"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__exception_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Active exceptions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_exception_wizard
+msgid "Add Lock Exception"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Add exception"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Add lock exception"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "All bank transactions on or before %(date)s are reconciled"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "All entries, for everyone"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "All exceptions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__applies_to
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Applies to"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Audit trail"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Blocked: %(count)s drafts"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Blocked: %(count)s unreconciled"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__block
+msgid "Blocking"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__blocking_message
+msgid "Blocking Message"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__blocking_summary
+msgid "Blocking Summary"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__can_save
+msgid "Can Save"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Cancel"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Cannot be moved back"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard__move_back_choice__permanent
+msgid "Change the lock date permanently"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Check"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Choose the user who can work in the locked period."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__company_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__company_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__company_info
+msgid "Company Info"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Confirm lock dates"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Continue"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__count
+msgid "Count"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard__move_back_choice__exception
+msgid "Create a temporary exception instead (recommended)"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Create exception"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Created"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__create_uid
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Created by"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__current_date
+msgid "Current"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__company_lock_date
+msgid "Current lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Customer invoices and credit notes"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__description
+msgid "Description"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__draft
+msgid "Draft entries"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__duration
+msgid "Duration"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Enter a new date for at least one lock before saving."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Enter a new date to see what is still open in that period."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Enter a reason for moving the lock date back. It is kept in the company "
+"history."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Enter a reason: it stays in the audit trail of the exception."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Enter the date and time when the exception ends."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Entries dated on or before %(date)s can never be created, changed or "
+"deleted, and this date can never be moved back."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid ""
+"Entries dated on or before a lock date cannot be created, changed or deleted.\n"
+"                        Use an exception to let someone work in a locked period for a limited time.\n"
+"                        <br/>"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Entries to Review"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__to_review
+msgid "Entries to review"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Entries with taxes"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/models/account_lock_exception.py:0
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__everyone
+msgid "Everyone"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__exception_count
+msgid "Exception Count"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__exception_label
+msgid "Exceptions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.actions.act_window,help:ledgerline_closing.ledgerline_lock_exception_action
+msgid ""
+"Exceptions let one person work in a locked period for a limited time, with a reason that stays in the audit trail.\n"
+"                Add one from Accounting › Closing › Lock Dates."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Expected:"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Expired"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__fix_hint
+msgid "Fix Hint"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__ledgerline_applies_to
+msgid "For"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "From"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__fiscalyear_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__fiscalyear_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__fiscalyear_lock_date
+msgid "Global"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Global lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_confirmed
+msgid "Hard Lock Confirmed"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_expected
+msgid "Hard Lock Expected"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_warning
+msgid "Hard Lock Warning"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__hard_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__hard_lock_date
+msgid "Hard lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__hard_back
+msgid "Hard lock moved back"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_changes
+msgid "Has Changes"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_hard_change
+msgid "Has Hard Change"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_move_back
+msgid "Has Move Back"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Irreversible: can never be removed or moved back. No exceptions."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_advancing
+msgid "Is Advancing"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_changed
+msgid "Is Changed"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_hard
+msgid "Is Hard"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__is_manager
+msgid "Is Manager"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_move_back
+msgid "Is Move Back"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__kind
+msgid "Kind"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__last_changed
+msgid "Last changed"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.module.module,shortdesc:base.module_ledgerline_closing
+msgid "Ledgerline Lock Dates"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__lock_field
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__lock_field
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date_field
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_date_wizard_line
+msgid "Lock Date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.actions.server,name:ledgerline_closing.ledgerline_lock_date_wizard_action
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_date_wizard
+#: model:ir.ui.menu,name:ledgerline_closing.ledgerline_closing_menu_lock_dates
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Lock Dates"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.actions.act_window,name:ledgerline_closing.ledgerline_lock_exception_action
+#: model:ir.ui.menu,name:ledgerline_closing.ledgerline_closing_menu_lock_exceptions
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Lock Exceptions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__lock_label
+msgid "Lock Label"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Lock date moved back permanently:"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Lock dates"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Lock dates saved."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Lock exception created."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Lock exception granted"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__me
+msgid "Me"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__message
+msgid "Message"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_choice
+msgid "Move Back Choice"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_summary
+msgid "Move Back Summary"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Move lock dates back?"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Move the %(lock)s lock date back?"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Moving the %(lock)s lock date back to %(new)s reopens the period up to "
+"%(current)s for everyone."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__new_date
+msgid "New date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No %(what)s on or before %(date)s (%(lock)s)"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "No active exceptions."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No draft entries on or before %(date)s (Hard lock)"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__none
+msgid "No end"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No entries to review on or before %(date)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.actions.act_window,help:ledgerline_closing.ledgerline_lock_exception_action
+msgid "No lock exceptions"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "None"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Not allowed"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__ok
+msgid "OK"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Only accounting administrators can change lock dates or add lock exceptions."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Only accounting administrators can change lock dates."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Open list"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.module.module,summary:base.module_ledgerline_closing
+msgid ""
+"Period closing for Odoo Community: lock dates screen, pre-lock checks and "
+"lock exceptions with a reason"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_check
+msgid "Pre-lock Check"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__check_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Pre-lock checks"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__purchase_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__purchase_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__purchase_lock_date
+msgid "Purchases"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Purchases entries"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_reason
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__reason
+msgid "Reason"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Reason: %(reason)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Result"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Revoke"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Revoke this exception? It stops working immediately."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Revoked"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__sale_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__sale_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__sale_lock_date
+msgid "Sales"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Sales entries"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Save"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__sequence
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Set hard lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Set the hard lock date to %(date)s?"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__severity
+msgid "Severity"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__short_message
+msgid "Short Message"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Status"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__summary
+msgid "Summary"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__tax_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__tax_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__tax_lock_date
+msgid "Tax return"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Temporary date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The %(lock)s date (%(date)s) still applies: entries up to that date stay "
+"locked."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The %(lock)s lock date is not set, so there is nothing to make an exception "
+"for."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "The end of the exception must be in the future."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "The hard lock date cannot be moved back before %(date)s."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "The hard lock date does not allow exceptions."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date
+msgid ""
+"The person can work on entries dated after this date. It must be before the "
+"current lock date."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "The selected user"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The temporary date must be before the current %(lock)s lock date (%(date)s)."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "This cannot be undone."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Type %(date)s exactly to confirm the hard lock date."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_confirmation
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Type the date to confirm"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Unreconciled Transactions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__unreconciled_bank
+msgid "Unreconciled bank transactions"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__end_datetime
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__until
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Until"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__user_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "User"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_account_lock_exception__ledgerline_applies_to
+msgid "User the exception applies to, or everyone."
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Vendor bills and refunds"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__warning
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__warn
+msgid "Warning"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_ledgerline_lock_exception_wizard__reason
+msgid "Why the period is reopened. It stays in the audit trail."
+msgstr ""
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__wizard_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "You"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "current lock:"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft customer invoices or credit notes"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft entries"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft entries with taxes"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft vendor bills or refunds"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "e.g. 10/31/2026"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "e.g. Audit adjustment requested by the auditor"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "e.g. Late vendor bill BILL/2026/0079"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "entries"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "entries with taxes"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "hard lock"
+msgstr ""
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "mm/dd/yyyy"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "no end date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "post or delete %(count)s draft entries, or clear the Hard lock date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"reconcile or delete %(count)s bank transactions, or clear the %(lock)s date"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "set the Hard lock date to %(date)s or later"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "until %(end)s"
+msgstr ""
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "with no end date"
+msgstr ""

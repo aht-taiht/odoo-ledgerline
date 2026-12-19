@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_ledgerline_automatch" model="ir.cron">
+        <field name="name">Ledgerline: nightly bank auto-match</field>
+        <field name="model_id" ref="model_ledgerline_automatch_run"/>
+        <field name="state">code</field>
+        <field name="code">model._ledgerline_cron_automatch()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 02:00:00')"/>
+    </record>
+    <record id="ir_cron_ledgerline_automatch_runner" model="ir.cron">
+        <field name="name">Ledgerline: run queued auto-match</field>
+        <field name="model_id" ref="model_ledgerline_automatch_run"/>
+        <field name="state">code</field>
+        <field name="code">model._ledgerline_run_pending()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="ir_cron_ledgerline_automatch_cleanup" model="ir.cron">
+        <field name="name">Ledgerline: clean up auto-match runs</field>
+        <field name="model_id" ref="model_ledgerline_automatch_run"/>
+        <field name="state">code</field>
+        <field name="code">model._ledgerline_cron_cleanup()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+    </record>
+</odoo>

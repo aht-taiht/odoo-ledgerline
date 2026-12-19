@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Ledgerline demo ledger (reporting module).
+
+        The story: "Ledgerline Demo Inc." (USD) licenses software, rents an
+        office, bills customers monthly and pays its suppliers.  Dates are
+        relative to the day the demo database is created, so the figures stay
+        meaningful over time.  Statements, deferrals, lock dates and the
+        Vietnamese company are added by the other modules, which depend on this
+        one and therefore see the company and its accounts.
+    -->
+
+    <record id="company_ledgerline_demo" model="res.company">
+        <field name="name">Ledgerline Demo Inc.</field>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="country_id" ref="base.us"/>
+    </record>
+
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]"/>
+        <value>generic_coa</value>
+        <value model="res.company" eval="obj().env.ref('ledgerline_reports.company_ledgerline_demo')"/>
+        <value name="install_demo" eval="False"/>
+    </function>
+
+    <!-- The demo user and the administrator land on the demo company. -->
+    <function model="res.users" name="write">
+        <value eval="[ref('base.user_admin'), ref('base.user_demo')]"/>
+        <value eval="{'company_id': ref('company_ledgerline_demo'),
+                      'company_ids': [Command.link(ref('company_ledgerline_demo'))]}"/>
+    </function>
+
+    <!-- Accounts used by the demo story.  Codes do not collide with generic_coa. -->
+    <record id="acc_receivable" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Demo Trade Receivables</field>
+        <field name="code">1215</field>
+        <field name="account_type">asset_receivable</field>
+        <field name="reconcile" eval="True"/>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_payable" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Demo Trade Payables</field>
+        <field name="code">2115</field>
+        <field name="account_type">liability_payable</field>
+        <field name="reconcile" eval="True"/>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_bank" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Demo Bank USD</field>
+        <field name="code">1015</field>
+        <field name="account_type">asset_cash</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_bank_suspense" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Demo Bank Suspense</field>
+        <field name="code">1016</field>
+        <field name="account_type">asset_current</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_capital" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Share Capital</field>
+        <field name="code">3090</field>
+        <field name="account_type">equity</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_revenue" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Subscription Revenue</field>
+        <field name="code">4010</field>
+        <field name="account_type">income</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_revenue_maintenance" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Maintenance Revenue</field>
+        <field name="code">4020</field>
+        <field name="account_type">income</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_other_income" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Interest Income</field>
+        <field name="code">4510</field>
+        <field name="account_type">income_other</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_software" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Software Subscriptions</field>
+        <field name="code">6130</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_insurance" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Insurance</field>
+        <field name="code">6140</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_consulting" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Consulting Fees</field>
+        <field name="code">6150</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_rent" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Office Rent</field>
+        <field name="code">6160</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_office" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Office Supplies</field>
+        <field name="code">6170</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_expense_bank" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Bank Charges</field>
+        <field name="code">6210</field>
+        <field name="account_type">expense</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_prepaid_expense" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Prepaid Expenses (Deferral)</field>
+        <field name="code">1420</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+    <record id="acc_deferred_revenue" model="account.account"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="name">Deferred Revenue (Deferral)</field>
+        <field name="code">2130</field>
+        <field name="account_type">liability_current</field>
+        <field name="company_ids" eval="[Command.link(ref('company_ledgerline_demo'))]"/>
+    </record>
+
+    <!-- Journals of the demo company. -->
+    <record id="journal_misc" model="account.journal">
+        <field name="name">Miscellaneous Operations</field>
+        <field name="code">MSDI</field>
+        <field name="type">general</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+    </record>
+    <record id="journal_bank" model="account.journal">
+        <field name="name">Bank USD</field>
+        <field name="code">BNDI</field>
+        <field name="sequence">1</field>
+        <field name="type">bank</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="default_account_id" ref="acc_bank"/>
+        <field name="suspense_account_id" ref="acc_bank_suspense"/>
+    </record>
+    <record id="journal_sale" model="account.journal">
+        <field name="name">Sales</field>
+        <field name="code">SLDI</field>
+        <field name="type">sale</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+    </record>
+    <record id="journal_purchase" model="account.journal">
+        <field name="name">Purchases</field>
+        <field name="code">PUDI</field>
+        <field name="type">purchase</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+    </record>
+
+    <!-- Partners: neutral trading names, customers and suppliers. -->
+    <record id="partner_northwind" model="res.partner">
+        <field name="name">Northwind Trading</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_blue_harbor" model="res.partner">
+        <field name="name">Blue Harbor Logistics</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_pinewood_retail" model="res.partner">
+        <field name="name">Pinewood Retail</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_orchid" model="res.partner">
+        <field name="name">Orchid Interiors</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_summit" model="res.partner">
+        <field name="name">Summit Facilities</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_aster" model="res.partner">
+        <field name="name">Aster Software</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_pinewood_insurance" model="res.partner">
+        <field name="name">Pinewood Insurance</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_meridian" model="res.partner">
+        <field name="name">Meridian Consulting</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_city_rentals" model="res.partner">
+        <field name="name">City Office Rentals</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+    <record id="partner_harbor_supply" model="res.partner">
+        <field name="name">Harbor Office Supply</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.us"/>
+    </record>
+
+    <!-- Make the demo accounts the company default for new partners. -->
+    <function model="res.company" name="write">
+        <value eval="[ref('company_ledgerline_demo')]"/>
+        <value eval="{'receivable_account_id': ref('acc_receivable'),
+                      'payable_account_id': ref('acc_payable')}"/>
+    </function>
+
+    <!-- Opening capital, eleven months ago. -->
+    <record id="move_opening" model="account.move"
+            context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=11, day=2)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Opening capital</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Opening capital', 'account_id': ref('acc_bank'), 'debit': 150000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Opening capital', 'account_id': ref('acc_capital'), 'debit': 0.0, 'credit': 150000.0}),
+        ]"/>
+    </record>
+    <function model="account.move" name="action_post" eval="[[ref('move_opening')]]"/>
+
+    <!-- Customer invoices: one or two per month, six fully paid, five open. -->
+    <record id="inv_01" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_northwind"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=11, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - January', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 8000.0}),
+        ]"/>
+    </record>
+    <record id="inv_02" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_blue_harbor"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=10, day=5)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - February', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 5200.0}),
+        ]"/>
+    </record>
+    <record id="inv_03" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_pinewood_retail"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=9, day=12)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - March', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 9000.0}),
+            (0, 0, {'name': 'Implementation services', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="inv_04" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_orchid"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=8, day=8)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - April', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 4500.0}),
+        ]"/>
+    </record>
+    <record id="inv_05" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_northwind"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=7, day=15)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - May', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 7600.0}),
+            (0, 0, {'name': 'Additional workspace seats', 'account_id': ref('acc_revenue'), 'quantity': 4, 'price_unit': 500.0}),
+        ]"/>
+    </record>
+    <record id="inv_06" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_summit"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=6, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - June', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 3750.0}),
+        ]"/>
+    </record>
+    <record id="inv_07" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_blue_harbor"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=5, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - July', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 7400.0}),
+        ]"/>
+    </record>
+    <record id="inv_08" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_pinewood_retail"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=4, day=5)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - August', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 6300.0}),
+        ]"/>
+    </record>
+    <record id="inv_09" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_orchid"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=3, day=12)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - September', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 9200.0}),
+            (0, 0, {'name': 'Data migration', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 2000.0}),
+        ]"/>
+    </record>
+    <record id="inv_10" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_summit"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=2, day=8)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - October', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="inv_11" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_northwind"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1, day=14)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - November', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 10500.0}),
+        ]"/>
+    </record>
+    <record id="inv_12" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_blue_harbor"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - December', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 4200.0}),
+        ]"/>
+    </record>
+    <record id="inv_13_draft" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_pinewood_retail"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - next month (draft)', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 1500.0}),
+        ]"/>
+    </record>
+    <record id="inv_14_refund" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_refund</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_orchid"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=2, day=20)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Service credit - duplicate seat charge', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 1200.0}),
+        ]"/>
+    </record>
+
+    <!-- One invoice in EUR, to show the currency columns. -->
+    <function model="res.currency" name="write">
+        <value eval="[ref('base.EUR')]"/>
+        <value eval="{'active': True}"/>
+    </function>
+    <record id="currency_rate_eur_1" model="res.currency.rate">
+        <field name="name" eval="(DateTime.today() - relativedelta(months=2, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="company_rate">1.08</field>
+    </record>
+    <record id="currency_rate_eur_2" model="res.currency.rate">
+        <field name="name" eval="(DateTime.today() - relativedelta(months=1, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="company_rate">1.10</field>
+    </record>
+    <record id="inv_15_eur" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_blue_harbor"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=2, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'EU support plan - annual', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 2500.0}),
+        ]"/>
+    </record>
+
+    <!-- Supplier bills: rent, consulting and supplies. -->
+    <record id="bill_rent_01" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=10, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-001</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="bill_rent_02" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=9, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-002</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="bill_rent_03" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=8, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-003</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="bill_rent_04" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=7, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-004</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="bill_rent_05" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=6, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-005</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="bill_consulting" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_meridian"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=3, day=15)).strftime('%Y-%m-%d')"/>
+        <field name="ref">MC-2026-041</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Process review engagement', 'account_id': ref('acc_expense_consulting'), 'quantity': 1, 'price_unit': 6500.0}),
+        ]"/>
+    </record>
+    <record id="bill_rent_06" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_city_rentals"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=2, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">RENT-006</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Office rent', 'account_id': ref('acc_expense_rent'), 'quantity': 1, 'price_unit': 3100.0}),
+        ]"/>
+    </record>
+    <record id="bill_supplies" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_purchase"/>
+        <field name="partner_id" ref="partner_harbor_supply"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1, day=5)).strftime('%Y-%m-%d')"/>
+        <field name="ref">HOS-8821</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Printer paper and stationery', 'account_id': ref('acc_expense_office'), 'quantity': 1, 'price_unit': 1250.0}),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post" eval="[
+        [ref('inv_01'), ref('inv_02'), ref('inv_03'), ref('inv_04'), ref('inv_05'), ref('inv_06'),
+         ref('inv_07'), ref('inv_08'), ref('inv_09'), ref('inv_10'), ref('inv_11'), ref('inv_12'),
+         ref('inv_14_refund'), ref('inv_15_eur'),
+         ref('bill_rent_01'), ref('bill_rent_02'), ref('bill_rent_03'), ref('bill_rent_04'),
+         ref('bill_rent_05'), ref('bill_consulting'), ref('bill_rent_06'), ref('bill_supplies')]
+    ]"/>
+
+    <!-- Payments of the six oldest invoices. -->
+    <record id="pay_inv_01" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=11, day=25)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of January invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_northwind'), 'debit': 8000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_northwind'), 'debit': 0.0, 'credit': 8000.0}),
+        ]"/>
+    </record>
+    <record id="pay_inv_02" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=10, day=20)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of February invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_blue_harbor'), 'debit': 5200.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_blue_harbor'), 'debit': 0.0, 'credit': 5200.0}),
+        ]"/>
+    </record>
+    <record id="pay_inv_03" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=8, day=2)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of March invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_pinewood_retail'), 'debit': 12000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_pinewood_retail'), 'debit': 0.0, 'credit': 12000.0}),
+        ]"/>
+    </record>
+    <record id="pay_inv_04" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=7, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of April invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_orchid'), 'debit': 4500.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_orchid'), 'debit': 0.0, 'credit': 4500.0}),
+        ]"/>
+    </record>
+    <record id="pay_inv_05" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=6, day=20)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of May invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_northwind'), 'debit': 9600.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_northwind'), 'debit': 0.0, 'credit': 9600.0}),
+        ]"/>
+    </record>
+    <record id="pay_inv_06" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=5, day=5)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of June invoice</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_summit'), 'debit': 3750.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_receivable'), 'partner_id': ref('partner_summit'), 'debit': 0.0, 'credit': 3750.0}),
+        ]"/>
+    </record>
+
+    <!-- Payments of the five rent bills. -->
+    <record id="pay_rent_01" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=10, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of rent RENT-001</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_payable'), 'partner_id': ref('partner_city_rentals'), 'debit': 3000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_city_rentals'), 'debit': 0.0, 'credit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="pay_rent_02" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=9, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of rent RENT-002</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_payable'), 'partner_id': ref('partner_city_rentals'), 'debit': 3000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_city_rentals'), 'debit': 0.0, 'credit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="pay_rent_03" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=8, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of rent RENT-003</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_payable'), 'partner_id': ref('partner_city_rentals'), 'debit': 3000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_city_rentals'), 'debit': 0.0, 'credit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="pay_rent_04" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=7, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of rent RENT-004</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_payable'), 'partner_id': ref('partner_city_rentals'), 'debit': 3000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_city_rentals'), 'debit': 0.0, 'credit': 3000.0}),
+        ]"/>
+    </record>
+    <record id="pay_rent_05" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_misc"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=6, day=3)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment of rent RENT-005</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_payable'), 'partner_id': ref('partner_city_rentals'), 'debit': 3000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payment', 'account_id': ref('acc_bank'), 'partner_id': ref('partner_city_rentals'), 'debit': 0.0, 'credit': 3000.0}),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post" eval="[
+        [ref('pay_inv_01'), ref('pay_inv_02'), ref('pay_inv_03'), ref('pay_inv_04'), ref('pay_inv_05'), ref('pay_inv_06'),
+         ref('pay_rent_01'), ref('pay_rent_02'), ref('pay_rent_03'), ref('pay_rent_04'), ref('pay_rent_05')]
+    ]"/>
+
+    <!-- Reconcile payments with their invoices and bills. -->
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_01').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_01').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_02').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_02').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_03').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_03').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_04').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_04').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_05').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_05').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.inv_06').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('ledgerline_reports.pay_inv_06').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.bill_rent_01').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('ledgerline_reports.pay_rent_01').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.bill_rent_02').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('ledgerline_reports.pay_rent_02').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.bill_rent_03').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('ledgerline_reports.pay_rent_03').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.bill_rent_04').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('ledgerline_reports.pay_rent_04').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')
+    ).ids]"/>
+    <function model="account.move.line" name="reconcile" eval="[(
+        obj().env.ref('ledgerline_reports.bill_rent_05').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('ledgerline_reports.pay_rent_05').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')
+    ).ids]"/>
+
+    <!-- Cancel one invoice to show the cancelled state in lists. -->
+    <record id="inv_16_cancelled" model="account.move" context="{'allowed_company_ids': [ref('company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_ledgerline_demo"/>
+        <field name="journal_id" ref="journal_sale"/>
+        <field name="partner_id" ref="partner_orchid"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=4, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Cancelled order', 'account_id': ref('acc_revenue'), 'quantity': 1, 'price_unit': 900.0}),
+        ]"/>
+    </record>
+    <function model="account.move" name="action_post" eval="[[ref('inv_16_cancelled')]]"/>
+    <function model="account.move" name="button_cancel" eval="[[ref('inv_16_cancelled')]]"/>
+</odoo>

@@ -1,0 +1,675 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_ledgers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 11:01+0000\n"
+"PO-Revision-Date: 2026-12-18 11:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+msgid ""
+"%(count)s journal items of this period have no counterpart pair (entries "
+"posted before the counterpart module was installed, or draft entries): they "
+"are in the totals but not in the rows. Recompute the pairs from Accounting >"
+" TT99."
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_lines.py:0
+msgid ""
+"(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry "
+"of Finance)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_account_ledgers.py:0
+msgid "ACCOUNT DETAIL LEDGER"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_account
+msgid "Account"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_money
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_money
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_money
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_money
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_balance
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_balance
+msgid "Balance"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_balance
+msgid "Balance in bank"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+msgid "CASH DISBURSEMENTS JOURNAL"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+msgid "CASH RECEIPTS JOURNAL"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_balance
+msgid "Cash in hand"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_counterpart
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_counterpart
+msgid "Counterpart account"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_credit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_credit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_credit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_credit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_credit
+msgid "Credit"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_account_ledgers.py:0
+msgid "DEMAND DEPOSIT BOOK"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_account_ledgers.py:0
+msgid "DETAILED CASH BOOK"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+msgid "DETAILED LEDGER OF PAYMENTS WITH CUSTOMERS"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+msgid "DETAILED LEDGER OF PAYMENTS WITH SUPPLIERS"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_debit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_debit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_debit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_debit
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_debit
+msgid "Debit"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_balance
+msgid "Debit - Credit"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_debit
+msgid "Deposited"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_label
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_label
+msgid "Description"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_l10n_vn_tt99_counterpart_pair__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_pairs__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_partner_book__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_register__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s02c__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a1__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a2__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a3__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a4__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03b__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s07__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s08__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s10__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s21__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s31__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s38__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_special__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_exp
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_exp
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_exp
+msgid "Expenses"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_lines.py:0
+msgid "Form No. %(code)s"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+msgid "GENERAL JOURNAL"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_account_ledgers.py:0
+msgid "GENERAL LEDGER"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_l10n_vn_tt99_counterpart_pair__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_pairs__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_partner_book__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_register__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s02c__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a1__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a2__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a3__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a4__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03a__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s03b__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s07__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s08__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s10__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s21__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s31__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_s38__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_ledgerline_handler_vn_special__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_inv
+msgid "Inventory"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_other
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_other
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_other
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_other
+msgid "Other"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+msgid "PURCHASE REGISTER"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+msgid "PURCHASES JOURNAL"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_partner
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_partner
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_partner
+msgid "Partner"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_company__ledgerline_vn_partner_balance_split
+#: model:ir.model.fields,field_description:l10n_vn_tt99_ledgers.field_res_config_settings__ledgerline_vn_partner_balance_split
+msgid "Partner ledgers: balance in debit and credit columns"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_balance
+msgid "Payable balance (debit +, credit -)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_ap
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_ap
+msgid "Payables"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_credit
+msgid "Payments"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_date
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_date
+msgid "Posting date"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_ledgers.res_config_settings_view_form
+msgid ""
+"Print the receivable and payable ledgers (S31-DN) with a debit and a credit "
+"balance column, as in Appendix III of Circular 99. Untick to print one "
+"signed balance column."
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s08
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s08
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s08
+msgid "Purchase Register"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_debit
+msgid "Receipts"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_balance
+msgid "Receivable balance (debit +, credit -)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_ar
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_ar
+msgid "Receivables"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_rev
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_rev
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_rev
+msgid "Revenue"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03a
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03a
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03a
+msgid "S03a General Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03a1
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03a1
+msgid "S03a1 Cash Receipts Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03a2
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03a2
+msgid "S03a2 Cash Disbursements Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03a3
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03a3
+msgid "S03a3 Purchases Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03a4
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03a4
+msgid "S03a4 Sales Journal"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s03b
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s03b
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s03b
+msgid "S03b General Ledger"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s02c
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s02c
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s02c
+msgid "S07a Cash Book"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s31
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s31
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s31
+msgid "S08 Bank Book"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s21
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s21
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s21
+msgid "S31 Payable Ledger"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s10
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s10
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s10
+msgid "S31 Receivable Ledger"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s38
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s38
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s38
+msgid "S38 Account Detail"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+msgid "SALES JOURNAL"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+msgid "SALES REGISTER"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:account.report,name:l10n_vn_tt99_ledgers.vn_ledger_s07
+#: model:ir.actions.client,name:l10n_vn_tt99_ledgers.vn_ledger_action_s07
+#: model:ir.ui.menu,name:l10n_vn_tt99_ledgers.vn_ledger_menu_s07
+msgid "Sales Register"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_l10n_vn_tt99_counterpart_pair
+msgid "TT99 Counterpart Pair"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_tax
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_tax
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_tax
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_tax
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_tax
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_vat
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_vat
+msgid "Tax code"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_lines.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_total
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_total
+msgid "Total"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_partner_ledgers.py:0
+msgid "Transactions"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_untaxed
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_untaxed
+msgid "Untaxed amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tt99_ledgers
+msgid "Vietnam - TT99 Ledgers (Ledgerline)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_register
+msgid "Vietnam Invoice Register Handler (base)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_pairs
+msgid "Vietnam Ledgers read by Counterpart Pairs (mixin)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_partner_book
+msgid "Vietnam Partner Ledger (S31-DN) Base Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s08
+msgid "Vietnam Purchase Register Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03a
+msgid "Vietnam S03a General Journal Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03a1
+msgid "Vietnam S03a1 Cash Receipts Journal Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03a2
+msgid "Vietnam S03a2 Cash Disbursements Journal Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03a3
+msgid "Vietnam S03a3 Purchases Journal Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03a4
+msgid "Vietnam S03a4 Sales Journal Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s03b
+msgid "Vietnam S03b General Ledger Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s02c
+msgid "Vietnam S07a Cash Book Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s31
+msgid "Vietnam S08 Bank Book Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s21
+msgid "Vietnam S31 Payable Ledger Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s10
+msgid "Vietnam S31 Receivable Ledger Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s38
+msgid "Vietnam S38 Account Detail Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_s07
+msgid "Vietnam Sales Register Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.model,name:l10n_vn_tt99_ledgers.model_ledgerline_handler_vn_special
+msgid "Vietnam Special Journal Handler (base)"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#: model:ir.module.module,summary:base.module_l10n_vn_tt99_ledgers
+msgid ""
+"Vietnamese accounting books S-series (Circular 99/2025/TT-BTC) with "
+"counterpart accounts, paged and printable"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_journal.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_registers.py:0
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_special_journals.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s02c_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a1_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a2_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a3_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a4_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03a_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s03b_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s07_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s08_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s10_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s21_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_voucher
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s38_col_voucher
+msgid "Voucher"
+msgstr ""
+
+#. module: l10n_vn_tt99_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_ledgers/handlers/vn_pairs.py:0
+#: model:account.report.column,name:l10n_vn_tt99_ledgers.vn_ledger_s31_col_credit
+msgid "Withdrawn"
+msgstr ""

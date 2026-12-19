@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_aged_receivable" model="account.report">
+        <field name="name">Aged Receivable</field>
+        <field name="ledgerline_handler">ledgerline.handler.aged.receivable</field>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">today</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="True"/>
+        <field name="column_ids">
+            <record id="report_aged_receivable_column_invoice_date" model="account.report.column">
+                <field name="name">Invoice Date</field>
+                <field name="expression_label">invoice_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="report_aged_receivable_column_date_maturity" model="account.report.column">
+                <field name="name">Due Date</field>
+                <field name="expression_label">date_maturity</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="report_aged_receivable_column_not_due" model="account.report.column">
+                <field name="name">Not Due</field>
+                <field name="expression_label">not_due</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_period1" model="account.report.column">
+                <field name="name">1-30</field>
+                <field name="expression_label">period1</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_period2" model="account.report.column">
+                <field name="name">31-60</field>
+                <field name="expression_label">period2</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_period3" model="account.report.column">
+                <field name="name">61-90</field>
+                <field name="expression_label">period3</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_period4" model="account.report.column">
+                <field name="name">91-120</field>
+                <field name="expression_label">period4</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_older" model="account.report.column">
+                <field name="name">Older</field>
+                <field name="expression_label">older</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_receivable_column_total" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="report_aged_payable" model="account.report">
+        <field name="name">Aged Payable</field>
+        <field name="ledgerline_handler">ledgerline.handler.aged.payable</field>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">today</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="True"/>
+        <field name="column_ids">
+            <record id="report_aged_payable_column_invoice_date" model="account.report.column">
+                <field name="name">Invoice Date</field>
+                <field name="expression_label">invoice_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="report_aged_payable_column_date_maturity" model="account.report.column">
+                <field name="name">Due Date</field>
+                <field name="expression_label">date_maturity</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="report_aged_payable_column_not_due" model="account.report.column">
+                <field name="name">Not Due</field>
+                <field name="expression_label">not_due</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_period1" model="account.report.column">
+                <field name="name">1-30</field>
+                <field name="expression_label">period1</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_period2" model="account.report.column">
+                <field name="name">31-60</field>
+                <field name="expression_label">period2</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_period3" model="account.report.column">
+                <field name="name">61-90</field>
+                <field name="expression_label">period3</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_period4" model="account.report.column">
+                <field name="name">91-120</field>
+                <field name="expression_label">period4</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_older" model="account.report.column">
+                <field name="name">Older</field>
+                <field name="expression_label">older</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_aged_payable_column_total" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+</odoo>

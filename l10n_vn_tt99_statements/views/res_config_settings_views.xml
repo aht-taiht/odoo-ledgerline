@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ledgerline.vn</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='ledgerline_exports_settings']" position="after">
+                <block title="Ledgerline — Vietnam" id="ledgerline_vn_settings" groups="account.group_account_manager">
+                    <setting id="ledgerline_vn_signers" company_dependent="1"
+                             help="Names printed under the signature blocks of the Vietnamese statements.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_vn_preparer" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_preparer" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_vn_chief_accountant" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_chief_accountant" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_vn_director" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_director" class="col-lg-6"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ledgerline_vn_dual_side_prefixes" company_dependent="1"
+                             help="Account prefixes (comma separated) that can be debit or credit depending on the partner. The trial balance of accounts shows both sides per partner.">
+                        <field name="ledgerline_vn_dual_side_prefixes" placeholder="131,331,1388,3388,141,334,136,336"/>
+                    </setting>
+                    <setting id="ledgerline_vn_borrowing_tag_id" company_dependent="1"
+                             help="Accounts with this tag make up 'Of which: borrowing costs' (code 24) of the income statement B02-DN.">
+                        <field name="ledgerline_vn_borrowing_tag_id" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="ledgerline_vn_restricted_cash" company_dependent="1"
+                             help="Cash that the company cannot use freely (escrow, deposits pledged as security...) is not cash (code 111): tag its accounts to show it as an other short-term (165) or long-term (274) asset.">
+                        <div class="row">
+                            <label for="ledgerline_vn_restricted_cash_short_tag_id" class="col-lg-4 o_light_label"/>
+                            <field name="ledgerline_vn_restricted_cash_short_tag_id" class="col-lg-6" options="{'no_create': True}"/>
+                        </div>
+                        <div class="row">
+                            <label for="ledgerline_vn_restricted_cash_long_tag_id" class="col-lg-4 o_light_label"/>
+                            <field name="ledgerline_vn_restricted_cash_long_tag_id" class="col-lg-6" options="{'no_create': True}"/>
+                        </div>
+                    </setting>
+                    <setting id="ledgerline_vn_policies" company_dependent="1"
+                             help="Accounting policies printed in the notes to the financial statements (B09-DN).">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_vn_policy_method" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_policy_method" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_vn_policy_inventory" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_policy_inventory" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_vn_policy_depreciation" class="col-lg-4 o_light_label"/>
+                                <field name="ledgerline_vn_policy_depreciation" class="col-lg-6"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ledgerline_vn_cashflow_map"
+                             help="Which counterpart accounts feed each line of the cash flow statement B03-DN.">
+                        <button name="action_ledgerline_vn_open_cashflow_map" type="object" class="oe_link"
+                                string="Open mapping table" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

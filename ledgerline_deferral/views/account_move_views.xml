@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_ledgerline_deferral" model="ir.ui.view">
+        <field name="name">account.move.form.ledgerline.deferral</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='analytic_distribution']" position="after">
+                <field name="ledgerline_deferral_start_date" string="Start Date"
+                       widget="daterange" options="{'end_date_field': 'ledgerline_deferral_end_date'}"
+                       optional="show" groups="ledgerline_deferral.group_ledgerline_deferral"
+                       invisible="display_type in ('line_section', 'line_subsection', 'line_note')"/>
+                <field name="ledgerline_deferral_end_date" column_invisible="True"/>
+                <field name="ledgerline_deferral_kind" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="ledgerline_deferral_state" invisible="1"/>
+                <field name="ledgerline_deferral_origin_move_id" invisible="1"/>
+                <button name="action_ledgerline_open_deferral_entries" type="object"
+                        class="oe_stat_button" icon="fa-calendar"
+                        invisible="not ledgerline_deferral_move_count">
+                    <field name="ledgerline_deferral_move_count" widget="statinfo" string="Deferral Entries"/>
+                </button>
+                <button name="action_ledgerline_open_deferred_document" type="object"
+                        class="oe_stat_button" icon="fa-file-text-o" string="Deferred Document"
+                        invisible="not ledgerline_deferral_origin_move_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="alert alert-warning" role="alert"
+                     invisible="ledgerline_deferral_state != 'failed'">
+                    Deferral entries could not be generated. See the message below.
+                    <button name="action_ledgerline_retry_deferral" type="object"
+                            class="btn btn-link p-0" groups="account.group_account_user">Retry</button>
+                </div>
+                <div class="alert alert-info" role="alert"
+                     invisible="ledgerline_deferral_state != 'pending'">
+                    Deferral entries are being generated.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_ledgerline_deferral" model="ir.ui.view">
+        <field name="name">account.invoice.select.ledgerline.deferral</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='cancel']" position="after">
+                <filter name="ledgerline_deferred" string="Deferred"
+                        domain="[('invoice_line_ids.ledgerline_deferral_start_date', '!=', False)]"/>
+                <filter name="ledgerline_deferral_failed" string="Deferral failed"
+                        domain="[('ledgerline_deferral_state', '=', 'failed')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- S-26: Deferral Entries -->
+    <record id="ledgerline_deferral_move_view_list" model="ir.ui.view">
+        <field name="name">account.move.list.ledgerline.deferral</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="date asc" string="Deferral Entries">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="ledgerline_deferral_origin_move_id"/>
+                <field name="ledgerline_deferral_role" widget="badge"/>
+                <field name="amount_total_signed"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'posted'"
+                       decoration-info="state == 'draft'"
+                       decoration-muted="state == 'cancel'"/>
+                <field name="auto_post" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_deferral_move_view_search" model="ir.ui.view">
+        <field name="name">account.move.search.ledgerline.deferral</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ledgerline_deferral_origin_move_id"/>
+                <filter name="deferral_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="deferral_posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <separator/>
+                <filter name="deferral_overdue" string="Overdue drafts"
+                        domain="[('state', '=', 'draft'), ('date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_origin" string="Deferred Document"
+                            context="{'group_by': 'ledgerline_deferral_origin_move_id'}"/>
+                    <filter name="group_role" string="Type"
+                            context="{'group_by': 'ledgerline_deferral_role'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_deferral_move_action" model="ir.actions.act_window">
+        <field name="name">Deferral Entries</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ledgerline_deferral_role', '!=', False)]</field>
+        <field name="context">{'create': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deferral entries yet</p>
+            <p>Add a start and end date on invoice lines to spread their amount over several periods.</p>
+        </field>
+    </record>
+</odoo>

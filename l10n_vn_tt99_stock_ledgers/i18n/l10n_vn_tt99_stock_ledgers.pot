@@ -1,0 +1,133 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_stock_ledgers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 11:02+0000\n"
+"PO-Revision-Date: 2026-12-18 11:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_close_qty
+msgid "Closing quantity"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_close_value
+msgid "Closing value"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+msgid "DETAILED SUMMARY OF MATERIALS, TOOLS, PRODUCTS AND GOODS"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_date
+msgid "Date"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_label
+msgid "Description"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:ir.model.fields,field_description:l10n_vn_tt99_stock_ledgers.field_ledgerline_handler_vn_stock__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:ir.model.fields,field_description:l10n_vn_tt99_stock_ledgers.field_ledgerline_handler_vn_stock__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:account.report,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock
+#: model:ir.actions.client,name:l10n_vn_tt99_stock_ledgers.vn_ledger_action_stock
+#: model:ir.ui.menu,name:l10n_vn_tt99_stock_ledgers.vn_ledger_menu_stock
+msgid "Inventory Ledger by Product"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:ir.module.module,summary:base.module_l10n_vn_tt99_stock_ledgers
+msgid ""
+"Inventory ledger by product (opening, receipts, issues, closing, quantity "
+"and value) for Circular 99/2025/TT-BTC"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_out_qty
+msgid "Issued quantity"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_out_value
+msgid "Issued value"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_open_qty
+msgid "Opening quantity"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_open_value
+msgid "Opening value"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_in_qty
+msgid "Received quantity"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_in_value
+msgid "Received value"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tt99_stock_ledgers
+msgid "Vietnam - TT99 Stock Ledger (Ledgerline)"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#: model:ir.model,name:l10n_vn_tt99_stock_ledgers.model_ledgerline_handler_vn_stock
+msgid "Vietnam Inventory Ledger Handler"
+msgstr ""
+
+#. module: l10n_vn_tt99_stock_ledgers
+#. odoo-python
+#: code:addons/l10n_vn_tt99_stock_ledgers/handlers/vn_stock.py:0
+#: model:account.report.column,name:l10n_vn_tt99_stock_ledgers.vn_ledger_stock_col_voucher
+msgid "Voucher"
+msgstr ""

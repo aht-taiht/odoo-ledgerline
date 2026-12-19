@@ -1,0 +1,1212 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ledgerline_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 07:36+0000\n"
+"PO-Revision-Date: 2026-11-19 07:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(author)s · %(date)s"
+msgstr "%(author)s · %(date)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(company)s · fiscal year ends %(month)s %(day)s"
+msgstr "%(company)s · năm tài chính kết thúc ngày %(day)s %(month)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s %(what)s on or before %(date)s (%(lock)s) — locking is allowed"
+msgstr "%(count)s %(what)s đến hết ngày %(date)s (%(lock)s) — vẫn được khoá"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s active"
+msgstr "%(count)s đang hiệu lực"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s bank transactions not reconciled on or before %(date)s — blocks "
+"the %(lock)s lock"
+msgstr ""
+"%(count)s giao dịch ngân hàng chưa đối soát đến hết ngày %(date)s — chặn mốc"
+" khoá %(lock)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s blocking check: %(fixes)s to save."
+msgstr "%(count)s mục chặn: %(fixes)s để lưu."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s blocking checks: %(fixes)s to save."
+msgstr "%(count)s mục chặn: %(fixes)s để lưu."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(count)s draft entries on or before %(date)s — blocks the Hard lock"
+msgstr "%(count)s bút toán nháp đến hết ngày %(date)s — chặn khoá cứng"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"%(count)s entries marked To Review on or before %(date)s — locking is "
+"allowed"
+msgstr "%(count)s bút toán cần rà soát đến hết ngày %(date)s — vẫn được khoá"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"%(granter)s gave you access to %(what)s dated after %(date)s until "
+"%(until)s. Reason: %(reason)s"
+msgstr ""
+"%(granter)s cho phép bạn ghi sổ %(what)s có ngày sau %(date)s đến %(until)s."
+" Lý do: %(reason)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "%(lock)s: %(old)s → %(new)s"
+msgstr "%(lock)s: %(old)s → %(new)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "%(who)s can post %(what)s dated after %(date)s %(until)s."
+msgstr "%(who)s được ghi sổ %(what)s có ngày sau %(date)s %(until)s."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1d
+msgid "1 day"
+msgstr "1 ngày"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1h
+msgid "1 hour"
+msgstr "1 giờ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__1w
+msgid "1 week"
+msgstr "1 tuần"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid ""
+"<span class=\"text-danger\" invisible=\"company_lock_date\">This lock date "
+"is not set.</span>"
+msgstr ""
+"<span class=\"text-danger\" invisible=\"company_lock_date\">Mốc khoá này "
+"chưa được đặt.</span>"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid ""
+"<span class=\"text-muted align-self-center ms-2\" invisible=\"blocking_summary or has_changes or not is_manager\">\n"
+"                        Enter a new date to lock a period.\n"
+"                    </span>"
+msgstr ""
+"<span class=\"text-muted align-self-center ms-2\" invisible=\"blocking_summary or has_changes or not is_manager\">\n"
+"                        Nhập ngày mới để khoá một kỳ.\n"
+"                    </span>"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>Current</span>"
+msgstr "<span>Hiện tại</span>"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>Exceptions</span>"
+msgstr "<span>Ngoại lệ</span>"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "<span>New date</span>"
+msgstr "<span>Ngày mới</span>"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__user
+msgid "A specific user"
+msgstr "Một người dùng cụ thể"
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_account_lock_exception
+msgid "Account Lock Exception"
+msgstr "Ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_domain
+msgid "Action Domain"
+msgstr "Miền của tác vụ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_model
+msgid "Action Model"
+msgstr "Model của tác vụ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__action_name
+msgid "Action Name"
+msgstr "Tên tác vụ"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Active"
+msgstr "Đang hiệu lực"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__active_exception_count
+msgid "Active Exception Count"
+msgstr "Số ngoại lệ đang hoạt động"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__exception_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Active exceptions"
+msgstr "Ngoại lệ đang hiệu lực"
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_exception_wizard
+msgid "Add Lock Exception"
+msgstr "Thêm ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Add exception"
+msgstr "Thêm ngoại lệ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Add lock exception"
+msgstr "Thêm ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "All bank transactions on or before %(date)s are reconciled"
+msgstr "Mọi giao dịch ngân hàng đến hết ngày %(date)s đã đối soát"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "All entries, for everyone"
+msgstr "Mọi bút toán, cho mọi người"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "All exceptions"
+msgstr "Tất cả ngoại lệ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__applies_to
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Applies to"
+msgstr "Áp dụng cho"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Audit trail"
+msgstr "Nhật ký kiểm toán"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Blocked: %(count)s drafts"
+msgstr "Bị chặn: %(count)s nháp"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Blocked: %(count)s unreconciled"
+msgstr "Bị chặn: %(count)s chưa đối soát"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__block
+msgid "Blocking"
+msgstr "Chặn"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__blocking_message
+msgid "Blocking Message"
+msgstr "Thông báo chặn"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__blocking_summary
+msgid "Blocking Summary"
+msgstr "Tóm tắt chặn"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__can_save
+msgid "Can Save"
+msgstr "Có thể lưu"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Cannot be moved back"
+msgstr "Không thể lùi"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard__move_back_choice__permanent
+msgid "Change the lock date permanently"
+msgstr "Đổi mốc khoá vĩnh viễn"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Check"
+msgstr "Kiểm tra"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Choose the user who can work in the locked period."
+msgstr "Chọn người dùng được làm việc trong kỳ đã khoá."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__company_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__company_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__company_info
+msgid "Company Info"
+msgstr "Thông tin công ty"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Confirm lock dates"
+msgstr "Xác nhận mốc khoá"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__count
+msgid "Count"
+msgstr "Số lượng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard__move_back_choice__exception
+msgid "Create a temporary exception instead (recommended)"
+msgstr "Tạo ngoại lệ tạm thời thay thế (khuyến nghị)"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Create exception"
+msgstr "Tạo ngoại lệ"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Created"
+msgstr "Ngày tạo"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__create_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__create_uid
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__create_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__current_date
+msgid "Current"
+msgstr "Hiện tại"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__company_lock_date
+msgid "Current lock"
+msgstr "Mốc khoá hiện tại"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Customer invoices and credit notes"
+msgstr "Hoá đơn bán hàng và giấy báo có"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "Discard"
+msgstr "Huỷ bỏ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__draft
+msgid "Draft entries"
+msgstr "Bút toán nháp"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__duration
+msgid "Duration"
+msgstr "Thời hạn"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Enter a new date for at least one lock before saving."
+msgstr "Nhập ngày mới cho ít nhất một mốc khoá trước khi lưu."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Enter a new date to see what is still open in that period."
+msgstr "Nhập ngày mới để xem những gì còn mở trong kỳ đó."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Enter a reason for moving the lock date back. It is kept in the company "
+"history."
+msgstr "Nhập lý do lùi mốc khoá. Lý do được lưu trong lịch sử công ty."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Enter a reason: it stays in the audit trail of the exception."
+msgstr "Nhập lý do: lý do được lưu trong nhật ký kiểm toán của ngoại lệ."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Enter the date and time when the exception ends."
+msgstr "Nhập ngày giờ kết thúc ngoại lệ."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Entries dated on or before %(date)s can never be created, changed or "
+"deleted, and this date can never be moved back."
+msgstr ""
+"Bút toán có ngày đến hết %(date)s sẽ không bao giờ được tạo, sửa hay xoá, và"
+" mốc này không bao giờ lùi lại được."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid ""
+"Entries dated on or before a lock date cannot be created, changed or deleted.\n"
+"                        Use an exception to let someone work in a locked period for a limited time.\n"
+"                        <br/>"
+msgstr ""
+"Bút toán có ngày đến hết mốc khoá không thể tạo, sửa hay xoá.\n"
+"                        Dùng ngoại lệ để cho phép một người làm việc trong kỳ đã khoá trong thời gian giới hạn.\n"
+"                        <br/>"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Entries to Review"
+msgstr "Bút toán cần rà soát"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__to_review
+msgid "Entries to review"
+msgstr "Bút toán cần rà soát"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Entries with taxes"
+msgstr "Bút toán có thuế"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/models/account_lock_exception.py:0
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__everyone
+msgid "Everyone"
+msgstr "Mọi người"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__exception_count
+msgid "Exception Count"
+msgstr "Số ngoại lệ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__exception_label
+msgid "Exceptions"
+msgstr "Ngoại lệ"
+
+#. module: ledgerline_closing
+#: model_terms:ir.actions.act_window,help:ledgerline_closing.ledgerline_lock_exception_action
+msgid ""
+"Exceptions let one person work in a locked period for a limited time, with a reason that stays in the audit trail.\n"
+"                Add one from Accounting › Closing › Lock Dates."
+msgstr ""
+"Ngoại lệ cho phép một người làm việc trong kỳ đã khoá trong thời gian giới hạn, kèm lý do lưu trong nhật ký kiểm toán.\n"
+"                Thêm ngoại lệ tại Kế toán › Khoá sổ › Mốc khoá sổ."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Expected:"
+msgstr "Cần nhập:"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Expired"
+msgstr "Hết hạn"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__fix_hint
+msgid "Fix Hint"
+msgstr "Gợi ý khắc phục"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__ledgerline_applies_to
+msgid "For"
+msgstr "Cho"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "From"
+msgstr "Từ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__fiscalyear_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__fiscalyear_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__fiscalyear_lock_date
+msgid "Global"
+msgstr "Toàn bộ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Global lock"
+msgstr "khoá toàn bộ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_confirmed
+msgid "Hard Lock Confirmed"
+msgstr "Đã xác nhận khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_expected
+msgid "Hard Lock Expected"
+msgstr "Khoá cứng dự kiến"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_warning
+msgid "Hard Lock Warning"
+msgstr "Cảnh báo khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__hard_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__hard_lock_date
+msgid "Hard lock"
+msgstr "Khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__hard_back
+msgid "Hard lock moved back"
+msgstr "Lùi khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_changes
+msgid "Has Changes"
+msgstr "Có thay đổi"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_hard_change
+msgid "Has Hard Change"
+msgstr "Có thay đổi khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__has_move_back
+msgid "Has Move Back"
+msgstr "Có lùi mốc"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_account_lock_exception__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Irreversible: can never be removed or moved back. No exceptions."
+msgstr "Không thể đảo ngược: không bao giờ được gỡ bỏ hay lùi lại. Không có ngoại lệ."
+"Không thể đảo ngược: không bao giờ gỡ hay lùi được. Không có ngoại lệ."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_advancing
+msgid "Is Advancing"
+msgstr "Đang tiến mốc"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_changed
+msgid "Is Changed"
+msgstr "Đã thay đổi"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_hard
+msgid "Is Hard"
+msgstr "Là khoá cứng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__is_manager
+msgid "Is Manager"
+msgstr "Là quản lý"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__is_move_back
+msgid "Is Move Back"
+msgstr "Là lùi mốc"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__kind
+msgid "Kind"
+msgstr "Loại"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__write_uid
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__write_date
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__last_changed
+msgid "Last changed"
+msgstr "Thay đổi gần nhất"
+
+#. module: ledgerline_closing
+#: model:ir.module.module,shortdesc:base.module_ledgerline_closing
+msgid "Ledgerline Lock Dates"
+msgstr "Ledgerline — Mốc khoá sổ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__lock_field
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__lock_field
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date_field
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Lock"
+msgstr "Mốc khoá"
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_date_wizard_line
+msgid "Lock Date"
+msgstr "Mốc khoá"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.actions.server,name:ledgerline_closing.ledgerline_lock_date_wizard_action
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_date_wizard
+#: model:ir.ui.menu,name:ledgerline_closing.ledgerline_closing_menu_lock_dates
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Lock Dates"
+msgstr "Mốc khoá sổ"
+
+#. module: ledgerline_closing
+#: model:ir.actions.act_window,name:ledgerline_closing.ledgerline_lock_exception_action
+#: model:ir.ui.menu,name:ledgerline_closing.ledgerline_closing_menu_lock_exceptions
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Lock Exceptions"
+msgstr "Ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__lock_label
+msgid "Lock Label"
+msgstr "Nhãn khoá"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Lock date moved back permanently:"
+msgstr "Đã lùi mốc khoá vĩnh viễn:"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Lock dates"
+msgstr "Mốc khoá sổ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Lock dates saved."
+msgstr "Đã lưu mốc khoá sổ."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Lock exception created."
+msgstr "Đã tạo ngoại lệ khoá sổ."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Lock exception granted"
+msgstr "Được cấp ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__applies_to__me
+msgid "Me"
+msgstr "Tôi"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__message
+msgid "Message"
+msgstr "Thông điệp"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_choice
+msgid "Move Back Choice"
+msgstr "Lựa chọn lùi mốc"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_summary
+msgid "Move Back Summary"
+msgstr "Tóm tắt lùi mốc"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Move lock dates back?"
+msgstr "Lùi các mốc khoá?"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Move the %(lock)s lock date back?"
+msgstr "Lùi mốc khoá %(lock)s?"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Moving the %(lock)s lock date back to %(new)s reopens the period up to "
+"%(current)s for everyone."
+msgstr ""
+"Lùi mốc khoá %(lock)s về %(new)s sẽ mở lại kỳ đến hết %(current)s cho mọi "
+"người."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__new_date
+msgid "New date"
+msgstr "Ngày mới"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No %(what)s on or before %(date)s (%(lock)s)"
+msgstr "Không có %(what)s đến hết ngày %(date)s (%(lock)s)"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "No active exceptions."
+msgstr "Không có ngoại lệ đang hiệu lực."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No draft entries on or before %(date)s (Hard lock)"
+msgstr "Không có bút toán nháp đến hết ngày %(date)s (Khoá cứng)"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__none
+msgid "No end"
+msgstr "Không thời hạn"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "No entries to review on or before %(date)s"
+msgstr "Không có bút toán cần rà soát đến hết ngày %(date)s"
+
+#. module: ledgerline_closing
+#: model_terms:ir.actions.act_window,help:ledgerline_closing.ledgerline_lock_exception_action
+msgid "No lock exceptions"
+msgstr "Chưa có ngoại lệ khoá sổ"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "None"
+msgstr "Không có"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Not allowed"
+msgstr "Không cho phép"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__ok
+msgid "OK"
+msgstr "Đạt"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"Only accounting administrators can change lock dates or add lock exceptions."
+msgstr ""
+"Chỉ quản trị viên kế toán mới được đổi mốc khoá sổ hoặc thêm ngoại lệ."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Only accounting administrators can change lock dates."
+msgstr "Chỉ quản trị viên kế toán mới được đổi mốc khoá sổ."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Open list"
+msgstr "Mở danh sách"
+
+#. module: ledgerline_closing
+#: model:ir.module.module,summary:base.module_ledgerline_closing
+msgid ""
+"Period closing for Odoo Community: lock dates screen, pre-lock checks and "
+"lock exceptions with a reason"
+msgstr ""
+"Khoá sổ cho Odoo Community: màn hình mốc khoá, kiểm tra trước khoá và ngoại "
+"lệ có lý do"
+
+#. module: ledgerline_closing
+#: model:ir.model,name:ledgerline_closing.model_ledgerline_lock_check
+msgid "Pre-lock Check"
+msgstr "Kiểm tra trước khoá"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__check_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Pre-lock checks"
+msgstr "Kiểm tra trước khoá"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__purchase_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__purchase_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__purchase_lock_date
+msgid "Purchases"
+msgstr "Mua hàng"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Purchases entries"
+msgstr "bút toán mua hàng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__move_back_reason
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__reason
+msgid "Reason"
+msgstr "Lý do"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Reason: %(reason)s"
+msgstr "Lý do: %(reason)s"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Result"
+msgstr "Kết quả"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Revoke"
+msgstr "Thu hồi"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Revoke this exception? It stops working immediately."
+msgstr "Thu hồi ngoại lệ này? Ngoại lệ hết hiệu lực ngay."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "Revoked"
+msgstr "Đã thu hồi"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__sale_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__sale_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__sale_lock_date
+msgid "Sales"
+msgstr "Bán hàng"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "Sales entries"
+msgstr "bút toán bán hàng"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Save"
+msgstr "Lưu"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__sequence
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__sequence
+msgid "Sequence"
+msgstr "Thứ tự"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Set hard lock"
+msgstr "Đặt khoá cứng"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Set the hard lock date to %(date)s?"
+msgstr "Đặt khoá cứng đến ngày %(date)s?"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__severity
+msgid "Severity"
+msgstr "Mức độ"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__short_message
+msgid "Short Message"
+msgstr "Thông báo ngắn"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__summary
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__lock_field__tax_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_date_wizard_line__lock_field__tax_lock_date
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__lock_date_field__tax_lock_date
+msgid "Tax return"
+msgstr "Kê khai thuế"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Temporary date"
+msgstr "Ngày tạm thời"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The %(lock)s date (%(date)s) still applies: entries up to that date stay "
+"locked."
+msgstr ""
+"Mốc %(lock)s (%(date)s) vẫn áp dụng: bút toán đến ngày đó vẫn bị khoá."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The %(lock)s lock date is not set, so there is nothing to make an exception "
+"for."
+msgstr "Mốc khoá %(lock)s chưa được đặt nên không cần ngoại lệ."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "The end of the exception must be in the future."
+msgstr "Thời điểm kết thúc ngoại lệ phải ở tương lai."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "The hard lock date cannot be moved back before %(date)s."
+msgstr "Không thể lùi khoá cứng về trước ngày %(date)s."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "The hard lock date does not allow exceptions."
+msgstr "Khoá cứng không cho phép ngoại lệ."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_ledgerline_lock_exception_wizard__lock_date
+msgid ""
+"The person can work on entries dated after this date. It must be before the "
+"current lock date."
+msgstr ""
+"Người được cấp làm việc được với bút toán có ngày sau ngày này. Ngày này "
+"phải trước mốc khoá hiện tại."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "The selected user"
+msgstr "Người dùng được chọn"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid ""
+"The temporary date must be before the current %(lock)s lock date (%(date)s)."
+msgstr "Ngày tạm thời phải trước mốc khoá %(lock)s hiện tại (%(date)s)."
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "This cannot be undone."
+msgstr "Không thể hoàn tác."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Type %(date)s exactly to confirm the hard lock date."
+msgstr "Gõ đúng %(date)s để xác nhận khoá cứng."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard__hard_lock_confirmation
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "Type the date to confirm"
+msgstr "Gõ lại ngày để xác nhận"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Unreconciled Transactions"
+msgstr "Giao dịch chưa đối soát"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__kind__unreconciled_bank
+msgid "Unreconciled bank transactions"
+msgstr "Giao dịch ngân hàng chưa đối soát"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__end_datetime
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_exception_wizard__duration__until
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_list
+msgid "Until"
+msgstr "Đến"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__user_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_view_search
+msgid "User"
+msgstr "Người dùng"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_account_lock_exception__ledgerline_applies_to
+msgid "User the exception applies to, or everyone."
+msgstr "Người dùng được áp dụng ngoại lệ, hoặc mọi người."
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "Vendor bills and refunds"
+msgstr "Hoá đơn mua hàng và hoàn tiền"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_exception_wizard__warning
+#: model:ir.model.fields.selection,name:ledgerline_closing.selection__ledgerline_lock_check__severity__warn
+msgid "Warning"
+msgstr "Cảnh báo"
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,help:ledgerline_closing.field_ledgerline_lock_exception_wizard__reason
+msgid "Why the period is reopened. It stays in the audit trail."
+msgstr "Vì sao mở lại kỳ. Lý do được lưu trong nhật ký kiểm toán."
+
+#. module: ledgerline_closing
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_check__wizard_id
+#: model:ir.model.fields,field_description:ledgerline_closing.field_ledgerline_lock_date_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "You"
+msgstr "Bạn"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "current lock:"
+msgstr "mốc hiện tại:"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft customer invoices or credit notes"
+msgstr "hoá đơn bán hàng hoặc giấy báo có nháp"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft entries"
+msgstr "bút toán nháp"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft entries with taxes"
+msgstr "bút toán nháp có thuế"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "draft vendor bills or refunds"
+msgstr "hoá đơn mua hàng hoặc hoàn tiền nháp"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "e.g. 10/31/2026"
+msgstr "vd. 10/31/2026"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form_confirm
+msgid "e.g. Audit adjustment requested by the auditor"
+msgstr "vd. Điều chỉnh theo yêu cầu kiểm toán viên"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_exception_wizard_view_form
+msgid "e.g. Late vendor bill BILL/2026/0079"
+msgstr "vd. Hoá đơn mua hàng về trễ BILL/2026/0079"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "entries"
+msgstr "bút toán"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "entries with taxes"
+msgstr "bút toán có thuế"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "hard lock"
+msgstr "khoá cứng"
+
+#. module: ledgerline_closing
+#: model_terms:ir.ui.view,arch_db:ledgerline_closing.ledgerline_lock_date_wizard_view_form
+msgid "mm/dd/yyyy"
+msgstr "mm/dd/yyyy"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "no end date"
+msgstr "không thời hạn"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "post or delete %(count)s draft entries, or clear the Hard lock date"
+msgstr "ghi sổ hoặc xoá %(count)s bút toán nháp, hoặc bỏ ngày khoá cứng"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid ""
+"reconcile or delete %(count)s bank transactions, or clear the %(lock)s date"
+msgstr ""
+"đối soát hoặc xoá %(count)s giao dịch ngân hàng, hoặc bỏ ngày %(lock)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_date_wizard.py:0
+msgid "set the Hard lock date to %(date)s or later"
+msgstr "đặt khoá cứng từ ngày %(date)s trở đi"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "until %(end)s"
+msgstr "đến %(end)s"
+
+#. module: ledgerline_closing
+#. odoo-python
+#: code:addons/ledgerline_closing/wizard/lock_exception_wizard.py:0
+msgid "with no end date"
+msgstr "không thời hạn"

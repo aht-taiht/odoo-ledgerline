@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-12 Lock Dates -->
+    <record id="ledgerline_lock_date_wizard_view_form" model="ir.ui.view">
+        <field name="name">ledgerline.lock.date.wizard.form</field>
+        <field name="model">ledgerline.lock.date.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Lock Dates" class="o_ledgerline_lock_dates" create="0" delete="0" duplicate="0">
+                <field name="is_manager" invisible="1"/>
+                <field name="can_save" invisible="1"/>
+                <field name="has_changes" invisible="1"/>
+                <header>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"
+                            invisible="not can_save" groups="account.group_account_manager" data-hotkey="v"/>
+                    <!-- Same button, disabled (no name/type), with the reason next to it (`04` §5.12 ①). -->
+                    <button string="Save" class="btn-primary" invisible="can_save"
+                            groups="account.group_account_manager"/>
+                    <span class="text-danger align-self-center ms-2" role="alert"
+                          invisible="not blocking_summary or not is_manager">
+                        <field name="blocking_summary" readonly="1" nolabel="1"/>
+                    </span>
+                    <span class="text-muted align-self-center ms-2"
+                          invisible="blocking_summary or has_changes or not is_manager">
+                        Enter a new date to lock a period.
+                    </span>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status" invisible="is_manager">
+                        Only accounting administrators can change lock dates.
+                    </div>
+                    <div class="oe_title">
+                        <h1>Lock dates</h1>
+                    </div>
+                    <p class="text-muted">
+                        Entries dated on or before a lock date cannot be created, changed or deleted.
+                        Use an exception to let someone work in a locked period for a limited time.
+                        <br/><field name="company_info" readonly="1" nolabel="1" class="fst-italic"/>
+                    </p>
+                    <field name="company_id" invisible="1"/>
+                    <field name="line_ids" nolabel="1" readonly="not is_manager" mode="list,kanban">
+                        <list editable="bottom" create="0" delete="0" no_open="1">
+                            <field name="sequence" column_invisible="1"/>
+                            <field name="is_hard" column_invisible="1"/>
+                            <field name="is_changed" column_invisible="1"/>
+                            <field name="lock_field" readonly="1" force_save="1" decoration-bf="1" decoration-danger="is_hard"/>
+                            <field name="description" string="Applies to" readonly="1" optional="show"/>
+                            <field name="current_date" readonly="1"/>
+                            <field name="new_date" decoration-warning="is_changed" decoration-bf="is_changed"
+                                   placeholder="mm/dd/yyyy"/>
+                            <field name="blocking_message" string="Status" readonly="1" decoration-danger="1"/>
+                            <field name="last_changed" readonly="1" optional="show"/>
+                            <field name="exception_label" readonly="1"/>
+                            <button name="action_add_exception" type="object" string="Add exception"
+                                    class="btn-link" invisible="is_hard or not current_date"
+                                    groups="account.group_account_manager"/>
+                        </list>
+                        <kanban class="o_kanban_mobile">
+                            <field name="is_hard"/>
+                            <field name="is_changed"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="fw-bold" t-att-class="{'text-danger': record.is_hard.raw_value}">
+                                        <field name="lock_field"/>
+                                    </div>
+                                    <field name="description" class="text-muted small"/>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Current</span><field name="current_date"/>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>New date</span><field name="new_date" t-att-class="{'fw-bold text-warning': record.is_changed.raw_value}"/>
+                                    </div>
+                                    <field name="blocking_message" class="text-danger small"/>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Exceptions</span><field name="exception_label"/>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                        <form>
+                            <group>
+                                <field name="lock_field" readonly="1" force_save="1"/>
+                                <field name="description" readonly="1"/>
+                                <field name="current_date" readonly="1"/>
+                                <field name="new_date"/>
+                            </group>
+                        </form>
+                    </field>
+
+                    <separator string="Pre-lock checks"/>
+                    <p class="text-muted" invisible="check_ids">
+                        Enter a new date to see what is still open in that period.
+                    </p>
+                    <field name="check_ids" nolabel="1" readonly="1" invisible="not check_ids">
+                        <list create="0" delete="0" no_open="1"
+                              decoration-danger="severity == 'block'" decoration-warning="severity == 'warn'">
+                            <field name="count" column_invisible="1"/>
+                            <field name="severity" string="Result" widget="badge"
+                                   decoration-danger="severity == 'block'"
+                                   decoration-warning="severity == 'warn'"
+                                   decoration-success="severity == 'ok'"/>
+                            <field name="message" string="Check"/>
+                            <button name="action_open" type="object" string="Open list" class="btn-secondary"
+                                    invisible="not count"/>
+                        </list>
+                    </field>
+
+                    <separator string="Active exceptions"/>
+                    <p class="text-muted" invisible="exception_ids">No active exceptions.</p>
+                    <field name="exception_ids" nolabel="1" readonly="1" invisible="not exception_ids">
+                        <list create="0" delete="0">
+                            <field name="state" column_invisible="1"/>
+                            <field name="lock_date_field" string="Lock"/>
+                            <field name="lock_date" string="Temporary date"/>
+                            <field name="ledgerline_applies_to"/>
+                            <field name="end_datetime" string="Until"/>
+                            <field name="reason"/>
+                            <button name="action_revoke" type="object" string="Revoke" class="btn-secondary"
+                                    invisible="state != 'active'" groups="account.group_account_manager"
+                                    confirm="Revoke this exception? It stops working immediately."/>
+                        </list>
+                    </field>
+                    <div>
+                        <button name="action_open_exceptions" type="object" class="btn-link ps-0"
+                                string="All exceptions"/>
+                        (<field name="exception_count" readonly="1" nolabel="1" class="oe_inline"/>)
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Confirmation dialog: move a soft lock back (BR-LK-04) / set the hard lock (BR-LK-03) -->
+    <record id="ledgerline_lock_date_wizard_view_form_confirm" model="ir.ui.view">
+        <field name="name">ledgerline.lock.date.wizard.form.confirm</field>
+        <field name="model">ledgerline.lock.date.wizard</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Confirm lock dates">
+                <field name="has_move_back" invisible="1"/>
+                <field name="has_hard_change" invisible="1"/>
+                <field name="hard_lock_confirmed" invisible="1"/>
+                <div invisible="not has_move_back">
+                    <p><field name="move_back_summary" readonly="1" nolabel="1"/></p>
+                    <field name="move_back_choice" widget="radio" nolabel="1"/>
+                    <group invisible="move_back_choice != 'permanent'">
+                        <field name="move_back_reason"
+                               required="has_move_back and move_back_choice == 'permanent'"
+                               placeholder="e.g. Audit adjustment requested by the auditor"/>
+                    </group>
+                </div>
+                <div invisible="not has_hard_change or (has_move_back and move_back_choice == 'exception')">
+                    <p class="fw-bold text-danger">This cannot be undone.</p>
+                    <p><field name="hard_lock_warning" readonly="1" nolabel="1"/></p>
+                    <group>
+                        <label for="hard_lock_confirmation" string="Type the date to confirm"/>
+                        <div>
+                            <field name="hard_lock_confirmation" required="has_hard_change"
+                                   placeholder="e.g. 10/31/2026" class="oe_inline"/>
+                            <div class="text-muted small">
+                                Expected: <field name="hard_lock_expected" readonly="1" nolabel="1" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </group>
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Continue" class="btn-primary"
+                            invisible="has_hard_change and not (has_move_back and move_back_choice == 'exception')"
+                            data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Set hard lock" class="btn-danger"
+                            invisible="not has_hard_change or not hard_lock_confirmed or (has_move_back and move_back_choice == 'exception')"
+                            data-hotkey="q"/>
+                    <button string="Set hard lock" class="btn-danger"
+                            invisible="not has_hard_change or hard_lock_confirmed or (has_move_back and move_back_choice == 'exception')"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server action: the screen opens on a saved (transient) record so that row buttons
+         (Add exception, Open list, Revoke) work without saving first. -->
+    <record id="ledgerline_lock_date_wizard_action" model="ir.actions.server">
+        <field name="name">Lock Dates</field>
+        <field name="model_id" ref="model_ledgerline_lock_date_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_lock_dates()</field>
+        <field name="path">ledgerline-lock-dates</field>
+        <field name="group_ids" eval="[Command.set([ref('account.group_account_readonly'), ref('account.group_account_manager')])]"/>
+    </record>
+
+    <!-- S-13 Add Lock Exception -->
+    <record id="ledgerline_lock_exception_wizard_view_form" model="ir.ui.view">
+        <field name="name">ledgerline.lock.exception.wizard.form</field>
+        <field name="model">ledgerline.lock.exception.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add lock exception">
+                <field name="company_id" invisible="1"/>
+                <group>
+                    <label for="lock_date_field"/>
+                    <div class="o_row">
+                        <field name="lock_date_field"/>
+                        <span class="text-muted" invisible="not company_lock_date">
+                            current lock: <field name="company_lock_date" readonly="1" nolabel="1" class="oe_inline"/>
+                        </span>
+                        <span class="text-danger" invisible="company_lock_date">This lock date is not set.</span>
+                    </div>
+                    <field name="lock_date"/>
+                    <field name="applies_to" widget="radio" options="{'horizontal': true}"/>
+                    <field name="user_id" invisible="applies_to != 'user'" required="applies_to == 'user'"
+                           options="{'no_create': true}" widget="many2one_avatar_user"/>
+                    <field name="duration" widget="radio" options="{'horizontal': true}"/>
+                    <field name="end_datetime" invisible="duration != 'until'" required="duration == 'until'"/>
+                    <field name="reason" placeholder="e.g. Late vendor bill BILL/2026/0079"/>
+                </group>
+                <div class="alert alert-info mb-0" role="status" invisible="not summary">
+                    <field name="summary" readonly="1" nolabel="1"/>
+                </div>
+                <div class="alert alert-warning mt-2 mb-0" role="status" invisible="not warning">
+                    <field name="warning" readonly="1" nolabel="1"/>
+                </div>
+                <footer>
+                    <button name="action_create" type="object" string="Create exception" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

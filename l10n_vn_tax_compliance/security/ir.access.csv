@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_vat_declaration_user,vat.declaration.user,l10n_vn_tax_compliance.vat_declaration,account.group_account_user,cru,
+access_vat_declaration_line_user,vat.declaration.line.user,l10n_vn_tax_compliance.vat_declaration_line,account.group_account_user,cru,
+access_license_fee_user,license.fee.user,l10n_vn_tax_compliance.license_fee,account.group_account_user,cru,
+rule_vat_declaration_company,Tờ khai GTGT: đa công ty,l10n_vn_tax_compliance.vat_declaration,,crud,"[('company_id', 'in', company_ids)]"
+rule_vat_declaration_line_company,Dòng tờ khai GTGT: đa công ty,l10n_vn_tax_compliance.vat_declaration_line,,crud,"[('declaration_id.company_id', 'in', company_ids)]"
+rule_license_fee_company,Lệ phí môn bài: đa công ty,l10n_vn_tax_compliance.license_fee,,crud,"[('company_id', 'in', company_ids)]"

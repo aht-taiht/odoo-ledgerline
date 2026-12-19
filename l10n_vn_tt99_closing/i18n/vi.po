@@ -1,0 +1,250 @@
+# Translation of Odoo Server.
+# * l10n_vn_tt99_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tt99_closing
+msgid "%(count)s income, expense or result accounts still have a balance from %(start)s to %(end)s (%(accounts)s): the closing entries to 911 and 4212 are missing — locking is allowed"
+msgstr "%(count)s tài khoản doanh thu, chi phí hoặc xác định kết quả còn số dư từ %(start)s đến %(end)s (%(accounts)s): chưa có bút toán kết chuyển sang 911 và 4212 — vẫn được phép khoá"
+
+#. module: l10n_vn_tt99_closing
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: l10n_vn_tt99_closing
+msgid "Account %(codes)s is not in the chart of accounts of %(company)s."
+msgstr "Tài khoản %(codes)s không có trong hệ thống tài khoản của %(company)s."
+
+#. module: l10n_vn_tt99_closing
+msgid "Account to Close"
+msgstr "Tài khoản cần kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Accounts outside the statement"
+msgstr "Tài khoản ngoài báo cáo"
+
+#. module: l10n_vn_tt99_closing
+msgid "Accounts to close"
+msgstr "Tài khoản cần kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Balance to close"
+msgstr "Số dư cần kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. module: l10n_vn_tt99_closing
+msgid "Closing %(code)s to 911"
+msgstr "Kết chuyển %(code)s sang 911"
+
+#. module: l10n_vn_tt99_closing
+msgid "Closing Entries to 911"
+msgstr "Bút toán kết chuyển sang 911"
+
+#. module: l10n_vn_tt99_closing
+msgid "Closing entries %(start)s - %(end)s"
+msgstr "Bút toán kết chuyển %(start)s - %(end)s"
+
+#. module: l10n_vn_tt99_closing
+msgid "Closing entries to 911"
+msgstr "Kết chuyển sang 911"
+
+#. module: l10n_vn_tt99_closing
+msgid "Company"
+msgstr "Công ty"
+
+#. module: l10n_vn_tt99_closing
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: l10n_vn_tt99_closing
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: l10n_vn_tt99_closing
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: l10n_vn_tt99_closing
+msgid "Debit minus credit of the period: a credit balance (income) is negative."
+msgstr "Nợ trừ Có trong kỳ: số dư Có (doanh thu) là số âm."
+
+#. module: l10n_vn_tt99_closing
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tt99_closing
+msgid "Draft entries"
+msgstr "Bút toán nháp"
+
+#. module: l10n_vn_tt99_closing
+msgid "Every account with a balance on %(date)s is read by the statement"
+msgstr "Mọi tài khoản có số dư tại %(date)s đều nằm trong báo cáo"
+
+#. module: l10n_vn_tt99_closing
+msgid "From"
+msgstr "Từ ngày"
+
+#. module: l10n_vn_tt99_closing
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tt99_closing
+msgid "Income and expense accounts and 911 are closed on %(date)s"
+msgstr "Các tài khoản doanh thu, chi phí và 911 đã được kết chuyển tại %(date)s"
+
+#. module: l10n_vn_tt99_closing
+msgid "Journal"
+msgstr "Sổ nhật ký"
+
+#. module: l10n_vn_tt99_closing
+msgid "Kind"
+msgstr "Loại"
+
+#. module: l10n_vn_tt99_closing
+msgid "Last Updated by"
+msgstr "Người cập nhật cuối"
+
+#. module: l10n_vn_tt99_closing
+msgid "Last Updated on"
+msgstr "Ngày cập nhật cuối"
+
+#. module: l10n_vn_tt99_closing
+msgid "Lock Dates"
+msgstr "Ngày khoá sổ"
+
+#. module: l10n_vn_tt99_closing
+msgid "No income or expense account has a balance in this period."
+msgstr "Không có tài khoản doanh thu hoặc chi phí nào còn số dư trong kỳ này."
+
+#. module: l10n_vn_tt99_closing
+msgid "Nothing to close between %(start)s and %(end)s: every income and expense account is at zero and 911 holds no result."
+msgstr "Không có gì để kết chuyển từ %(start)s đến %(end)s: mọi tài khoản doanh thu, chi phí đều bằng không và 911 không còn kết quả."
+
+#. module: l10n_vn_tt99_closing
+msgid "Post closing entries"
+msgstr "Ghi sổ bút toán kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Pre-lock Check"
+msgstr "Kiểm tra trước khi khoá"
+
+#. module: l10n_vn_tt99_closing
+msgid "Profit (positive) or loss (negative) that goes to account 4212."
+msgstr "Lãi (dương) hoặc lỗ (âm) được chuyển sang tài khoản 4212."
+
+#. module: l10n_vn_tt99_closing
+msgid "Result of the period"
+msgstr "Kết quả của kỳ"
+
+#. module: l10n_vn_tt99_closing
+msgid "Result to 4212"
+msgstr "Kết chuyển kết quả sang 4212"
+
+#. module: l10n_vn_tt99_closing
+msgid "Retained earnings 4212 / 4211"
+msgstr "Lợi nhuận chưa phân phối 4212 / 4211"
+
+#. module: l10n_vn_tt99_closing
+msgid "Statement of financial position"
+msgstr "Báo cáo tình hình tài chính"
+
+#. module: l10n_vn_tt99_closing
+msgid "The closing entries are dated %(date)s, which is locked (%(locks)s). Ask an accounting advisor for a lock exception or choose another period."
+msgstr "Bút toán kết chuyển có ngày %(date)s đã bị khoá (%(locks)s). Hãy nhờ quản trị kế toán tạo ngoại lệ khoá sổ hoặc chọn kỳ khác."
+
+#. module: l10n_vn_tt99_closing
+msgid "The period must end after it starts."
+msgstr "Kỳ phải kết thúc sau ngày bắt đầu."
+
+#. module: l10n_vn_tt99_closing
+msgid "The profit of previous years is on 4211"
+msgstr "Lợi nhuận các năm trước đã nằm ở 4211"
+
+#. module: l10n_vn_tt99_closing
+msgid "To"
+msgstr "Đến ngày"
+
+#. module: l10n_vn_tt99_closing
+msgid "Total assets and total resources agree on %(date)s"
+msgstr "Tổng tài sản và tổng nguồn vốn khớp nhau tại %(date)s"
+
+#. module: l10n_vn_tt99_closing
+msgid "Vietnam - TT99 Period Closing (Ledgerline)"
+msgstr "Việt Nam - Kết chuyển và khoá sổ TT99 (Ledgerline)"
+
+#. module: l10n_vn_tt99_closing
+msgid "Vietnam checks before locking a year (911 not closed, balance sheet out of balance, 4212 not moved to 4211) and the end-of-period closing entries to 911 and 4212"
+msgstr "Kiểm tra trước khi khoá sổ năm (911 chưa kết chuyển, bảng cân đối lệch, 4212 chưa chuyển sang 4211) và bút toán kết chuyển cuối kỳ sang 911 và 4212"
+
+#. module: l10n_vn_tt99_closing
+msgid "Wizard"
+msgstr "Trình hướng dẫn"
+
+#. module: l10n_vn_tt99_closing
+msgid "Draft entries in this period are not closed, post or delete them first:"
+msgstr "Còn bút toán nháp trong kỳ chưa được kết chuyển, hãy ghi sổ hoặc xoá trước:"
+
+#. module: l10n_vn_tt99_closing
+msgid "locking is allowed"
+msgstr "vẫn được phép khoá"
+
+#. module: l10n_vn_tt99_closing
+msgid "At the start of the fiscal year, the undistributed profit of the previous years moves from 4212 to 4211,\n                    so that the statement of financial position shows it on line 420a."
+msgstr "Đầu năm tài chính, lợi nhuận sau thuế chưa phân phối của các năm trước được kết chuyển từ 4212 sang 4211, để Báo cáo tình hình tài chính trình bày ở chỉ tiêu 420a."
+
+#. module: l10n_vn_tt99_closing
+msgid "Date"
+msgstr "Ngày"
+
+#. module: l10n_vn_tt99_closing
+msgid "Loss of previous years to 4211"
+msgstr "Kết chuyển lỗ năm trước sang 4211"
+
+#. module: l10n_vn_tt99_closing
+msgid "Nothing to move: account 4212 holds no result of the previous years."
+msgstr "Không có gì để kết chuyển: TK 4212 không còn kết quả của các năm trước."
+
+#. module: l10n_vn_tt99_closing
+msgid "Post the transfer"
+msgstr "Ghi sổ bút toán kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Profit of Previous Years to 4211"
+msgstr "Kết chuyển lợi nhuận năm trước sang 4211"
+
+#. module: l10n_vn_tt99_closing
+msgid "Profit of previous years to 4211"
+msgstr "Kết chuyển lợi nhuận năm trước sang 4211"
+
+#. module: l10n_vn_tt99_closing
+msgid "Profit to move"
+msgstr "Số cần kết chuyển"
+
+#. module: l10n_vn_tt99_closing
+msgid "Revenue deductions %(code)s to %(revenue)s"
+msgstr "Kết chuyển giảm trừ doanh thu %(code)s sang %(revenue)s"
+
+#. module: l10n_vn_tt99_closing
+msgid "The transfer is dated %(date)s, which is locked (%(locks)s). Ask an accounting advisor for a lock exception or choose another date."
+msgstr "Bút toán kết chuyển ghi ngày %(date)s, ngày này đã khoá sổ (%(locks)s). Hãy xin quản trị kế toán một ngoại lệ khoá sổ hoặc chọn ngày khác."
+
+#. module: l10n_vn_tt99_closing
+msgid "Undistributed profit of the previous years still on 4212 (negative: a loss)."
+msgstr "Lợi nhuận sau thuế chưa phân phối của các năm trước còn trên TK 4212 (số âm: lỗ)."
+
+#. module: l10n_vn_tt99_closing
+msgid "Usually the first day of the fiscal year."
+msgstr "Thường là ngày đầu tiên của năm tài chính."
+
+#. module: l10n_vn_tt99_closing
+msgid "Vietnam checks before locking a year and the closing entries to 911 and 4212 (Circular 99/2025/TT-BTC)"
+msgstr "Kiểm tra trước khi khoá sổ năm theo chế độ Việt Nam và bút toán kết chuyển sang 911 và 4212 (Thông tư 99/2025/TT-BTC)"

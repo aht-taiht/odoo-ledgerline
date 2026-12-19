@@ -1,0 +1,163 @@
+<!-- Ledgerline Vietnam Reports - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Vietnam Reports</h1>
+      <p class="lead" style="font-size:20px;">Vietnamese financial statements on top of Ledgerline
+      Reports, ready to print in the statutory layout.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_b01_statutory.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="B01-DN Statement of Financial Position"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>The Vietnamese statements follow the forms of Circular 99/2025/TT-BTC: a code and a
+      note for each indicator, a precise layout and a signature block. Rebuilding them by hand
+      from the trial balance every quarter is slow, and every rebuild is a chance to make a
+      mistake that only shows up at the tax office.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Ledgerline computes B01-DN, B02-DN and B03-DN from the ledger of the Vietnamese chart
+      of accounts, and prints them in the statutory layout. The mapping is yours: the cash flow
+      codes and the account lists are editable in the settings.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>The forms</h3>
+      <ul>
+        <li><b>B01-DN</b> &mdash; Statement of Financial Position, with the closing balance and
+        the opening column.</li>
+        <li><b>B02-DN</b> &mdash; Income Statement, current year and previous year. The closing
+        entries of account 911 are left out.</li>
+        <li><b>B03-DN</b> &mdash; Cash Flow Statement, direct method and indirect method, driven
+        by an editable cash flow mapping table.</li>
+        <li><b>Trial balance of accounts</b> &mdash; dual-side accounts (131, 331, 1388...) split
+        by partner.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/04_b02_income_statement.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="B02-DN Income Statement"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/02_b03_cash_flow.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="B03-DN Cash Flow Statement"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Statutory print layout</h3>
+      <ul>
+        <li>Serif font, framed table, numbered columns and the signature blocks.</li>
+        <li>Portrait for the three statements, landscape for the trial balance of accounts.</li>
+        <li>The form numbers and the legal reference line are printed on the statements.</li>
+        <li>The layout is also applied to the 01/GTGT VAT return of the Odoo Vietnamese
+        localization.</li>
+        <li>Every form name and indicator is translated in Vietnamese.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/05_b03_indirect.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="B03-DN Cash Flow Statement, indirect method"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Two methods, one result</h3>
+      <ul>
+        <li>B03-DN is available in the <b>direct</b> and in the <b>indirect</b> method; the
+        <em>Variant</em> button switches between them.</li>
+        <li>Both methods start from the same ledger and end on the same closing cash: the
+        indirect method starts from the profit before tax and adds back the non-cash items
+        and the working capital movements.</li>
+        <li>The screenshot shows the indirect method: profit before tax 341.000.000 &#8363;, working
+        capital movements, and the same closing cash as the direct method.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Configured, not hard-coded</h3>
+      <ul>
+        <li>The cash flow mapping table gives, for every cash flow code, the default
+        counterpart accounts. Every value can be changed.</li>
+        <li>The account lists of the indicators that depend on a choice &mdash; short-term
+        loans, other investments, the borrowing costs of code 24 &mdash; are read from the
+        account tags of the settings.</li>
+        <li>Restricted cash (escrow, deposits pledged as security) is left out of cash: tag its accounts as
+        short term (code 165) or long term (code 274).</li>
+        <li>When a needed tag is missing, the report says so instead of showing a silent
+        zero.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Installs itself</h3>
+      <ul>
+        <li>The module is installed automatically when <em>Ledgerline Reports</em> and the Odoo
+        Vietnamese localization are present.</li>
+        <li>It is installed by <em>Ledgerline Accounting</em> as well, as part of the bundle.</li>
+        <li>The statements are available in <em>Accounting &gt; Reporting</em>, with the
+        Vietnamese name of the form.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The indicator codes, the names and the account formulas were prepared from secondary
+    sources and from the account structure of the Odoo Vietnamese localization. They have
+    <b>not</b> been checked line by line against the official text of Circular 99/2025/TT-BTC.
+    This module does not claim that its output is legally compliant: have the mapping of your
+    own company reviewed by a Vietnamese chief accountant before you file a statement.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The interim statements (B01b, B02b, B03b) and the B01-DNKLT are not provided.</li>
+      <li>B01-DN does not offer a comparison with another period; the opening column is always
+      shown.</li>
+      <li>Codes 70 and 71 of B02 (earnings per share) are values typed in the report.</li>
+      <li>Some indicators have no matching account in the Odoo chart of accounts and are shown
+      as zero until you complete the mapping in the settings.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install <em>Ledgerline Vietnam Reports</em>, together with the Odoo Vietnamese
+      localization and <em>Ledgerline Reports</em>.</li>
+      <li>Review the cash flow mapping and the account tags in the settings.</li>
+      <li>Open <em>Accounting &gt; Reporting</em> and choose B01-DN, B02-DN or B03-DN; print or
+      export them.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes. It requires the Odoo Vietnamese
+    localization, which is part of Odoo Community.</p>
+    <p><b>Are the statements compliant with the circular?</b><br/>The forms follow the structure
+    of the circular, but the mapping is prepared from secondary sources and is meant to be
+    reviewed and adjusted by your own accountant. See the notice above.</p>
+    <p><b>Can I change which account feeds an indicator?</b><br/>Yes, the cash flow mapping
+    table and the account lists are editable in the settings.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

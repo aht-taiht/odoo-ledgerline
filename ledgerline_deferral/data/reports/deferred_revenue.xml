@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_deferred_revenue" model="account.report">
+        <field name="name">Deferred Revenue</field>
+        <field name="ledgerline_handler">ledgerline.handler.deferred.revenue</field>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">previous_month</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="80"/>
+        <field name="column_ids">
+            <record id="report_deferred_revenue_column_total" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_deferred_revenue_column_before" model="account.report.column">
+                <field name="name">Before</field>
+                <field name="expression_label">before</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_deferred_revenue_column_current" model="account.report.column">
+                <field name="name">Current period</field>
+                <field name="expression_label">current</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="report_deferred_revenue_column_later" model="account.report.column">
+                <field name="name">Later</field>
+                <field name="expression_label">later</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+</odoo>

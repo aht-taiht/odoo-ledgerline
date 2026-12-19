@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ledgerline_vn_cashflow_map_view_list" model="ir.ui.view">
+        <field name="name">ledgerline.vn.cashflow.map.list</field>
+        <field name="model">ledgerline.vn.cashflow.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence, id">
+                <field name="sequence" widget="handle"/>
+                <field name="account_prefix"/>
+                <field name="exclude_prefixes" optional="show"/>
+                <field name="direction"/>
+                <field name="line_code"/>
+                <field name="journal_id" optional="hide"/>
+                <field name="account_tag_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_vn_cashflow_map_view_search" model="ir.ui.view">
+        <field name="name">ledgerline.vn.cashflow.map.search</field>
+        <field name="model">ledgerline.vn.cashflow.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_prefix" string="Account prefix or code"
+                       filter_domain="['|', ('account_prefix', '=like', self + '%'), ('line_code', '=', self)]"/>
+                <filter name="cash_in" string="Cash in" domain="[('direction', '=', 'in')]"/>
+                <filter name="cash_out" string="Cash out" domain="[('direction', '=', 'out')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_line_code" string="Cash flow code" context="{'group_by': 'line_code'}"/>
+                    <filter name="group_direction" string="Direction" context="{'group_by': 'direction'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_vn_cashflow_map_action" model="ir.actions.act_window">
+        <field name="name">Cash flow mapping (Vietnam)</field>
+        <field name="res_model">ledgerline.vn.cashflow.map</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="ledgerline_vn_cashflow_map_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a cash flow mapping rule</p>
+            <p>Each rule sends the movements booked against an account prefix to a line of the cash flow statement B03-DN.
+               The most specific rule comes first.</p>
+        </field>
+    </record>
+</odoo>

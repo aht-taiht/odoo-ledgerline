@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Community reports without lines: their lines are built by the Ledgerline handler (`05` §5.1). -->
+    <record id="account.generic_tax_report" model="account.report">
+        <field name="ledgerline_handler">ledgerline.handler.generic.tax</field>
+    </record>
+    <record id="account.generic_tax_report_account_tax" model="account.report">
+        <field name="ledgerline_handler">ledgerline.handler.generic.tax</field>
+    </record>
+    <record id="account.generic_tax_report_tax_account" model="account.report">
+        <field name="ledgerline_handler">ledgerline.handler.generic.tax</field>
+    </record>
+</odoo>

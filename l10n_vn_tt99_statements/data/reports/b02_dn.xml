@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- B02-DN (Circular 99/2025/TT-BTC). Generated from 03_functional_spec.md 6.4.3. Journal entries posted on account 911 (closing entries) are left out by the handler (BR-VN-06). -->
+    <record id="vn_report_b02" model="account.report">
+        <field name="name">B02-DN Income Statement</field>
+        <field name="ledgerline_handler">ledgerline.handler.vn.b02</field>
+        <field name="availability_condition">coa</field>
+        <field name="chart_template">vn</field>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="column_ids">
+            <record id="vn_b02_col_code" model="account.report.column">
+                <field name="name">Code</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b02_col_note" model="account.report.column">
+                <field name="name">Note</field>
+                <field name="expression_label">note</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b02_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+        <record id="vn_b02_l_01" model="account.report.line">
+            <field name="name">1. Revenue from sales of goods and rendering of services</field>
+            <field name="code">B02_01</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="10"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_01_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">01</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_01_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_less_indirect_tax(PSC(511~5117))</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_02" model="account.report.line">
+            <field name="name">2. Revenue deductions</field>
+            <field name="code">B02_02</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="20"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_02_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">02</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_02_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_less_indirect_tax(S(521)+PSN(511~5117))</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_10" model="account.report.line">
+            <field name="name">3. Net revenue from sales of goods and rendering of services (10 = 01 - 02)</field>
+            <field name="code">B02_10</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="30"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_10_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">10</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_10_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_01.balance - B02_02.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_11" model="account.report.line">
+            <field name="name">4. Cost of goods sold</field>
+            <field name="code">B02_11</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="40"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_11_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">11</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_11_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">632\(6327)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_20" model="account.report.line">
+            <field name="name">5. Gross profit from sales of goods and rendering of services (20 = 10 - 11)</field>
+            <field name="code">B02_20</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="50"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_20_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">20</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_20_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_10.balance - B02_11.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_21" model="account.report.line">
+            <field name="name">6. Gain/loss on sale and disposal of investment property</field>
+            <field name="code">B02_21</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="60"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_21_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">21</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_21_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-5117-6327</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_22" model="account.report.line">
+            <field name="name">7. Financial income</field>
+            <field name="code">B02_22</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="70"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_22_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">22</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_22_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-515</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_23" model="account.report.line">
+            <field name="name">8. Financial expenses</field>
+            <field name="code">B02_23</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="80"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_23_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">23</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_23_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">635</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_24" model="account.report.line">
+            <field name="name">Of which: borrowing costs</field>
+            <field name="code">B02_24</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="90"/>
+            <field name="parent_id" ref="vn_b02_l_23"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_24_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">24</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_24_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_borrowing_costs()</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_25" model="account.report.line">
+            <field name="name">9. Selling expenses</field>
+            <field name="code">B02_25</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="100"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_25_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">25</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_25_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">641</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_26" model="account.report.line">
+            <field name="name">10. General and administrative expenses</field>
+            <field name="code">B02_26</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="110"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_26_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">26</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_26_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">642</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_30" model="account.report.line">
+            <field name="name">11. Net operating profit (30 = 20 + 21 + 22 - 23 - 25 - 26)</field>
+            <field name="code">B02_30</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="120"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_30_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">30</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_30_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_20.balance + B02_21.balance + B02_22.balance - B02_23.balance - B02_25.balance - B02_26.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_31" model="account.report.line">
+            <field name="name">12. Other income</field>
+            <field name="code">B02_31</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="130"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_31_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">31</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_31_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">-711</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_32" model="account.report.line">
+            <field name="name">13. Other expenses</field>
+            <field name="code">B02_32</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="140"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_32_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">32</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_32_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">811</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_40" model="account.report.line">
+            <field name="name">14. Other profit (40 = 31 - 32)</field>
+            <field name="code">B02_40</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="150"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_40_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">40</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_40_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_31.balance - B02_32.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_50" model="account.report.line">
+            <field name="name">15. Total accounting profit before tax (50 = 30 + 40)</field>
+            <field name="code">B02_50</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="160"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_50_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">50</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_50_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_30.balance + B02_40.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_51" model="account.report.line">
+            <field name="name">16. Current corporate income tax expense</field>
+            <field name="code">B02_51</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="170"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_51_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">51</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_51_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">821\(8212)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_52" model="account.report.line">
+            <field name="name">17. Deferred corporate income tax expense</field>
+            <field name="code">B02_52</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="180"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_52_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">52</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_52_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">account_codes</field>
+                    <field name="formula">8212</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_60" model="account.report.line">
+            <field name="name">18. Profit after corporate income tax (60 = 50 - 51 - 52)</field>
+            <field name="code">B02_60</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="190"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_60_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">60</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_60_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B02_50.balance - B02_51.balance - B02_52.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_70" model="account.report.line">
+            <field name="name">19. Basic earnings per share (*)</field>
+            <field name="code">B02_70</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="200"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_70_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">70</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_70_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">external</field>
+                    <field name="formula">sum</field>
+                    <field name="subformula">editable;rounding=0</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b02_l_71" model="account.report.line">
+            <field name="name">20. Diluted earnings per share (*)</field>
+            <field name="code">B02_71</field>
+            <field name="report_id" ref="vn_report_b02"/>
+            <field name="sequence" eval="210"/>
+            <field name="expression_ids">
+                <record id="vn_b02_l_71_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">71</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b02_l_71_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">external</field>
+                    <field name="formula">sum</field>
+                    <field name="subformula">editable;rounding=0</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record></odoo>

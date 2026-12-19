@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ledgerline_reconcile.BankReconcileAction">
+        <WithSearch t-if="this.state.ready" t-props="this.withSearchProps" t-slot-scope="search">
+            <BankWorkspace domain="search.domain" info="this.info" action="this.props.action"/>
+        </WithSearch>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace">
+        <div class="o_action o_ledgerline_bank_reco h-100 d-flex flex-column"
+             t-att-class="{'o_ll_mobile_detail': this.state.mobileDetail}">
+            <Layout display="{ controlPanel: {} }">
+                <t t-set-slot="control-panel-buttons">
+                    <Dropdown t-if="this.props.info.journals.length">
+                        <button class="btn btn-secondary o_ll_journal_switch text-nowrap" title="Change journal">
+                            <t t-out="this.journal ? this.journal.name : 'Journal'"/> <i class="oi oi-chevron-down small" aria-hidden="true"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-foreach="this.props.info.journals" t-as="journal" t-key="journal.id">
+                                <DropdownItem onSelected="() => this.switchJournal(journal.id)">
+                                    <div class="d-flex justify-content-between gap-4">
+                                        <span t-out="journal.name"/>
+                                        <span class="text-muted small"><t t-out="journal.to_reconcile"/> to reconcile</span>
+                                    </div>
+                                </DropdownItem>
+                            </t>
+                        </t>
+                    </Dropdown>
+                    <button t-if="this.props.info.can_import" class="btn btn-secondary o_ll_import" data-hotkey="i"
+                            t-on-click="() => this.importStatement()">Import Statement</button>
+                    <button t-if="this.canEdit" class="btn btn-secondary o_ll_run_automatch" data-hotkey="g"
+                            t-on-click="() => this.runAutomatch()">Run auto-match</button>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar autofocus="false"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <span class="o_ll_counts text-muted text-nowrap" role="status" aria-live="polite">
+                        <t t-out="this.state.counts.to_reconcile or 0"/> to reconcile · <t t-out="this.state.counts.reconciled or 0"/> reconciled
+                    </span>
+                </t>
+                <t t-call="ledgerline_reconcile.BankWorkspace.Summary"/>
+                <div class="o_ll_panes d-flex flex-grow-1 overflow-hidden">
+                    <t t-call="ledgerline_reconcile.BankWorkspace.List"/>
+                    <t t-call="ledgerline_reconcile.BankWorkspace.Detail"/>
+                </div>
+                <div class="visually-hidden" role="status" aria-live="polite" t-out="this.state.live"/>
+            </Layout>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Summary">
+        <t t-set="summary" t-value="this.state.summary"/>
+        <div t-if="summary" class="o_ll_summary d-flex flex-wrap gap-4 px-3 py-2 border-bottom">
+            <div><div class="text-muted small">Statement</div>
+                <a href="#" class="fw-bold" t-on-click.prevent="() => this.openRecord('account.bank.statement', summary.id)" t-out="summary.name"/></div>
+            <div class="o_ll_sum_extra"><div class="text-muted small">Starting balance</div><div class="fw-bold" t-out="summary.balance_start"/></div>
+            <div class="o_ll_sum_extra"><div class="text-muted small">Money in</div><div class="fw-bold" t-out="summary.money_in"/></div>
+            <div class="o_ll_sum_extra"><div class="text-muted small">Money out</div><div class="fw-bold" t-out="summary.money_out"/></div>
+            <div class="o_ll_sum_extra"><div class="text-muted small">Ending (computed)</div><div class="fw-bold" t-out="summary.balance_end"/></div>
+            <div><div class="text-muted small">Ending (bank)</div><div class="fw-bold" t-out="summary.balance_end_real"/></div>
+            <div class="align-self-center">
+                <span t-if="summary.balanced" class="badge rounded-pill text-bg-success">✓ Balanced</span>
+                <span t-elif="!summary.is_valid" class="badge rounded-pill text-bg-danger" t-att-title="summary.problem">✕ Starting balance differs from the previous statement</span>
+                <span t-else="" class="badge rounded-pill text-bg-danger">✕ Differs by <t t-out="summary.difference"/></span>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.List">
+        <section class="o_ll_list_pane d-flex flex-column border-end" aria-label="Transactions">
+            <div class="o_ll_tabs d-flex flex-wrap gap-1 p-2 border-bottom" role="group" aria-label="Quick filters">
+                <t t-foreach="this.tabs" t-as="tab" t-key="tab.name">
+                    <button class="btn btn-sm" t-att-class="this.isTabActive(tab.name) ? 'btn-outline-primary active' : 'btn-light'"
+                            t-att-aria-pressed="this.isTabActive(tab.name) ? 'true' : 'false'"
+                            t-on-click="() => this.toggleStatusTab(tab.name)">
+                        <t t-out="tab.label"/> <t t-out="tab.count or 0"/>
+                    </button>
+                </t>
+            </div>
+            <div class="o_ll_list flex-grow-1 overflow-auto" t-ref="this.listRef" tabindex="0" role="listbox"
+                 aria-label="Transactions" t-att-aria-activedescendant="this.state.selectedId ? 'o_ll_row_' + this.state.selectedId : ''"
+                 t-on-scroll="(ev) => this.onListScroll(ev)">
+                <div t-if="this.state.quick" class="o_ll_quick d-flex flex-wrap gap-1 p-2 border-bottom bg-light"
+                     t-on-keydown="(ev) => this.onQuickKeydown(ev)">
+                    <input type="date" class="form-control form-control-sm w-auto" aria-label="Date"
+                           t-att-value="this.state.quick.date" t-on-change="(ev) => this.setQuick('date', ev.target.value)"/>
+                    <input type="text" class="form-control form-control-sm flex-grow-1" placeholder="Label" aria-label="Label"
+                           t-att-value="this.state.quick.payment_ref" t-on-input="(ev) => this.setQuick('payment_ref', ev.target.value)"/>
+                    <RecordPicker resModel="'res.partner'" value="this.state.quick.partner" placeholder.translate="Partner"
+                                  ariaLabel.translate="Partner" onSelect="(p) => this.setQuick('partner', p)"/>
+                    <input type="number" step="any" class="form-control form-control-sm w-auto text-end" placeholder="Amount"
+                           aria-label="Amount" t-att-value="this.state.quick.amount" t-on-input="(ev) => this.setQuick('amount', ev.target.value)"/>
+                    <button class="btn btn-sm btn-primary" t-on-click="() => this.saveQuick()">Save</button>
+                    <button class="btn btn-sm btn-secondary" t-on-click="() => { this.state.quick = null; }">Discard</button>
+                </div>
+                <div t-if="this.state.loading" class="p-4 text-muted"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"/>Loading transactions…</div>
+                <t t-elif="!this.state.rows.length">
+                    <div class="o_view_nocontent p-4 text-center">
+                        <p class="o_view_nocontent_smiling_face">
+                            <t t-if="this.journal">Nothing left to reconcile in <t t-out="this.journal.name"/>.</t>
+                            <t t-else="">No bank journal yet.</t>
+                        </p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button t-if="this.props.info.can_import" class="btn btn-primary" t-on-click="() => this.importStatement()">Import Statement</button>
+                            <button class="btn btn-secondary" t-on-click="() => this.toggleStatusTab('reconciled')">Show reconciled</button>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <t t-foreach="this.groups" t-as="group" t-key="group.date">
+                        <div class="o_ll_group_header px-3 py-1 small fw-bold bg-light border-bottom" role="presentation" t-out="group.label"/>
+                        <t t-foreach="group.rows" t-as="row" t-key="row.id">
+                            <t t-set="badge" t-value="this.stateBadge(row)"/>
+                            <div class="o_ll_row d-flex gap-2 px-3 py-2 border-bottom" role="option"
+                                 t-att-id="'o_ll_row_' + row.id" t-att-data-id="row.id"
+                                 t-att-aria-selected="row.id === this.state.selectedId ? 'true' : 'false'"
+                                 t-att-aria-label="this.rowAriaLabel(row)"
+                                 t-att-class="{'o_ll_row_selected': row.id === this.state.selectedId, 'o_ll_row_done': row.is_reconciled}"
+                                 t-on-click="() => this.select(row.id)">
+                                <div class="o_ll_row_main flex-grow-1 overflow-hidden">
+                                    <div class="o_ll_label" t-out="row.payment_ref"/>
+                                    <div class="small" t-att-class="row.has_partner ? '' : 'text-muted'"
+                                         t-out="row.partner_name || 'No partner'"/>
+                                </div>
+                                <div class="text-end text-nowrap">
+                                    <div class="fw-bold o_ll_amount" t-out="(row.amount &gt; 0 ? '+' : '') + row.amount_formatted"/>
+                                    <span class="badge rounded-pill" t-att-class="badge.cls"><t t-out="badge.icon"/> <t t-out="badge.label"/></span>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <div t-if="this.state.loadingMore" class="p-2 text-muted small">Loading more…</div>
+                </t>
+            </div>
+            <div class="o_ll_keys small text-muted px-2 py-1 border-top d-none d-md-block" aria-hidden="true">
+                <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> validate · <kbd>M</kbd> match · <kbd>P</kbd> post ·
+                <kbd>R</kbd> to review · <kbd>/</kbd> search · <kbd>?</kbd> all
+            </div>
+        </section>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Detail">
+        <section class="o_ll_detail_pane flex-grow-1 d-flex flex-column overflow-hidden" role="region" aria-label="Selected transaction">
+            <t t-set="detail" t-value="this.state.detail"/>
+            <div class="flex-grow-1 overflow-auto p-3">
+                <button class="btn btn-link px-0 o_ll_back d-md-none" t-on-click="() => this.backToList()">← Transactions</button>
+                <t t-if="!detail">
+                    <p t-if="!this.state.loading" class="text-muted">Select a transaction.</p>
+                </t>
+                <t t-else="">
+                    <t t-call="ledgerline_reconcile.BankWorkspace.Header"/>
+                    <t t-if="detail.is_reconciled">
+                        <div class="card mt-3 o_ll_reconciled_card">
+                            <div class="card-body">
+                                <h6>✓ Reconciled</h6>
+                                <ul class="mb-2">
+                                    <li t-foreach="detail.matched" t-as="doc" t-key="doc.move_id">
+                                        <a href="#" t-on-click.prevent="() => this.openRecord('account.move', doc.move_id)" t-out="doc.name"/>
+                                    </li>
+                                    <li t-foreach="detail.matched_accounts or []" t-as="line" t-key="line_index">
+                                        <t t-out="line.account"/> — <t t-out="line.label"/> · <t t-out="line.amount"/>
+                                    </li>
+                                </ul>
+                                <button t-if="this.canEdit" class="btn btn-secondary o_ll_undo" t-on-click="() => this.undo()">
+                                    Undo reconciliation <kbd>U</kbd>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <t t-call="ledgerline_reconcile.BankWorkspace.Suggestion"/>
+                        <t t-call="ledgerline_reconcile.BankWorkspace.Difference"/>
+                        <t t-call="ledgerline_reconcile.BankWorkspace.Tabs"/>
+                    </t>
+                </t>
+            </div>
+            <t t-if="detail and !detail.is_reconciled" t-call="ledgerline_reconcile.BankWorkspace.Footer"/>
+        </section>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Header">
+        <t t-set="badge" t-value="this.stateBadge(detail)"/>
+        <div class="card o_ll_header">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                    <div class="overflow-hidden">
+                        <div class="small text-muted">
+                            <t t-out="detail.date_long"/> · <t t-out="detail.journal_name"/> ·
+                            <span class="badge rounded-pill" t-att-class="badge.cls"><t t-out="badge.icon"/> <t t-out="badge.label"/></span>
+                        </div>
+                        <div class="fw-bold o_ll_label_full" t-out="detail.payment_ref"/>
+                    </div>
+                    <div class="text-end">
+                        <div class="o_ll_big_amount fw-bold" t-out="(detail.amount &gt; 0 ? '+' : '') + detail.amount_formatted"/>
+                        <div t-if="detail.foreign_formatted" class="small text-muted" t-out="detail.foreign_formatted"/>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-2 align-items-center">
+                    <div class="d-flex align-items-center gap-2 o_ll_partner">
+                        <label class="text-muted small mb-0" for="o_ll_partner_input">Partner</label>
+                        <RecordPicker t-if="this.canEdit and detail.state !== 'partial'" resModel="'res.partner'" id="'o_ll_partner_input'"
+                                      value="detail.partner_id ? {id: detail.partner_id, display_name: detail.partner_name} : null"
+                                      placeholder.translate="No partner" ariaLabel.translate="Partner"
+                                      onSelect="(p) => this.setPartner(p)" allowClear="true"/>
+                        <span t-else="" t-out="detail.partner_name || 'No partner'"/>
+                    </div>
+                    <div t-if="detail.ref" class="small"><span class="text-muted">Reference</span> <t t-out="detail.ref"/></div>
+                    <div t-if="detail.account_number" class="small"><span class="text-muted">Bank account</span> <t t-out="detail.account_number"/></div>
+                    <Dropdown>
+                        <button class="btn btn-light btn-sm" title="More actions" aria-label="More actions">⋯</button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.openRecord('account.move', detail.move_id)">Open journal entry</DropdownItem>
+                            <DropdownItem t-if="detail.statement_id" onSelected="() => this.openRecord('account.bank.statement', detail.statement_id)">Open statement</DropdownItem>
+                            <DropdownItem t-if="this.canEdit and !detail.is_reconciled" onSelected="() => this.toggleReview()">
+                                <t t-if="detail.state === 'to_review'">Clear To review</t><t t-else="">Mark To review</t>
+                            </DropdownItem>
+                            <DropdownItem t-if="this.canEdit and detail.state === 'partial'" onSelected="() => this.undo()">Undo reconciliation</DropdownItem>
+                            <DropdownItem t-if="this.canEdit and !detail.is_reconciled and detail.state !== 'partial'" onSelected="() => this.deleteTransaction()">Delete transaction</DropdownItem>
+                        </t>
+                    </Dropdown>
+                </div>
+                <div t-if="this.canEdit and detail.account_number and !detail.partner_id" class="form-check mt-2 small">
+                    <input class="form-check-input" type="checkbox" id="o_ll_remember" t-att-checked="detail.remember_bank_account"
+                           t-on-change="(ev) => this.toggleRemember(ev)"/>
+                    <label class="form-check-label" for="o_ll_remember">Remember bank account <t t-out="detail.account_number"/> for the partner you choose</label>
+                </div>
+            </div>
+        </div>
+        <div t-if="detail.lock_message" class="alert alert-danger mt-2 mb-0" role="alert">
+            <t t-out="detail.lock_message"/>
+            <a t-if="this.props.info.is_admin" href="/odoo/ledgerline-lock-dates" class="ms-2">Lock Dates</a>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Suggestion">
+        <t t-set="suggestion" t-value="detail.suggestion"/>
+        <div t-if="suggestion and !this.work.dismissed" class="card mt-3 o_ll_suggestion">
+            <div class="card-header d-flex justify-content-between">
+                <strong>★ Suggested match · <t t-if="suggestion.confidence === 'high'">High confidence</t><t t-else="">Medium confidence</t></strong>
+            </div>
+            <div class="card-body d-flex justify-content-between gap-3 flex-wrap">
+                <div>
+                    <t t-if="suggestion.kind === 'items'">
+                        <div t-foreach="suggestion.items" t-as="item" t-key="item.id" class="fw-bold">
+                            <a href="#" t-on-click.prevent="() => this.openRecord('account.move', item.move_id)" t-out="item.move_name"/>
+                            · <t t-out="item.partner_name"/><t t-if="item.date_maturity"> · due <t t-out="item.date_maturity"/></t>
+                            · <t t-out="item.amount_formatted"/>
+                        </div>
+                    </t>
+                    <div t-elif="suggestion.model" class="fw-bold">Apply model: <t t-out="suggestion.model.name"/></div>
+                    <div t-if="suggestion.partner" class="small">Partner: <t t-out="suggestion.partner.name"/></div>
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                        <span t-foreach="suggestion.reasons" t-as="reason" t-key="reason.code" class="badge rounded-pill"
+                              t-att-class="reason.warning ? 'text-bg-warning' : 'text-bg-light'">
+                            <t t-if="!reason.warning">✓ </t><t t-out="reason.label"/>
+                        </span>
+                    </div>
+                </div>
+                <div class="align-self-end text-nowrap">
+                    <span class="text-muted small me-2">Pre-selected below</span>
+                    <button t-if="this.canEdit" class="btn btn-light btn-sm o_ll_not_this" t-on-click="() => this.notThisOne()">Not this one <kbd>N</kbd></button>
+                </div>
+            </div>
+        </div>
+        <div t-if="this.canEdit and detail.models.length" class="mt-2 d-flex flex-wrap gap-1">
+            <t t-foreach="detail.models" t-as="model" t-key="model.id">
+                <button t-if="model.matches" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.applyModel(model.id)">
+                    Apply model: <t t-out="model.name"/>
+                </button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Difference">
+        <t t-set="preview" t-value="this.state.preview"/>
+        <div t-if="this.canEdit and preview and preview.has_work and preview.difference" class="card mt-3 o_ll_difference">
+            <div class="card-body">
+                <h6>Difference of <t t-out="preview.difference_formatted"/> — how should it be booked?</h6>
+                <div role="radiogroup" aria-label="How to book the difference">
+                    <div t-if="preview.options.early_discount" class="form-check">
+                        <input class="form-check-input" type="radio" name="o_ll_diff" id="o_ll_diff_epd"
+                               t-att-checked="this.work.diffChoice === 'early_discount'" t-on-change="() => this.setDiffChoice('early_discount')"/>
+                        <label class="form-check-label" for="o_ll_diff_epd"><strong>Early payment discount</strong>
+                            <t t-if="preview.options.early_discount.percentage"> <t t-out="preview.options.early_discount.percentage"/>%</t></label>
+                    </div>
+                    <div t-if="preview.options.write_off" class="form-check">
+                        <input class="form-check-input" type="radio" name="o_ll_diff" id="o_ll_diff_wo"
+                               t-att-checked="this.work.diffChoice === 'write_off'" t-on-change="() => this.setDiffChoice('write_off')"/>
+                        <label class="form-check-label" for="o_ll_diff_wo"><strong>Write off</strong> <t t-out="preview.difference_formatted"/></label>
+                        <div t-if="this.work.diffChoice === 'write_off'" class="d-flex flex-wrap gap-2 mt-1 o_ll_write_off">
+                            <RecordPicker resModel="'account.account'" value="this.work.writeOff.account"
+                                          domain="[['account_type', '!=', 'off_balance']]"
+                                          placeholder.translate="Account" ariaLabel.translate="Write-off account"
+                                          onSelect="(a) => this.setWriteOff('account', a)"/>
+                            <input type="text" class="form-control form-control-sm w-auto" aria-label="Label"
+                                   t-att-value="this.work.writeOff.label" t-on-change="(ev) => this.setWriteOff('label', ev.target.value)"/>
+                            <RecordPicker resModel="'account.tax'" value="null" placeholder.translate="Add a tax" ariaLabel.translate="Tax"
+                                          onSelect="(tax) => this.addWriteOffTax(tax)"/>
+                            <span t-foreach="this.work.writeOff.taxes" t-as="tax" t-key="tax.id" class="badge text-bg-light">
+                                <t t-out="tax.display_name"/> <a href="#" aria-label="Remove tax" t-on-click.prevent="() => this.removeWriteOffTax(tax.id)">✕</a>
+                            </span>
+                        </div>
+                    </div>
+                    <div t-if="preview.options.partial" class="form-check">
+                        <input class="form-check-input" type="radio" name="o_ll_diff" id="o_ll_diff_partial"
+                               t-att-checked="this.work.diffChoice === 'partial'" t-on-change="() => this.setDiffChoice('partial')"/>
+                        <label class="form-check-label" for="o_ll_diff_partial"><strong>Partial</strong> — leave <t t-out="preview.difference_formatted"/> open</label>
+                    </div>
+                    <div t-if="preview.options.keep_open" class="form-check">
+                        <input class="form-check-input" type="radio" name="o_ll_diff" id="o_ll_diff_keep"
+                               t-att-checked="this.work.diffChoice === 'keep_open'" t-on-change="() => this.setDiffChoice('keep_open')"/>
+                        <label class="form-check-label" for="o_ll_diff_keep"><strong>Keep open</strong> — book the extra <t t-out="preview.difference_formatted"/> on the partner's account</label>
+                    </div>
+                </div>
+                <p t-if="preview.exchange" class="small text-muted mt-2 mb-0">
+                    Exchange difference: <t t-out="preview.exchange_formatted"/> will be booked in <t t-out="preview.exchange_journal"/>
+                </p>
+            </div>
+        </div>
+        <details t-if="preview and preview.has_work and preview.rows.length" class="mt-2 o_ll_entry_preview" t-att-open="preview.difference ? 'open' : undefined">
+            <summary class="small text-muted">Entry preview</summary>
+            <table class="table table-sm small mb-0">
+                <tbody>
+                    <tr t-foreach="preview.rows" t-as="line" t-key="line_index">
+                        <td t-out="line.account"/>
+                        <td><t t-out="line.label"/><t t-if="line.partner"> — <t t-out="line.partner"/></t></td>
+                        <td class="text-end text-nowrap"><t t-if="line.debit">Dr <t t-out="line.debit"/></t></td>
+                        <td class="text-end text-nowrap"><t t-if="line.credit">Cr <t t-out="line.credit"/></t></td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+        <div t-if="preview and preview.warnings and preview.warnings.length" class="alert alert-warning mt-2 mb-0 small" role="alert">
+            <t t-foreach="preview.warnings" t-as="warning" t-key="warning_index"><div t-out="warning"/></t>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Tabs">
+        <div class="card mt-3 o_ll_tabs_card">
+            <div class="card-header p-0">
+                <ul class="nav nav-tabs card-header-tabs m-0" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" role="tab" t-att-aria-selected="this.work.tab === 'match' ? 'true' : 'false'"
+                                t-att-class="{active: this.work.tab === 'match'}" t-on-click="() => this.setTab('match')">Match open items <kbd>M</kbd></button>
+                    </li>
+                    <li t-if="this.canEdit" class="nav-item" role="presentation">
+                        <button class="nav-link" role="tab" t-att-aria-selected="this.work.tab === 'post' ? 'true' : 'false'"
+                                t-att-class="{active: this.work.tab === 'post'}" t-on-click="() => this.setTab('post')">Post to account <kbd>P</kbd></button>
+                    </li>
+                    <li t-if="this.canEdit" class="nav-item" role="presentation">
+                        <button class="nav-link" role="tab" t-att-aria-selected="this.work.tab === 'rp' ? 'true' : 'false'"
+                                t-att-class="{active: this.work.tab === 'rp'}" t-on-click="() => this.setTab('rp')">Receivable / Payable</button>
+                    </li>
+                    <li t-if="this.canEdit" class="nav-item" role="presentation">
+                        <button class="nav-link" role="tab" t-att-aria-selected="this.work.tab === 'model' ? 'true' : 'false'"
+                                t-att-class="{active: this.work.tab === 'model'}" t-on-click="() => this.setTab('model')">Apply model <kbd>A</kbd></button>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body" role="tabpanel">
+                <t t-if="this.work.tab === 'match'" t-call="ledgerline_reconcile.BankWorkspace.Match"/>
+                <t t-elif="this.work.tab === 'post'" t-call="ledgerline_reconcile.BankWorkspace.Post"/>
+                <t t-elif="this.work.tab === 'rp'">
+                    <p class="small text-muted">Books the amount as an advance on the partner's account.</p>
+                    <RecordPicker resModel="'res.partner'" value="this.work.rpPartner" placeholder.translate="Partner"
+                                  ariaLabel.translate="Partner" onSelect="(p) => this.setRpPartner(p)"/>
+                </t>
+                <t t-else="">
+                    <div t-if="!detail.models.length" class="text-muted">No reconciliation model to apply by hand.</div>
+                    <div class="list-group">
+                        <button t-foreach="detail.models" t-as="model" t-key="model.id" class="list-group-item list-group-item-action d-flex justify-content-between"
+                                t-att-class="{active: this.work.modelId === model.id}" t-on-click="() => this.applyModel(model.id)">
+                            <span t-out="model.name"/>
+                            <span t-if="model.matches" class="badge text-bg-info">matches</span>
+                        </button>
+                    </div>
+                    <div t-if="this.state.preview and this.state.preview.regex_failed" class="mt-2">
+                        <p class="text-danger small mb-1">The model could not extract an amount from the label. Enter the amount.</p>
+                        <input type="number" step="any" class="form-control form-control-sm w-auto" aria-label="Amount"
+                               t-att-value="this.work.modelAmount" t-on-change="(ev) => this.setModelAmount(ev.target.value)"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Match">
+        <t t-set="candidates" t-value="this.state.candidates"/>
+        <div class="d-flex gap-2 align-items-center mb-2">
+            <div class="input-group input-group-sm">
+                <span t-if="this.candidatePartner" class="input-group-text">
+                    <span class="badge text-bg-secondary me-1">Partner</span><t t-out="this.candidatePartner.display_name"/>
+                    <a href="#" class="ms-1" aria-label="Search all partners" t-on-click.prevent="() => this.clearPartnerFacet()">✕</a>
+                </span>
+                <input type="search" class="form-control" t-ref="this.candidateSearchRef" placeholder="Number, amount, label…"
+                       aria-label="Search open items" t-att-value="candidates.search" t-on-input="(ev) => this.onCandidateSearch(ev)"/>
+            </div>
+            <span class="text-muted small text-nowrap">Sorted by best match</span>
+        </div>
+        <table class="table table-sm table-hover mb-1 o_ll_candidates">
+            <thead>
+                <tr>
+                    <th class="o_ll_check" aria-label="Selected"/>
+                    <th>Number</th>
+                    <th t-if="!this.candidatePartner" class="d-none d-md-table-cell">Partner</th>
+                    <th class="d-none d-md-table-cell">Date</th>
+                    <th class="d-none d-md-table-cell">Due</th>
+                    <th class="d-none d-lg-table-cell">Account</th>
+                    <th class="text-end">Open amount</th>
+                    <th t-if="this.work.diffChoice === 'partial'" class="text-end">Allocate</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="this.work.selected" t-as="row" t-key="'s' + row.id">
+                    <t t-if="!candidates.rows.some((r) => r.id === row.id)" t-call="ledgerline_reconcile.BankWorkspace.CandidateRow">
+                        <t t-set="row_index" t-value="-1"/>
+                    </t>
+                </t>
+                <t t-foreach="candidates.rows" t-as="row" t-key="row.id">
+                    <t t-call="ledgerline_reconcile.BankWorkspace.CandidateRow"/>
+                </t>
+            </tbody>
+        </table>
+        <div class="small text-muted">
+            <t t-if="candidates.loading">Searching…</t>
+            <t t-else="">
+                <t t-if="candidates.likelyOnly">Items with this reference or amount · type a number, amount or partner to search every open item</t>
+                <t t-else=""><t t-out="candidates.total or 0"/> open items</t><t t-if="this.candidatePartner"> for this partner · <a href="#" t-on-click.prevent="() => this.clearPartnerFacet()">Search all partners</a></t>
+                <t t-if="candidates.nextCursor"> · <a href="#" t-on-click.prevent="() => this.loadCandidates({more: true})">Load more</a></t>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.CandidateRow">
+        <tr class="o_ll_candidate" tabindex="0" t-att-class="{'table-active': this.isSelectedCandidate(row)}"
+            t-att-aria-selected="this.isSelectedCandidate(row) ? 'true' : 'false'"
+            t-on-click="() => this.toggleCandidate(row)" t-on-keydown="(ev) => this.onCandidateKeydown(ev, row_index)">
+            <td><input type="checkbox" class="form-check-input" tabindex="-1" t-att-checked="this.isSelectedCandidate(row)"
+                       t-att-disabled="!this.canEdit" t-att-aria-label="row.move_name"/></td>
+            <td>
+                <a href="#" t-on-click.prevent.stop="() => this.openRecord('account.move', row.move_id)" t-out="row.move_name"/>
+                <span t-if="row.reason_label" class="badge text-bg-light ms-1" t-out="row.reason_label"/>
+                <div t-if="row.name and row.name !== row.move_name" class="small text-muted text-truncate" t-out="row.name"/>
+            </td>
+            <td t-if="!this.candidatePartner" class="d-none d-md-table-cell" t-out="row.partner_name"/>
+            <td class="d-none d-md-table-cell text-nowrap" t-out="row.date"/>
+            <td class="d-none d-md-table-cell text-nowrap" t-att-class="row.overdue ? 'text-danger' : ''" t-out="row.date_maturity"/>
+            <td class="d-none d-lg-table-cell" t-out="row.account"/>
+            <td class="text-end text-nowrap"><t t-out="row.amount_formatted"/>
+                <div t-if="row.company_amount_formatted" class="small text-muted" t-out="row.company_amount_formatted"/></td>
+            <td t-if="this.work.diffChoice === 'partial'" class="text-end" t-on-click.stop="() => {}">
+                <input t-if="row.id === this.lastSelectedId" type="number" step="any" class="form-control form-control-sm text-end"
+                       aria-label="Allocate" t-att-value="this.candidateAllocation(row)"
+                       t-on-change="(ev) => this.setAllocation(row, ev.target.value)"/>
+            </td>
+        </tr>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Post">
+        <table class="table table-sm mb-1 o_ll_post">
+            <thead><tr><th>Account</th><th>Label</th><th>Taxes</th><th class="text-end">Amount</th><th/></tr></thead>
+            <tbody>
+                <tr t-foreach="this.work.postLines" t-as="line" t-key="line_index">
+                    <td><RecordPicker resModel="'account.account'" value="line.account" domain="[['account_type', '!=', 'off_balance']]"
+                                      placeholder.translate="Account" ariaLabel.translate="Account"
+                                      onSelect="(a) => this.setPostLine(line_index, 'account', a)"/></td>
+                    <td><input type="text" class="form-control form-control-sm" aria-label="Label" t-att-placeholder="detail.payment_ref"
+                               t-att-value="line.label" t-on-change="(ev) => this.setPostLine(line_index, 'label', ev.target.value)"/></td>
+                    <td>
+                        <span t-foreach="line.taxes" t-as="tax" t-key="tax.id" class="badge text-bg-light me-1">
+                            <t t-out="tax.display_name"/> <a href="#" aria-label="Remove tax" t-on-click.prevent="() => this.removePostTax(line_index, tax.id)">✕</a>
+                        </span>
+                        <RecordPicker resModel="'account.tax'" value="null" placeholder.translate="Add a tax" ariaLabel.translate="Tax"
+                                      onSelect="(tax) => this.addPostTax(line_index, tax)"/>
+                    </td>
+                    <td class="text-end">
+                        <input t-if="line_index !== this.work.postLines.length - 1" type="number" step="any"
+                               class="form-control form-control-sm text-end" aria-label="Amount"
+                               t-att-value="line.amount" t-on-change="(ev) => this.setPostLine(line_index, 'amount', ev.target.value)"/>
+                        <span t-else="" class="small text-muted">Balance</span>
+                    </td>
+                    <td><a href="#" aria-label="Remove line" t-on-click.prevent="() => this.removePostLine(line_index)">✕</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="#" class="small" t-on-click.prevent="() => this.addPostLine()">+ Add a line</a>
+    </t>
+
+    <t t-name="ledgerline_reconcile.BankWorkspace.Footer">
+        <t t-set="preview" t-value="this.state.preview"/>
+        <footer class="o_ll_footer d-flex flex-wrap align-items-center gap-3 px-3 py-2 border-top" aria-live="polite">
+            <div><div class="small text-muted">Transaction</div><div class="fw-bold" t-out="detail.open_amount_formatted"/></div>
+            <div><div class="small text-muted">Selected (<t t-out="this.work.selected.length"/>)</div>
+                <div class="fw-bold" t-out="preview and preview.has_work ? preview.selected_formatted || '' : '—'"/></div>
+            <div><div class="small text-muted">Difference</div>
+                <div class="fw-bold o_ll_footer_diff">
+                    <t t-if="preview and preview.has_work and !preview.difference">0 ✓</t>
+                    <t t-elif="preview and preview.has_work"><t t-out="(preview.difference &gt; 0 ? '' : '−') + preview.difference_formatted"/>
+                        <t t-if="this.work.diffChoice"> → <t t-out="this.work.diffChoice.replace('_', ' ')"/></t></t>
+                    <t t-else="">—</t>
+                </div>
+            </div>
+            <div class="flex-grow-1 small text-danger o_ll_block_reason" t-out="this.validateBlockedReason"/>
+            <button t-if="this.canEdit" class="btn btn-secondary o_ll_review_btn" t-on-click="() => this.toggleReview()">
+                <t t-if="detail.state === 'to_review'">Clear To review</t><t t-else="">To review</t> <kbd>R</kbd>
+            </button>
+            <button t-if="this.canEdit" class="btn btn-primary o_ll_validate" t-att-disabled="!this.canValidate"
+                    t-att-aria-disabled="!this.canValidate ? 'true' : 'false'" t-on-click="() => this.validate()">
+                <span t-if="this.state.validating" class="spinner-border spinner-border-sm me-1" aria-hidden="true"/>
+                Validate <kbd>Enter</kbd>
+            </button>
+        </footer>
+    </t>
+</templates>

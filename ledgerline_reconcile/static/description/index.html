@@ -1,0 +1,137 @@
+<!-- Ledgerline Bank Reconciliation - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Bank Reconciliation</h1>
+      <p class="lead" style="font-size:20px;">Reconcile a bank statement in one screen, with the
+      best match already selected.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_reconcile_workspace.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Bank reconciliation workspace"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>Matching a bank statement line by line means reading each transaction, hunting the
+      invoice in another screen and writing the entry by hand. On a statement of a few hundred
+      lines that is a full day of work, and the month-end deadline does not move.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Ledgerline puts the statement and the open items side by side. The best match is
+      preselected, <em>Enter</em> validates it and moves to the next transaction, and a nightly
+      auto-match clears the easy lines before you sit down.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>Every way to close a line</h3>
+      <ul>
+        <li><b>Match open items</b> &mdash; one invoice, several invoices, a payment.</li>
+        <li><b>Post to account</b> &mdash; several lines, taxes and analytic distribution.</li>
+        <li><b>Receivable / Payable</b> &mdash; a customer receipt or a supplier payment.</li>
+        <li><b>Apply model</b> &mdash; your reconciliation models, as in Odoo.</li>
+        <li><b>Differences</b> &mdash; write-off with taxes, partial, keep open, early payment
+        discount. Exchange differences are booked by Odoo itself.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_post_to_account.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Post to account"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/01_reconcile_workspace.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Auto-match suggestions"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Automatic matching</h3>
+      <ul>
+        <li>Runs every night, after each import, or on demand from the workspace.</li>
+        <li>Matches on the partner taken from the bank account or the label, on pending
+        payments, on invoice numbers found in the label with the tolerances of your matching
+        rules, and with your automatic reconciliation models.</li>
+        <li>What cannot be matched is kept as a suggestion and shown at once.</li>
+        <li>Each transaction of a run is saved on its own, so one failure does not stop the
+        batch; the run log lists the errors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Import CSV and Excel statements</h3>
+      <ul>
+        <li>Encoding, delimiter, header row and the date and number formats are detected.</li>
+        <li>The column mapping is remembered for each journal.</li>
+        <li>Duplicate lines are skipped and the running balance is checked.</li>
+        <li>Drop the file on the bank card of the dashboard to start.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Built for the keyboard and for a phone</h3>
+      <ul>
+        <li>Shortcuts for validate, match, post, review and search; <em>?</em> lists them.</li>
+        <li>The statement balance, the money in and out and the computed ending balance are
+        always on screen, with a <em>Balanced</em> badge when the statement agrees.</li>
+        <li>Lock dates are respected, so a closed period is not silently changed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Access rights</h3>
+    <ul>
+      <li>Basic and Full Accounting users reconcile, import and run the auto-match.</li>
+      <li>Read-only accountants see the workspace without the <em>Validate</em> button.</li>
+      <li>Accounting administrators configure the auto-match in
+      <em>Settings &gt; Ledgerline &mdash; Bank Reconciliation</em>.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module; it requires the standard Odoo <em>Invoicing</em> app.</li>
+      <li>Import your statement, or start from the transactions of a bank journal.</li>
+      <li>Work through the lines with the keyboard; validate as you go.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>Importing a very large statement takes time: the import processes the file in
+      batches and recalculates the statement totals at the end. Expect a few minutes for a
+      file with tens of thousands of lines, and keep the screen open until the import
+      finishes.</li>
+      <li>Do not install another bank reconciliation application in the same database: two
+      applications would both rewrite the suspense items of the bank transactions.</li>
+      <li>Ledgerline uses the reconciliation engine of Odoo; the records it creates are
+      standard Odoo records.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes, it is built on the reconciliation engine
+    that Odoo Community already ships with.</p>
+    <p><b>Can I undo a reconciliation?</b><br/>Yes, from the notification of the validated
+    transaction, using the standard <em>Undo reconciliation</em> of Odoo.</p>
+    <p><b>Can several accountants reconcile at the same time?</b><br/>Yes. Statements and
+    transactions are ordinary Odoo records, so the usual access rules apply.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

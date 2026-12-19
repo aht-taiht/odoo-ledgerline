@@ -1,0 +1,99 @@
+<!-- Vietnam - TT99 Stock Ledger - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Stock Ledger</h1>
+      <p class="lead" style="font-size:20px;">The inventory ledger by product: opening, receipts, issues and
+      closing, in quantity and in value, from the valued stock moves of Odoo.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_inventory_ledger.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Inventory Ledger by Product"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>At the end of a period the accountant needs, for every product, what was in stock at the start, what
+      came in, what went out and what is left, in quantity and in value, and the value has to agree with the
+      inventory accounts. Odoo has the moves and their valuation, but not this table.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>The ledger reads the valued stock moves that entered or left the company, with the value Odoo gave
+      them. One group per product carries the eight figures; unfold it to read the card of the product, move by
+      move, with the running quantity and value.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>What it shows</h3>
+      <ul>
+        <li>Opening, received, issued and closing quantity and value for each product over the period.</li>
+        <li>The card of a product: date, voucher, description, and the running quantity and value after each
+        move.</li>
+        <li>Quantities in the unit of the product: a receipt by the dozen counts twelve units.</li>
+        <li>The total adds the values; quantities of different products are not added.</li>
+        <li>Internal transfers do not change the stock of the company and are left out; moves not yet done
+        are left out too.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_inventory_ledger_print.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Inventory ledger printed in the statutory layout"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Print and export</h3>
+      <ul>
+        <li>Printed in landscape as form S11-DN of Appendix III (detailed summary of materials, tools, products
+        and goods), with numbered columns and the signature block.</li>
+        <li>Exported to XLSX, CSV or PDF like every Ledgerline report.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Requirements</h3>
+      <ul>
+        <li>Odoo Inventory with valuation (<em>stock_account</em>), both part of Odoo Community.</li>
+        <li><em>Vietnam - TT99 Ledgers</em>: the stock ledger appears with the other books in the TT99 menu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The layout of the ledger was prepared from secondary sources. It has <b>not</b> been checked against the
+    official text of Circular 99/2025/TT-BTC. Have it reviewed by a Vietnamese chief accountant before you rely
+    on it.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>One ledger for the whole company: it is not split by warehouse, location or lot.</li>
+      <li>The values are those of the Odoo valuation (standard, average or FIFO cost); stock that never went
+      through a valued move in Odoo does not appear.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module next to Inventory.</li>
+      <li>Open <em>Accounting &gt; TT99 &gt; Inventory Ledger by Product</em>.</li>
+      <li>Choose the period, unfold a product, print or export.</li>
+    </ol>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

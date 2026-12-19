@@ -1,0 +1,3401 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ledgerline_reconcile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 05:23+0000\n"
+"PO-Revision-Date: 2026-12-02 05:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"%(count)s transactions imported into %(statement)s. Auto-match is running…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "%(item)s is already reconciled. Refresh the list of open items."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s %(start)s – %(end)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(journal)s statement (%(kind)s)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "%(partner)s has no receivable or payable account."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "%(size)s · %(rows)s rows"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "%s items reconciled."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "+ Add a line"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "<i class=\"fa fa-upload me-1\" aria-hidden=\"true\"/>Import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "<span class=\"o_stat_text\">Journal entry</span>"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid ""
+"<span class=\"text-muted small align-self-center ms-2\">Nothing is written "
+"until you click Import.</span>"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "<span>Reconcile</span>"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,description:base.module_ledgerline_reconcile
+msgid ""
+"================================\n"
+"Ledgerline Bank Reconciliation\n"
+"================================\n"
+"\n"
+"Bank reconciliation for Odoo 20 Community, built on the reconciliation engine Odoo already\n"
+"has (``reconcile()`` and *Undo reconciliation*): no reconciliation tables are written directly.\n"
+"\n"
+"Highlights\n"
+"==========\n"
+"\n"
+"* Invoicing › Bank › Reconcile: two-pane workspace. The best match is pre-selected; press\n"
+"  Enter to validate and move to the next transaction. Match open items, Post to account\n"
+"  (several lines, taxes, analytics), Receivable / Payable, Apply model.\n"
+"* Differences: write-off (with taxes), partial, keep open, early payment discount; exchange\n"
+"  differences are booked by Odoo. Entry preview before validating; Undo from the notification.\n"
+"* Auto-match every night, after each import and on demand: partner from bank account or name,\n"
+"  pending payments, invoice numbers in the label with matching-rule tolerances, automatic\n"
+"  reconciliation models; the rest is stored as a suggestion shown at once. Batches with a\n"
+"  savepoint per transaction, run log with errors.\n"
+"* Import CSV / Excel statements: encoding, delimiter, header row, date and number formats are\n"
+"  detected; column mapping saved per journal; duplicates skipped; running balance checked.\n"
+"  Drop a file on the bank card of the dashboard to start.\n"
+"* Statements and transactions lists, lock dates respected, keyboard shortcuts (``?``),\n"
+"  works on a phone.\n"
+"\n"
+"Access rights\n"
+"=============\n"
+"\n"
+"* Basic and Full Accounting users reconcile, import and run auto-match.\n"
+"* Read-only accountants see the workspace without the Validate button.\n"
+"* Accounting administrators configure auto-match (Settings › Ledgerline — Bank Reconciliation).\n"
+"\n"
+"Do not install together with another bank reconciliation app (both would rewrite the suspense\n"
+"items of bank transactions).\n"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "A"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.constraint,message:ledgerline_reconcile.constraint_ledgerline_import_mapping_name_company_unique
+msgid "A mapping with this name already exists."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "A running auto-match cannot be deleted. Wait until it finishes."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.constraint,message:ledgerline_reconcile.constraint_ledgerline_match_suggestion_st_line_unique
+msgid "A transaction has at most one suggestion."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__account_warning
+msgid "Account Warning"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__active
+msgid "Active"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Add a tax"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__import
+msgid "After import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "All"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Allocate"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Already used by '%(column)s'"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Alt"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__ambiguous_date
+msgid "Ambiguous Date"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Ambiguous: %(value)s could be %(d1)s or %(d2)s. Choose the format."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__amount
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__amount
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Amount"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__amount_difference
+msgid "Amount Difference"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Amount differs"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Amount differs by %(amount)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Amount in currency"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__amount_mode
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_mode
+msgid "Amounts"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_company__ledgerline_automatch_time_budget
+msgid ""
+"An auto-match run stops at a batch boundary after this time and continues on"
+" the next run."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__analytic_distribution
+msgid "Analytic Distribution"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__analytic_precision
+msgid "Analytic Precision"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Applied automatically"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Applied automatically: last used for this journal on %(date)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Apply model"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Apply model:"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Attachments"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_automatch
+msgid "Auto-match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match #%(id)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_automatch_error
+msgid "Auto-match Error"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_automatch_run
+msgid "Auto-match Run"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_automatch_run_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_runs
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Auto-match Runs"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__ledgerline_automatch_batch_size
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_batch_size
+msgid "Auto-match batch size"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_automatch_error_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+msgid "Auto-match errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match failed: %(reason)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Auto-match is running…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Auto-match is running… The list refreshes when it is done."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_journal_ids
+msgid "Auto-match journals"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__run_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Auto-match run"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Auto-match runs"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_run_action
+msgid ""
+"Auto-match runs every night and after each import. You can also run it from "
+"Bank Reconciliation."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__ledgerline_automatch_time_budget
+msgid "Auto-match time budget (seconds)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid ""
+"Auto-match: %(reconciled)s of %(total)s transactions reconciled, %(errors)s "
+"errors."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Back to the list"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__balance
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_end
+msgid "Balance End"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_message
+msgid "Balance Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_ok
+msgid "Balance Ok"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__balance_start
+msgid "Balance Start"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Balance of selection"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_bank
+msgid "Bank"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_match_suggestion
+msgid "Bank Match Suggestion"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.client,name:ledgerline_reconcile.ledgerline_bank_reconcile_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_config
+msgid "Bank Reconciliation"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_bank_statement
+msgid "Bank Statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_import_mapping
+msgid "Bank Statement Import Mapping"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Bank account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Bank account number"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,summary:base.module_ledgerline_reconcile
+msgid ""
+"Bank reconciliation for Odoo Community: keyboard-first workspace, auto-match"
+" in batches and CSV/Excel statement import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid ""
+"Bank transactions of these journals are matched every night and after each "
+"import."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__blocking_message
+msgid "Blocking Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Books the amount as an advance on the partner's account."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "C"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__file_kind__csv
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__file_kind__csv
+msgid "CSV"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__can_import
+msgid "Can Import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Cancel"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__candidates_fingerprint
+msgid "Candidates Fingerprint"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Change journal"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Checks"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Choose a CSV or Excel file to import."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"Choose a partner to book the amount on its receivable or payable account."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Choose how to book the difference before validating."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Choose how to book the difference."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the account that receives the write-off."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the account the balances are transferred to."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the date of the transfer entry."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Choose the date of the write-off entry."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+msgid "Clear To Review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Clear To review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__column_map
+msgid "Column Map"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__name
+msgid "Column in file"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__column_map
+msgid "Column title in the file for each field, e.g. {\"date\": \"Date\"}."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__column_summary
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__column_ids
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "Columns"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid ""
+"Columns <small class=\"text-muted fs-6\">Required: Date, Label, and Amount "
+"or Debit/Credit</small>"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid ""
+"Columns are updated when you import a file with this mapping\n"
+"                                and keep \"Update template\" checked."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__columns_mapped
+msgid "Columns mapped"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__,
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__,
+msgid "Comma (,)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_res_company
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__company_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_statement_import__company_id
+msgid "Company related to this journal"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__computed_at
+msgid "Computed At"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Computed ending"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__confidence
+msgid "Confidence"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Cr"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__create_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__create_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Credit"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__credit_total
+msgid "Credit selected"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Ctrl"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__company_currency_id
+msgid "Company currency"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__currency_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__currency_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__currency_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Currency"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_reconcile_wizard__currency_id
+msgid ""
+"Currency of the amounts: the foreign currency when every item uses the same "
+"one, otherwise the company currency."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d-%m-%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d-%m-%y
+msgid "DD-MM-YYYY"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d_%m_%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d_%m_%y
+msgid "DD.MM.YYYY"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%d/%m/%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%d/%m/%y
+msgid "DD/MM/YYYY"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_hour
+msgid "Daily auto-match at"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__date
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Date"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__date_format_confirmed
+msgid "Date Format Confirmed"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__date_format
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__date_format
+msgid "Date format"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Debit"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__amount_mode__debit_credit
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__amount_mode__debit_credit
+msgid "Debit and credit columns"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__debit_total
+msgid "Debit selected"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__decimal_separator
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__decimal_separator
+msgid "Decimal separator"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Delete transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__delimiter
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__delimiter
+msgid "Delimiter"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Detected format"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__difference
+msgid "Difference"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__difference_balance
+msgid "Difference Balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Difference of"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_reconcile_model__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__display_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Do not import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__done
+msgid "Done"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Dr"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid ""
+"Drop a CSV or Excel file here, or choose a file. Up to 10 MB or 100,000 "
+"rows."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Due"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_import_key
+msgid "Duplicate detection key of imported transactions."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__duplicate
+msgid "Duplicate — skipped"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_duplicate
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Duplicates skipped"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Duration (min)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__duration
+msgid "Duration (s)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Early payment discount"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__encoding
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__encoding
+msgid "Encoding"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Ending (bank)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Ending (computed)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Ending balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Ending balance (bank)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Enter"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Entry"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Entry preview"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__error
+msgid "Error"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__error_ids
+msgid "Error details"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__error_count
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_error
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Esc"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+msgid ""
+"Every receivable and payable item is reconciled. Open items appear here when"
+" an invoice or payment is not matched yet."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__file_kind__xlsx
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__file_kind__xlsx
+msgid "Excel (XLSX)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Exchange difference:"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__failure_message
+msgid "Failure Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_data
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "File"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_journal.py:0
+msgid "File Import (CSV/XLSX)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_info
+msgid "File Info"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_kind
+msgid "File Kind"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__file_kind
+msgid "File type"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__finished_at
+msgid "Finished"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Global"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Guessed from column titles"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Hard lock"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__has_balance
+msgid "Has Balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__header_row
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__header_row
+msgid "Header row"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__high
+msgid "High"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "High confidence"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Hold Alt anywhere in Odoo to see the letters of every button."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "How to book the difference"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_move_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_reconcile_model__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_company__id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__import
+msgid "Import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Import %(count)s transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Import 1 transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import
+msgid "Import Bank Statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import_column
+msgid "Import Bank Statement: Column"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_statement_import_line
+msgid "Import Bank Statement: Preview Row"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__import_label
+msgid "Import Label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_import_mapping_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_mappings
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "Import Mappings"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_import
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Import Statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "Import a CSV or Excel statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_line_action
+msgid "Import a statement or add transactions in Bank Reconciliation."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__field_name
+msgid "Import as"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_statement_import_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Import bank statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_import_mapping_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "Import mapping"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_list
+msgid "Import mappings"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_action
+msgid "Import your first bank statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Incoming"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__incomplete
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Incomplete"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__instructions
+msgid "Instructions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__invalid
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Invalid"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Invalid statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__invert_sign
+msgid "Invert Sign"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__invert_sign
+msgid "Invert sign"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Invoice number found in label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__is_balanced
+msgid "Is Balanced"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__is_single_account
+msgid "Is Single Account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__move_line_ids
+msgid "Items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"Items on different accounts cannot be reconciled directly. Use Transfer."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"Items on different accounts cannot be written off together. Use Transfer."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid ""
+"Items with this reference or amount · type a number, amount or partner to "
+"search every open item"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_journal
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__journal_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__journal_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_search
+msgid "Journal"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__currency_id
+msgid "Journal Currency"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__journal_ids
+msgid "Journals"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Keep open"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Keep this date format"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__kind
+msgid "Kind"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__payment_ref
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__label
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__label
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__last_st_line_id
+msgid "Last St Line"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__write_uid
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__write_date
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__last_used_at
+msgid "Last used"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_journal__ledgerline_automatch_error_count
+msgid "Ledgerline Automatch Error Count"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.module.module,shortdesc:base.module_ledgerline_reconcile
+msgid "Ledgerline Bank Reconciliation"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_import_key
+msgid "Ledgerline Import Key"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Ledgerline — Bank Reconciliation"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_cleanup_ir_actions_server
+msgid "Ledgerline: clean up auto-match runs"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_ir_actions_server
+msgid "Ledgerline: nightly bank auto-match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ir_cron_ledgerline_automatch_runner_ir_actions_server
+msgid "Ledgerline: run queued auto-match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Load another file"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Load more"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Loading more…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Loading transactions…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Lock Dates"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__lock_warning
+msgid "Lock Warning"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "M"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%m/%d/%y
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%m/%d/%y
+msgid "MM/DD/YYYY"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__manual
+msgid "Manual"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__map
+msgid "Map & check"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_import_mapping.py:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Map a column to %(field)s to continue."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Mapping"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_info
+msgid "Mapping Info"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__mapping_name
+msgid "Mapping Name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Mapping not applied"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_import_mapping_action
+msgid ""
+"Mappings are saved when you import a statement, so the next file from the "
+"same bank imports in one click."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Mark / clear To review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+msgid "Mark To Review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Mark To review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Match open items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__medium
+msgid "Medium"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Medium confidence"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__message
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__message
+msgid "Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Model: %s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_in
+msgid "Money in"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Money in (credit column)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Money in / out"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__amount_out
+msgid "Money out"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Money out (debit column)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "More actions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Move"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid ""
+"Moves the balances to the target account with one entry, then reconciles."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "N"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__name
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "New transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_error_action
+msgid "No auto-match errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_run_action
+msgid "No auto-match runs yet"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No bank journal yet."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_line_action
+msgid "No bank transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+msgid "No open items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "No reconciliation model to apply by hand."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_import_mapping_action
+msgid "No saved mappings"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "No statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__confidence__none
+msgid "No suggestion"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__confidence
+msgid ""
+"No suggestion: nothing found, kept so that opening the transaction needs no "
+"search."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Not this one"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Not this one (drop the suggestion)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Nothing is left to reconcile on this transaction."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Nothing left to reconcile in"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Nothing to import."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Number"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_line_count
+msgid "Number of transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Number, amount, label…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__number_example
+msgid "Numbers"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"Old Excel files (.xls) are not supported. Save the file as .xlsx or CSV."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/res_config_settings.py:0
+msgid "Only administrators can change the time of the nightly auto-match."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Only posted journal items can be reconciled."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Only posted transactions can be reconciled."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open amount"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Open amount (currency)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Open balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__kind__items
+msgid "Open items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open journal entry"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Open statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Open transactions with errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Other accounts"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Other info"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Outgoing"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Overdue"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "P"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__partial
+msgid "Partial"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__partial
+msgid "Partially matched"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__partner_name
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__partner_warning
+msgid "Partner Warning"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from a reconciliation model"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from bank account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Partner found from name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Partner name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Partner:"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Payable"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Payment reference found in label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__period_label
+msgid "Period Label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__|
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__|
+msgid "Pipe (|)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Post to account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Pre-selected below"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_account_reconcile_model
+msgid ""
+"Preset to create journal entries during a invoices and payments matching"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__line_ids
+msgid "Preview"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Preview — first 20 rows"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Previous / next transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__primary_label
+msgid "Primary Label"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__processed_count
+msgid "Processed"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__move_line_ids
+msgid "Proposed items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__partner_id
+msgid "Proposed partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Purchases"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Quick filters"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "R"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__ok
+msgid "Ready"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_ok
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Ready to import"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__reason_codes
+msgid "Reason Codes"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Receivable"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Receivable / Payable"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.server,name:ledgerline_reconcile.ledgerline_action_reconcile_items
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Reconcile"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Reconcile %s items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_move_line_reconcile_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reconciliation
+msgid "Reconcile Items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model,name:ledgerline_reconcile.model_ledgerline_reconcile_wizard
+msgid "Reconcile Journal Items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Reconcile and write off"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Reconcile and write off %s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Reconcile items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Reconcile partially"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__reconciled_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__reconciled
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Reconciled"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciled — %(label)s with %(documents)s."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciled — %(label)s."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Reconciled. Next: %(date)s, %(amount)s, %(label)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Reconciled. Nothing left to reconcile."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid ""
+"Reconciles what matches and leaves the remaining amount open on the larger "
+"item."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_reco_models
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.res_config_settings_view_form
+msgid "Reconciliation Models"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__instructions
+msgid "Reconciliation instructions pre-selected in the workspace."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__reco_model_id
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_match_suggestion__kind__model
+msgid "Reconciliation model"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Reconciliation model matches"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_match_state
+msgid "Reconciliation status"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Reference"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remember bank account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remove line"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Remove tax"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__resolved
+msgid "Resolved"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_run__last_st_line_id
+msgid "Resume point when the run stopped at its time limit."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__row_number
+msgid "Row"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__header_row
+msgid "Row number of the column titles (1 = first row)."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_total
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Rows read"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__skip_rows
+msgid "Rows to ignore after the column titles."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__skip_rows
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__skip_rows
+msgid "Rows to skip"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__run_id
+msgid "Run"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Run auto-match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+msgid "Run auto-match now"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__state__running
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "Running"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Running balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "Running balance breaks at row %(row)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Sales"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same amount"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same amount and partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Same partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__sample
+msgid "Sample values"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__save_mapping
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Save as template for this journal"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_automatch_run__trigger__cron
+msgid "Scheduled"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Search all partners"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_search_reconcile
+msgid "Search open items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Search statements"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Search transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Searching…"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Select / unselect the open item"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Select a transaction."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select at least two items to reconcile."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select items of a single company."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Select open items or choose an account before validating."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Select open items or choose an account."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Select the items to reconcile."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected ("
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Selected items belong to different partners."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Selected transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__;
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__;
+msgid "Semicolon (;)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Set %s as partner"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Set a partner on the transaction to keep the difference open."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__sheet_name
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__sheet_name
+msgid "Sheet"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__sheet_names
+msgid "Sheet Names"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__show_issues_only
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Show only rows with issues"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Show reconciled"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__amount_mode__signed
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__amount_mode__signed
+msgid "Single amount column"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Single-key shortcuts (N, M, P, A, R, U, /, ?)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Size"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__skip_invalid
+msgid "Skip invalid rows"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import_line__status__skipped
+msgid "Skipped"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__rows_skipped
+msgid "Skipped (zero amount)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid "Some selected items are already reconciled."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_move_line.py:0
+msgid ""
+"Some selected items are on an account that does not allow reconciliation."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"Someone else is reconciling this transaction right now. Try again in a "
+"moment."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Sorted by best match"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Space"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__st_line_fingerprint
+msgid "St Line Fingerprint"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__started_at
+msgid "Started"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__user_id
+msgid "Started by"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Starting balance"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__state
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__state
+msgid "State"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__statement_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "Statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_bank_statement_action
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_statements
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_list
+msgid "Statements"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_status
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__status
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__status
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Status"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__suggested_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__suggested
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "Suggested"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Suggested · High"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Suggested · Medium"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement_line__ledgerline_suggestion_ids
+msgid "Suggestions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__delimiter__
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__delimiter__
+msgid "Tab"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__transfer_account_id
+msgid "Target account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Tax"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Tax return"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__tax_ids
+msgid "Taxes"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_map
+msgid "Template name"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The columns of this mapping are not in the file. Map the columns below."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid ""
+"The counterpart entries created by the reconciliation are removed. Continue?"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"The difference is larger than the last selected item. Unselect some items or"
+" choose another option."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The ending balance in the file (%(a)s) differs from starting balance + "
+"transactions (%(b)s). You can import, but the statement will be marked "
+"invalid."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file could not be read. Upload a CSV or Excel (XLSX) file."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file could not be read: %(error)s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid "The file is empty."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"The file is in %(cur_file)s but the journal uses %(cur_journal)s. Add an "
+"\"Amount in currency\" column or import into a %(cur_file)s journal."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "The journal entry of this transaction could not be updated."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid ""
+"The model could not extract an amount from the label. Enter the amount."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "The selected items already balance: nothing to write off."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "The target account does not allow reconciliation."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_automatch_error__resolved
+msgid "The transaction has been reconciled since."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid ""
+"This date is on or before the %(lock)s lock date (%(lock_date)s). Choose a "
+"later date."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"This file has more than 100,000 rows. Split it by date range and import each"
+" part."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_statement_import.py:0
+msgid ""
+"This file is larger than 10 MB. Split it by date range and import each part."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "This list"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"This transaction belongs to a secured (hashed) journal entry and cannot be "
+"changed."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid ""
+"This transaction is dated %(date)s, on or before the %(lock)s lock date "
+"(%(lock_date)s). Ask an accounting administrator for a lock exception."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "This transaction is not reconciled."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "This transaction was reconciled by %(user)s at %(time)s."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_import_mapping__thousands_separator
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__thousands_separator
+msgid "Thousands separator"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+msgid "Time"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_hour
+msgid ""
+"Time of the nightly auto-match run (same for every company of the database)."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_account_bank_statement__ledgerline_to_reconcile_count
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__to_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_search
+msgid "To reconcile"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement_line__ledgerline_match_state__to_review
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_search
+msgid "To review"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Total"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_error__st_line_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_match_suggestion__st_line_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_error_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_form
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Transaction"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_match_suggestion__amount_difference
+msgid "Transaction amount minus the proposed items, in transaction currency."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/parsers/sniff.py:0
+msgid "Transaction type"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.actions.act_window,name:ledgerline_reconcile.ledgerline_bank_statement_line_action
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__total_count
+#: model:ir.ui.menu,name:ledgerline_reconcile.ledgerline_reconcile_menu_transactions
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "Transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__st_line_ids_scope
+msgid "Transactions in scope"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_account_journal__ledgerline_automatch
+msgid ""
+"Transactions of this journal are matched automatically every night and after"
+" each import."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_company__ledgerline_automatch_batch_size
+#: model:ir.model.fields,help:ledgerline_reconcile.field_res_config_settings__ledgerline_automatch_batch_size
+msgid "Transactions processed per database transaction during auto-match."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_automatch_error_action
+msgid ""
+"Transactions that auto-match could not process are listed here with the "
+"reason."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/services/reconcile_service.py:0
+msgid "Transactions to review are not reconciled automatically."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "Transactions with errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_reconcile_wizard_view_form
+msgid "Transfer and reconcile"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__transfer
+msgid "Transfer to another account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_automatch_run__trigger
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "Trigger"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "U"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__utf-8
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__utf-8
+msgid "UTF-8"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__utf-8-sig
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__utf-8-sig
+msgid "UTF-8 with BOM"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "Undo"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "Undo reconciliation"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Undo the partial reconciliation before changing the partner."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/account_bank_statement_line.py:0
+msgid "Undo the reconciliation first."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_move_line_view_list_reconcile
+msgid "Unreconcile"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__state__upload
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_statement_import_view_form_upload
+msgid "Upload"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.actions.act_window,help:ledgerline_reconcile.ledgerline_bank_statement_action
+msgid ""
+"Upload a CSV or Excel file from your bank, or create a statement by hand."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_import_mapping__invert_sign
+#: model:ir.model.fields,help:ledgerline_reconcile.field_ledgerline_statement_import__invert_sign
+msgid "Use when the bank shows money out as positive amounts."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__account_bank_statement__ledgerline_status__valid
+msgid "Valid"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Validate"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/shortcuts_dialog.xml:0
+msgid "Validate from a field"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "View errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import__warning_message
+msgid "Warning Message"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__cp1252
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__cp1252
+msgid "Windows-1252"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__encoding__cp1258
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__encoding__cp1258
+msgid "Windows-1258"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_automatch_run_view_search
+msgid "With errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_column__wizard_id
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_statement_import_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "Write off"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_reconcile_wizard__mode__write_off
+msgid "Write off the difference"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+#: model:ir.model.fields,field_description:ledgerline_reconcile.field_ledgerline_reconcile_wizard__account_id
+msgid "Write-off account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Write-off: difference of %s"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/wizard/ledgerline_reconcile_wizard.py:0
+msgid "Writing off to a receivable or payable account leaves an open item."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_import_mapping__date_format__%y-%m-%d
+#: model:ir.model.fields.selection,name:ledgerline_reconcile.selection__ledgerline_statement_import__date_format__%y-%m-%d
+msgid "YYYY-MM-DD"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.js:0
+msgid "You can view the transactions but not reconcile them."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "all"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.account_journal_dashboard_kanban_view
+msgid "auto-match errors"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_line_view_form
+msgid "e.g. Transfer from customer"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_bank_statement_view_form
+msgid "e.g. VCB 11/01 – 11/15"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#: model_terms:ir.ui.view,arch_db:ledgerline_reconcile.ledgerline_import_mapping_view_form
+msgid "e.g. VCB statement (XLSX)"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "for the partner you choose"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "for this partner ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "match ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "matches"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "move ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "on the partner's account"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "open"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "open items"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "post ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "reconciled"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "search ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to reconcile"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to reconcile ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "to review ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "validate ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "will be booked in"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "· due"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— book the extra"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— how should it be booked?"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "— leave"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "← Transactions"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "★ Suggested match ·"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✓ Balanced"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✓ Reconciled"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✕ Differs by"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-javascript
+#: code:addons/ledgerline_reconcile/static/src/bank_workspace/workspace.xml:0
+msgid "✕ Starting balance differs from the previous statement"
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "You can only start an auto-match run for yourself."
+msgstr ""
+
+#. module: ledgerline_reconcile
+#. odoo-python
+#: code:addons/ledgerline_reconcile/models/ledgerline_automatch_run.py:0
+msgid "The user and the trigger of an auto-match run cannot be changed."
+msgstr ""

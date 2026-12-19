@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Bank reconciliation demo: one statement with transactions that have a
+        known answer (matched invoice, open item with a suggestion, bank fee
+        handled by a model, small difference, unallocated transaction, a
+        transaction to review and one error), plus the saved column mappings.
+    -->
+
+    <record id="reconcile_model_bank_fee" model="account.reconcile.model">
+        <field name="name">Bank service fees</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="rule_type">reco_model</field>
+        <field name="match_label">contains</field>
+        <field name="match_label_param">SERVICE FEE</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'label': 'Bank service fees', 'account_id': ref('ledgerline_reports.acc_expense_bank'),
+                    'amount_type': 'percentage', 'amount_string': '100'}),
+        ]"/>
+    </record>
+    <record id="reconcile_model_interest" model="account.reconcile.model">
+        <field name="name">Interest received</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="rule_type">reco_model</field>
+        <field name="match_label">contains</field>
+        <field name="match_label_param">INTEREST CREDIT</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'label': 'Interest received', 'account_id': ref('ledgerline_reports.acc_other_income'),
+                    'amount_type': 'percentage', 'amount_string': '100'}),
+        ]"/>
+    </record>
+
+    <!-- Both models run during auto-match (the trigger is computed, set it after creation). -->
+    <function model="account.reconcile.model" name="write">
+        <value eval="[ref('reconcile_model_bank_fee'), ref('reconcile_model_interest')]"/>
+        <value eval="{'trigger': 'auto_reconcile'}"/>
+    </function>
+
+    <record id="import_mapping_bank_csv" model="ledgerline.import.mapping">
+        <field name="name">Bank export - CSV, signed amount</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_bank"/>
+        <field name="file_kind">csv</field>
+        <field name="encoding">utf-8</field>
+        <field name="delimiter">,</field>
+        <field name="date_format">%Y-%m-%d</field>
+        <field name="amount_mode">signed</field>
+        <field name="column_map" eval="{'date': 'Transaction Date', 'label': 'Description', 'amount': 'Amount', 'balance': 'Balance'}"/>
+    </record>
+    <record id="import_mapping_bank_debit_credit" model="ledgerline.import.mapping">
+        <field name="name">Bank export - CSV, debit and credit columns</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_bank"/>
+        <field name="file_kind">csv</field>
+        <field name="encoding">cp1252</field>
+        <field name="delimiter">;</field>
+        <field name="date_format">%d/%m/%Y</field>
+        <field name="amount_mode">debit_credit</field>
+        <field name="column_map" eval="{'date': 'Date', 'label': 'Narrative', 'debit': 'Money out', 'credit': 'Money in'}"/>
+    </record>
+    <record id="import_mapping_bank_xlsx" model="ledgerline.import.mapping">
+        <field name="name">Bank export - Excel</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_bank"/>
+        <field name="file_kind">xlsx</field>
+        <field name="amount_mode">signed</field>
+        <field name="column_map" eval="{'date': 'Posting Date', 'label': 'Details', 'amount': 'Amount', 'reference': 'Reference', 'partner_name': 'Counterparty'}"/>
+    </record>
+
+    <record id="bank_statement_demo" model="account.bank.statement"
+            context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <field name="name" eval="'Bank USD statement - ' + (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="balance_start">0.0</field>
+        <field name="balance_end_real">31240.0</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.inv_07').name,
+                    'partner_id': ref('ledgerline_reports.partner_blue_harbor'),
+                    'amount': 7400.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.inv_08').name,
+                    'partner_id': ref('ledgerline_reports.partner_pinewood_retail'),
+                    'amount': 6300.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'Wire transfer from Summit Facilities',
+                    'partner_id': ref('ledgerline_reports.partner_summit'),
+                    'amount': 2970.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'RENT-006 October office rent',
+                    'partner_id': ref('ledgerline_reports.partner_city_rentals'),
+                    'amount': -3100.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'MONTHLY ACCOUNT SERVICE FEE',
+                    'amount': -35.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'INTEREST CREDIT QUARTERLY',
+                    'amount': 125.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'CARD PURCHASE 4821',
+                    'amount': -450.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': 'UNRECOGNISED DEBIT',
+                    'amount': -120.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.inv_09').name,
+                    'partner_id': ref('ledgerline_reports.partner_orchid'),
+                    'amount': 11200.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.inv_11').name,
+                    'partner_id': ref('ledgerline_reports.partner_northwind'),
+                    'amount': 10500.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.inv_12').name,
+                    'partner_id': ref('ledgerline_reports.partner_blue_harbor'),
+                    'amount': 4200.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.bill_consulting').name,
+                    'partner_id': ref('ledgerline_reports.partner_meridian'),
+                    'amount': -6500.0}),
+            (0, 0, {'journal_id': ref('ledgerline_reports.journal_bank'),
+                    'date': (DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d'),
+                    'payment_ref': obj().env.ref('ledgerline_reports.bill_supplies').name,
+                    'partner_id': ref('ledgerline_reports.partner_harbor_supply'),
+                    'amount': -1250.0}),
+        ]"/>
+    </record>
+
+    <!-- Pre-compute three suggestions, so the workspace tabs are populated on first open. -->
+    <function model="account.bank.statement.line" name="ledgerline_get_detail"
+              eval="[obj().env['account.bank.statement.line'].search([('payment_ref', '=', obj().env.ref('ledgerline_reports.inv_08').name)]).ids]"/>
+    <function model="account.bank.statement.line" name="ledgerline_get_detail"
+              eval="[obj().env['account.bank.statement.line'].search([('payment_ref', '=', 'Wire transfer from Summit Facilities')]).ids]"/>
+    <function model="account.bank.statement.line" name="ledgerline_get_detail"
+              eval="[obj().env['account.bank.statement.line'].search([('payment_ref', '=', 'MONTHLY ACCOUNT SERVICE FEE')]).ids]"/>
+
+    <!-- Reconcile the July invoice against the first bank line, to show a done transaction. -->
+    <function model="account.bank.statement.line" name="ledgerline_validate"
+              context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <value model="account.bank.statement.line" eval="obj().env['account.bank.statement.line'].search([('payment_ref', '=', obj().env.ref('ledgerline_reports.inv_07').name)]).ids"/>
+        <value model="account.bank.statement.line" eval="[{'type': 'aml', 'aml_id': obj().env.ref('ledgerline_reports.inv_07').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable').id}]"/>
+    </function>
+
+    <!-- One transaction is flagged To review (excluded from auto-match). -->
+    <function model="account.bank.statement.line" name="ledgerline_toggle_review"
+              context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <value model="account.bank.statement.line" eval="obj().env['account.bank.statement.line'].search([('payment_ref', '=', 'UNRECOGNISED DEBIT')]).ids"/>
+    </function>
+
+    <record id="automatch_run_demo" model="ledgerline.automatch.run">
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="trigger">import</field>
+        <field name="state">done</field>
+        <field name="journal_ids" eval="[Command.link(ref('ledgerline_reports.journal_bank'))]"/>
+        <field name="started_at" eval="(DateTime.today() - relativedelta(days=4, minutes=-2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="finished_at" eval="(DateTime.today() - relativedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="total_count">13</field>
+        <field name="processed_count">13</field>
+        <field name="reconciled_count">1</field>
+        <field name="suggested_count">2</field>
+        <field name="error_count">1</field>
+    </record>
+    <record id="automatch_error_demo" model="ledgerline.automatch.error">
+        <field name="run_id" ref="automatch_run_demo"/>
+        <field name="st_line_id" model="account.bank.statement.line" search="[('payment_ref', '=', 'CARD PURCHASE 4821')]"/>
+        <field name="message">The bank account is not linked to a partner. Set the partner on the transaction.</field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tax_compliance"
+              name="Tax Compliance"
+              parent="l10n_vn_tt99_core.menu_tt99_root"
+              sequence="70"/>
+    <menuitem id="menu_vat_declarations"
+              name="VAT Declarations"
+              parent="menu_tax_compliance"
+              action="action_vat_declaration"/>
+    <menuitem id="menu_license_fees"
+              name="License Fees"
+              parent="menu_tax_compliance"
+              action="action_license_fee"/>
+</odoo>

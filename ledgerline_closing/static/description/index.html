@@ -1,0 +1,120 @@
+<!-- Ledgerline Lock Dates - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Lock Dates</h1>
+      <p class="lead" style="font-size:20px;">Close a period with one screen, and see what
+      still blocks it before you press the button.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_lock_dates.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Lock dates screen"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>Locking a period is a one-line change that can stop half of the team. The dates live in
+      the company settings, the checks live somewhere else, and nobody remembers who moved a
+      date last or why.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Ledgerline brings the five lock dates onto one screen with the checks attached. You see
+      what would block the lock while you type the date, and the reason is written next to the
+      disabled button.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>Everything on one screen</h3>
+      <ul>
+        <li>The five lock dates: Sales, Purchases, Tax return, Global and Hard lock.</li>
+        <li>Who changed each date last, and when.</li>
+        <li>Pre-lock checks run on the dates you type: draft entries, unreconciled bank
+        transactions, entries to review.</li>
+        <li>Each check opens the matching list, so you can fix the cause and come back.</li>
+        <li>The save button stays disabled, with the reason, while something would block the
+        lock.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/01_lock_dates.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Lock dates with pre-lock checks"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Hard lock, and moving a date back</h3>
+      <ul>
+        <li>The hard lock asks you to type the date again to confirm, and it can never be
+        moved back.</li>
+        <li>Moving a lock date back proposes a temporary exception first.</li>
+        <li>A permanent change needs a reason, and the reason is kept in the history of the
+        company.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Lock exceptions with a reason</h3>
+      <ul>
+        <li>For one user, for yourself, or for everyone.</li>
+        <li>For one hour, one day, one week, until a date, or with no end date.</li>
+        <li>The user is notified when the exception applies to them.</li>
+        <li><em>Lock Exceptions</em> lists the active, expired and revoked ones, with the
+        audit trail and a revoke button.</li>
+      </ul>
+      <img src="screenshots/02_lock_exceptions.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px; margin-top:12px;" alt="Lock exceptions list"/>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module; it requires the standard Odoo <em>Invoicing</em> app.</li>
+      <li>Open <em>Accounting &gt; Closing &gt; Lock Dates</em>.</li>
+      <li>Type the date; the checks run and the screen tells you what to fix.</li>
+      <li>When the checks are green, save. Use <em>Lock Exceptions</em> when someone needs to
+      post in a closed period.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>Access rights</h3>
+    <ul>
+      <li>Accounting administrators change lock dates and manage exceptions.</li>
+      <li>Read-only accountants see the screen and the checks, but cannot change a date.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>Ledgerline uses the lock dates and the lock exceptions that Odoo already provides; it
+      does not introduce a second locking rule. The records it creates are standard Odoo
+      records.</li>
+      <li>Reopening a period does not undo the entries that were posted in it; it only lets
+      new entries be created again.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes, it is built on the lock dates of Odoo
+    Community.</p>
+    <p><b>Who can create an exception?</b><br/>Accounting administrators. The exception applies
+    to one user, to yourself or to everyone, and the user is notified.</p>
+    <p><b>Is the audit trail kept?</b><br/>Yes, the reason of a permanent change and the
+    revocation of an exception are kept and listed.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

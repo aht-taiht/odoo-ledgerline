@@ -1,0 +1,231 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tax_compliance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 02:26+0000\n"
+"PO-Revision-Date: 2026-12-16 02:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__amount
+msgid "Amount (VND)"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model,name:l10n_vn_tax_compliance.model_l10n_vn_tax_compliance_license_fee
+msgid "Annual Business License Fee"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__company_id
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__company_id
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__create_uid
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__create_uid
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__create_date
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__create_date
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__declaration_id
+msgid "Declaration"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__name
+msgid "Declaration number"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields.selection,name:l10n_vn_tax_compliance.selection__l10n_vn_tax_compliance_license_fee__state__draft
+#: model:ir.model.fields.selection,name:l10n_vn_tax_compliance.selection__l10n_vn_tax_compliance_vat_declaration__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__due_date
+msgid "Due date"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields.selection,name:l10n_vn_tax_compliance.selection__l10n_vn_tax_compliance_vat_declaration__state__exported
+msgid "Exported"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__name
+msgid "Fee name"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__xml_file
+msgid "GDT XML file"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__id
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__id
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__write_uid
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__write_uid
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__write_date
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__write_date
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.actions.act_window,name:l10n_vn_tax_compliance.action_license_fee
+#: model:ir.ui.menu,name:l10n_vn_tax_compliance.menu_license_fees
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tax_compliance.view_license_fee_tree
+msgid "License Fees"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tax_compliance.view_vat_declaration_form
+msgid "Lines"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tax_compliance.view_license_fee_form
+msgid "Mark as Paid"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields.selection,name:l10n_vn_tax_compliance.selection__l10n_vn_tax_compliance_license_fee__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__product_name
+msgid "Product or service"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__state
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.ui.menu,name:l10n_vn_tax_compliance.menu_tax_compliance
+msgid "Tax Compliance"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__period
+msgid "Tax period"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#. odoo-python
+#: code:addons/l10n_vn_tax_compliance/models/license_fee.py:0
+msgid "The business license fee was abolished from %(year)s."
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#. odoo-python
+#: code:addons/l10n_vn_tax_compliance/models/vat_declaration.py:0
+msgid "The eTax XML export of the VAT declaration is not supported yet."
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__total_amount
+msgid "Total amount"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__unit_price
+msgid "Unit price"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model,name:l10n_vn_tax_compliance.model_l10n_vn_tax_compliance_vat_declaration_line
+msgid "VAT Declaration Line"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model,name:l10n_vn_tax_compliance.model_l10n_vn_tax_compliance_vat_declaration
+msgid "VAT Declaration with GDT XML Export"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.actions.act_window,name:l10n_vn_tax_compliance.action_vat_declaration
+#: model:ir.ui.menu,name:l10n_vn_tax_compliance.menu_vat_declarations
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tax_compliance.view_vat_declaration_tree
+msgid "VAT Declarations"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__vat_amount
+msgid "VAT amount"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.module.module,summary:base.module_l10n_vn_tax_compliance
+msgid ""
+"VAT declaration lines for the tax authority and the business license fee "
+"register (Circular 99/2025/TT-BTC)"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration_line__vat_rate
+msgid "VAT rate"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tax_compliance
+msgid "Vietnam - Tax Compliance (Ledgerline)"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_vat_declaration__xml_filename
+msgid "XML file name"
+msgstr ""
+
+#. module: l10n_vn_tax_compliance
+#: model:ir.model.fields,field_description:l10n_vn_tax_compliance.field_l10n_vn_tax_compliance_license_fee__year
+msgid "Year"
+msgstr ""

@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Vietnamese demo company "Saigon Home Goods" (VND, chart l10n_vn):
+        capital, purchases, sales with 10% VAT, cost of goods sold, salaries,
+        rent, interest, a fixed asset purchase, receipts and payments, plus a
+        maintenance invoice whose revenue is deferred manually so the
+        "Generate entries" button of Ledgerline Deferrals can be demonstrated.
+    -->
+
+    <record id="partner_saigon" model="res.partner">
+        <field name="name">Saigon Home Goods</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="company_saigon" model="res.company">
+        <field name="name">Saigon Home Goods</field>
+        <field name="partner_id" ref="partner_saigon"/>
+        <field name="currency_id" ref="base.VND"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="fiscalyear_last_month">12</field>
+        <field name="fiscalyear_last_day">31</field>
+    </record>
+
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]"/>
+        <value>vn</value>
+        <value model="res.company" eval="obj().env.ref('l10n_vn_tt99_statements.company_saigon')"/>
+        <value name="install_demo" eval="False"/>
+    </function>
+
+    <record id="vn_journal_misc" model="account.journal"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="name">Miscellaneous Operations</field>
+        <field name="code">MSCV</field>
+        <field name="type">general</field>
+        <field name="company_id" ref="company_saigon"/>
+    </record>
+    <record id="vn_journal_sale" model="account.journal"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="name">Sales</field>
+        <field name="code">SLV</field>
+        <field name="type">sale</field>
+        <field name="company_id" ref="company_saigon"/>
+    </record>
+    <record id="vn_journal_purchase" model="account.journal"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="name">Purchases</field>
+        <field name="code">PUV</field>
+        <field name="type">purchase</field>
+        <field name="company_id" ref="company_saigon"/>
+    </record>
+    <function model="res.users" name="write">
+        <value eval="[ref('base.user_admin'), ref('base.user_demo')]"/>
+        <value eval="{'company_ids': [Command.link(ref('company_saigon'))]}"/>
+    </function>
+
+    <!-- Vietnamese users of the demo. -->
+    <record id="partner_mekong" model="res.partner">
+        <field name="name">Mekong Textiles</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="partner_hanoi_retail" model="res.partner">
+        <field name="name">Hanoi Retail Group</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="partner_danang" model="res.partner">
+        <field name="name">Da Nang Seafood</field>
+        <field name="customer_rank">1</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="partner_saigon_packaging" model="res.partner">
+        <field name="name">Saigon Packaging</field>
+        <field name="supplier_rank">1</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+
+    <!-- Borrowing costs (B02-DN code 24): the tag marks the accounts of the borrowing costs.
+         Without it the income statement shows 0 and the indirect cash flow counts the interest
+         twice (once in the profit before tax, once in "borrowing costs paid"), so the two methods
+         of B03-DN would not agree (AC-36.2). -->
+    <record id="vn_tag_borrowing_costs" model="account.account.tag">
+        <field name="name">Borrowing costs</field>
+        <field name="applicability">accounts</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <function model="account.account" name="write" eval="[
+        (obj().env['account.account'].with_company(ref('company_saigon')).search(
+            [('code', '=', '635'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).ids),
+        {'tag_ids': [(4, ref('vn_tag_borrowing_costs'))]},
+    ]"/>
+
+    <!-- Company defaults: signature block and a VCB bank journal name. -->
+    <function model="res.company" name="write">
+        <value eval="[ref('company_saigon')]"/>
+        <value eval="{'ledgerline_vn_preparer': 'Accounting Team',
+                      'ledgerline_vn_chief_accountant': 'Chief Accountant',
+                      'ledgerline_vn_director': 'General Director',
+                      'ledgerline_vn_borrowing_tag_id': ref('vn_tag_borrowing_costs')}"/>
+    </function>
+    <function model="account.journal" name="write">
+        <value model="account.journal" eval="obj().env['account.journal'].search([('type', '=', 'bank'), ('company_id', '=', ref('company_saigon'))], limit=1).ids"/>
+        <value eval="{'name': 'VCB Bank'}"/>
+    </function>
+
+    <!-- Deferral settings, only when Ledgerline Deferrals is installed. -->
+    <function model="res.company" name="write">
+        <value eval="[ref('company_saigon')]"/>
+        <value model="res.company" eval="{
+            key: value for key, value in {
+                'ledgerline_deferral_expense_journal_id':
+                    obj().env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', ref('company_saigon'))], limit=1).id,
+                'ledgerline_deferral_revenue_journal_id':
+                    obj().env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', ref('company_saigon'))], limit=1).id,
+                'ledgerline_deferral_expense_account_id':
+                    obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '2421'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                'ledgerline_deferral_revenue_account_id':
+                    obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '33871'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                'ledgerline_deferral_expense_mode': 'on_validation',
+                'ledgerline_deferral_expense_method': 'month',
+                'ledgerline_deferral_expense_periodicity': 'month',
+                'ledgerline_deferral_revenue_mode': 'manual',
+                'ledgerline_deferral_revenue_method': 'month',
+                'ledgerline_deferral_revenue_periodicity': 'month',
+                'ledgerline_deferral_future_posting': 'at_date',
+            }.items() if key in obj().env['res.company']._fields
+        }"/>
+    </function>
+
+    <!-- Capital contribution. -->
+    <record id="vn_move_capital" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=11, day=2)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Capital contribution</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Capital contribution',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 1000000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Capital contribution',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '41111'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 1000000000.0}),
+        ]"/>
+    </record>
+    <function model="account.move" name="action_post" eval="[[ref('vn_move_capital')]]"/>
+
+    <!-- Goods bought on credit, with deductible VAT. -->
+    <record id="vn_bill_purchase" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_purchase')"/>
+        <field name="partner_id" ref="partner_saigon_packaging"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=9, day=5)).strftime('%Y-%m-%d')"/>
+        <field name="ref">SP-2026-0311</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Packaging materials',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '156'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'quantity': 1, 'price_unit': 300000000.0,
+                    'tax_ids': [(6, 0, [obj().env['account.tax'].with_company(ref('company_saigon')).search([('company_id', '=', ref('company_saigon')), ('type_tax_use', '=', 'purchase'), ('amount_type', '=', 'percent'), ('amount', '=', 10), ('description', 'ilike', 'Deductible VAT 10%')], limit=1).id])]}),
+        ]"/>
+    </record>
+
+    <!-- Sales with output VAT. -->
+    <record id="vn_inv_sale" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_sale')"/>
+        <field name="partner_id" ref="partner_mekong"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=8, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Home textile order',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '511'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'quantity': 1, 'price_unit': 400000000.0,
+                    'tax_ids': [(6, 0, [obj().env['account.tax'].with_company(ref('company_saigon')).search([('company_id', '=', ref('company_saigon')), ('type_tax_use', '=', 'sale'), ('amount_type', '=', 'percent'), ('amount', '=', 10), ('description', 'ilike', 'VAT Payable 10%')], limit=1).id])]}),
+        ]"/>
+    </record>
+    <record id="vn_inv_sale_2" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_sale')"/>
+        <field name="partner_id" ref="partner_danang"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=2, day=20)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Retail display order',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '511'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'quantity': 1, 'price_unit': 150000000.0,
+                    'tax_ids': [(6, 0, [obj().env['account.tax'].with_company(ref('company_saigon')).search([('company_id', '=', ref('company_saigon')), ('type_tax_use', '=', 'sale'), ('amount_type', '=', 'percent'), ('amount', '=', 10), ('description', 'ilike', 'VAT Payable 10%')], limit=1).id])]}),
+        ]"/>
+    </record>
+
+    <!-- Maintenance contract: revenue deferred manually (Generate entries). -->
+    <record id="vn_inv_maintenance" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_sale')"/>
+        <field name="partner_id" ref="partner_hanoi_retail"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-01')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" model="account.move.line" eval="[
+            (0, 0, dict({'name': 'Annual maintenance service',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '511'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'quantity': 1, 'price_unit': 120000000.0,
+                    'tax_ids': [(6, 0, [obj().env['account.tax'].with_company(ref('company_saigon')).search([('company_id', '=', ref('company_saigon')), ('type_tax_use', '=', 'sale'), ('amount_type', '=', 'percent'), ('amount', '=', 10), ('description', 'ilike', 'VAT Payable 10%')], limit=1).id])]},
+                **({'ledgerline_deferral_start_date': (DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-01'),
+                    'ledgerline_deferral_end_date': (DateTime.today() + relativedelta(months=10, day=31)).strftime('%Y-%m-%d')}
+                   if 'ledgerline_deferral_start_date' in obj().env['account.move.line']._fields else {}))),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post" eval="[
+        [ref('vn_bill_purchase'), ref('vn_inv_sale'), ref('vn_inv_sale_2'), ref('vn_inv_maintenance')]
+    ]"/>
+
+    <!-- Cost of goods sold, salaries, rent, interest and a fixed asset. -->
+    <record id="vn_move_cogs" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=8, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Cost of goods sold</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Cost of goods sold',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '632'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 250000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Cost of goods sold',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '156'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 250000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_move_salary" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=7, day=28)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Monthly payroll</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Payroll',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '6421'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 60000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payroll',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '334'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 60000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_move_rent" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=6, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Factory rent</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Factory rent',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '6427'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 24000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Factory rent',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 24000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_move_interest" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=5, day=15)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Bank interest</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Bank interest',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '635'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 5000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Bank interest',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 5000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_move_fixed_asset" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=4, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Sewing machines</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Sewing machines',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '211'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 120000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Sewing machines',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 120000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_move_other_income" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=3, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Sale of scrap</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Sale of scrap',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 10000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Sale of scrap',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '711'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 10000000.0}),
+        ]"/>
+    </record>
+    <function model="account.move" name="action_post" eval="[
+        [ref('vn_move_cogs'), ref('vn_move_salary'), ref('vn_move_rent'), ref('vn_move_interest'),
+         ref('vn_move_fixed_asset'), ref('vn_move_other_income')]
+    ]"/>
+
+    <!-- Receipts from the customer and payment of the supplier. -->
+    <record id="vn_receipt_mekong_1" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=7, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Receipt from Mekong Textiles</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Customer receipt',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_mekong'), 'debit': 220000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Customer receipt',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '1311'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_mekong'), 'debit': 0.0, 'credit': 220000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_receipt_mekong_2" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=5, day=1)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Second receipt from Mekong Textiles</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Customer receipt',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_mekong'), 'debit': 220000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Customer receipt',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '1311'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_mekong'), 'debit': 0.0, 'credit': 220000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_payment_supplier" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=6, day=10)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payment to Saigon Packaging</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Supplier payment',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '3311'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_saigon_packaging'), 'debit': 180000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Supplier payment',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'partner_id': ref('partner_saigon_packaging'), 'debit': 0.0, 'credit': 180000000.0}),
+        ]"/>
+    </record>
+    <record id="vn_payment_salary" model="account.move"
+            context="{'allowed_company_ids': [ref('company_saigon')]}">
+        <field name="move_type">entry</field>
+        <field name="company_id" ref="company_saigon"/>
+        <field name="journal_id" eval="ref('vn_journal_misc')"/>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=6, day=15)).strftime('%Y-%m-%d')"/>
+        <field name="ref">Payroll payment</field>
+        <field name="line_ids" model="account.move.line" eval="[
+            (0, 0, {'name': 'Payroll payment',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '334'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 60000000.0, 'credit': 0.0}),
+            (0, 0, {'name': 'Payroll payment',
+                    'account_id': obj().env['account.account'].with_company(ref('company_saigon')).search([('code', '=', '112'), ('company_ids', 'in', [ref('company_saigon')])], limit=1).id,
+                    'debit': 0.0, 'credit': 60000000.0}),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post" eval="[
+        [ref('vn_receipt_mekong_1'), ref('vn_receipt_mekong_2'), ref('vn_payment_supplier'), ref('vn_payment_salary')]
+    ]"/>
+
+    <function model="account.move.line" name="reconcile" eval="[
+        (obj().env.ref('l10n_vn_tt99_statements.vn_inv_sale').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('l10n_vn_tt99_statements.vn_receipt_mekong_1').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')).ids
+    ]"/>
+    <function model="account.move.line" name="reconcile" eval="[
+        (obj().env.ref('l10n_vn_tt99_statements.vn_inv_sale').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable') | obj().env.ref('l10n_vn_tt99_statements.vn_receipt_mekong_2').line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')).ids
+    ]"/>
+    <function model="account.move.line" name="reconcile" eval="[
+        (obj().env.ref('l10n_vn_tt99_statements.vn_bill_purchase').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('l10n_vn_tt99_statements.vn_payment_supplier').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')).ids
+    ]"/>
+    <function model="account.move.line" name="reconcile" eval="[
+        (obj().env.ref('l10n_vn_tt99_statements.vn_move_salary').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable') | obj().env.ref('l10n_vn_tt99_statements.vn_payment_salary').line_ids.filtered(lambda l: l.account_id.account_type == 'liability_payable')).ids
+    ]"/>
+</odoo>

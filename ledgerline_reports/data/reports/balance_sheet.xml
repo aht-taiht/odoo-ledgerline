@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_balance_sheet" model="account.report">
+        <field name="name">Balance Sheet</field>
+        <field name="ledgerline_handler">ledgerline.handler.balance.sheet</field>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="column_ids">
+            <record id="report_balance_sheet_column_balance" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+    </record>
+
+        <record id="report_balance_sheet_line_ta" model="account.report.line">
+            <field name="name">Assets</field>
+            <field name="code">TA</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">10</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_ta_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">CA.balance + FA.balance + NCA.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_ca" model="account.report.line">
+            <field name="name">Current Assets</field>
+            <field name="code">CA</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">20</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ta"/>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_ca_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">BA.balance + REC.balance + CAS.balance + PRE.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_ba" model="account.report.line">
+            <field name="name">Bank and Cash Accounts</field>
+            <field name="code">BA</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">30</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ca"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_ba_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_cash')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_rec" model="account.report.line">
+            <field name="name">Receivables</field>
+            <field name="code">REC</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">40</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ca"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_rec_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_receivable')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_cas" model="account.report.line">
+            <field name="name">Current Assets</field>
+            <field name="code">CAS</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">50</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ca"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_cas_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_current')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_pre" model="account.report.line">
+            <field name="name">Prepayments</field>
+            <field name="code">PRE</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">60</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ca"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_pre_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_prepayments')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_fa" model="account.report.line">
+            <field name="name">Fixed Assets</field>
+            <field name="code">FA</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">70</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ta"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_fa_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_fixed')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_nca" model="account.report.line">
+            <field name="name">Non-current Assets</field>
+            <field name="code">NCA</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">80</field>
+            <field name="parent_id" ref="report_balance_sheet_line_ta"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_nca_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'asset_non_current')]</field>
+                    <field name="subformula">sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_tl" model="account.report.line">
+            <field name="name">Liabilities</field>
+            <field name="code">TL</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">90</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_tl_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">CL.balance + NL.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_cl" model="account.report.line">
+            <field name="name">Current Liabilities</field>
+            <field name="code">CL</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">100</field>
+            <field name="parent_id" ref="report_balance_sheet_line_tl"/>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_cl_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">PAY.balance + CC.balance + CLI.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_pay" model="account.report.line">
+            <field name="name">Payables</field>
+            <field name="code">PAY</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">110</field>
+            <field name="parent_id" ref="report_balance_sheet_line_cl"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_pay_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'liability_payable')]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_cc" model="account.report.line">
+            <field name="name">Credit Cards</field>
+            <field name="code">CC</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">120</field>
+            <field name="parent_id" ref="report_balance_sheet_line_cl"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_cc_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'liability_credit_card')]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_cli" model="account.report.line">
+            <field name="name">Current Liabilities</field>
+            <field name="code">CLI</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">130</field>
+            <field name="parent_id" ref="report_balance_sheet_line_cl"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_cli_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'liability_current')]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_nl" model="account.report.line">
+            <field name="name">Non-current Liabilities</field>
+            <field name="code">NL</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">140</field>
+            <field name="parent_id" ref="report_balance_sheet_line_tl"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_nl_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'liability_non_current')]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_eq" model="account.report.line">
+            <field name="name">Equity</field>
+            <field name="code">EQ</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">150</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_eq_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">UNAL.balance + RE.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_unal" model="account.report.line">
+            <field name="name">Unallocated Earnings</field>
+            <field name="code">UNAL</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">160</field>
+            <field name="parent_id" ref="report_balance_sheet_line_eq"/>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_unal_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">CYE.balance + PYE.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_cye" model="account.report.line">
+            <field name="name">Current Year Earnings</field>
+            <field name="code">CYE</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">170</field>
+            <field name="parent_id" ref="report_balance_sheet_line_unal"/>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_cye_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'])]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_fiscalyear</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_pye" model="account.report.line">
+            <field name="name">Previous Years Unallocated Earnings</field>
+            <field name="code">PYE</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">180</field>
+            <field name="parent_id" ref="report_balance_sheet_line_unal"/>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_pye_pl" model="account.report.expression">
+                    <field name="label">_pl</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_other', 'expense_depreciation', 'expense_direct_cost'])]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">to_beginning_of_fiscalyear</field>
+                </record>
+                <record id="report_balance_sheet_line_pye_unaffected" model="account.report.expression">
+                    <field name="label">_unaffected</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'equity_unaffected')]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+                <record id="report_balance_sheet_line_pye_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">PYE._pl + PYE._unaffected</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_re" model="account.report.line">
+            <field name="name">Retained Earnings</field>
+            <field name="code">RE</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">190</field>
+            <field name="parent_id" ref="report_balance_sheet_line_eq"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_re_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', 'in', ['equity', 'equity_retained'])]</field>
+                    <field name="subformula">-sum</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_balance_sheet_line_le" model="account.report.line">
+            <field name="name">Liabilities + Equity</field>
+            <field name="code">LE</field>
+            <field name="report_id" ref="report_balance_sheet"/>
+            <field name="sequence">200</field>
+            <field name="expression_ids">
+                <record id="report_balance_sheet_line_le_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">TL.balance + EQ.balance</field>
+                </record>
+            </field>
+        </record>
+</odoo>

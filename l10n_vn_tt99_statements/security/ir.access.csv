@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ledgerline_vn_cashflow_map_readonly,ledgerline.vn.cashflow.map readonly,ledgerline.vn.cashflow.map,account.group_account_readonly,r,
+access_ledgerline_vn_cashflow_map_manager,ledgerline.vn.cashflow.map manager,ledgerline.vn.cashflow.map,account.group_account_manager,crud,
+ledgerline_vn_cashflow_map_company_rule,Vietnam cash flow mapping: allowed companies,ledgerline.vn.cashflow.map,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+ledgerline_vn_cashflow_map_shared_rule,Vietnam cash flow mapping: shared rules for administrators,ledgerline.vn.cashflow.map,,cud,"[('company_id', '!=', False)] if not user.has_group('base.group_system') else []"

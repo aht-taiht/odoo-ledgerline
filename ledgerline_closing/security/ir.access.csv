@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_ledgerline_lock_date_wizard_readonly,lock date wizard readonly,ledgerline.lock.date.wizard,account.group_account_readonly,crud,
+access_ledgerline_lock_date_wizard_manager,lock date wizard manager,ledgerline.lock.date.wizard,account.group_account_manager,crud,
+access_ledgerline_lock_date_wizard_line_readonly,lock date wizard line readonly,ledgerline.lock.date.wizard.line,account.group_account_readonly,crud,
+access_ledgerline_lock_date_wizard_line_manager,lock date wizard line manager,ledgerline.lock.date.wizard.line,account.group_account_manager,crud,
+access_ledgerline_lock_check_readonly,lock check readonly,ledgerline.lock.check,account.group_account_readonly,crud,
+access_ledgerline_lock_check_manager,lock check manager,ledgerline.lock.check,account.group_account_manager,crud,
+access_ledgerline_lock_exception_wizard_manager,lock exception wizard manager,ledgerline.lock.exception.wizard,account.group_account_manager,crud,
+ledgerline_lock_date_wizard_own_rule,lock date wizard: own records,ledgerline.lock.date.wizard,,crud,"[('create_uid', '=', user.id)]"
+ledgerline_lock_date_wizard_line_own_rule,lock date wizard line: own records,ledgerline.lock.date.wizard.line,,crud,"[('create_uid', '=', user.id)]"
+ledgerline_lock_check_own_rule,lock check: own records,ledgerline.lock.check,,crud,"[('create_uid', '=', user.id)]"
+ledgerline_lock_exception_wizard_own_rule,lock exception wizard: own records,ledgerline.lock.exception.wizard,,crud,"[('create_uid', '=', user.id)]"

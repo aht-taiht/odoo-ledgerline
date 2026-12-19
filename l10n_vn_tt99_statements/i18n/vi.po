@@ -1,0 +1,1943 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * l10n_vn_tt99_statements
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 08:08+0000\n"
+"PO-Revision-Date: 2026-12-02 08:08+0000\n"
+"Last-Translator: \n"
+"Language: vi\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: l10n_vn_tt99_statements
+#: model:account.account.tag,name:l10n_vn_tt99_statements.vn_tag_borrowing_costs
+msgid "Borrowing costs"
+msgstr "Chi phí đi vay"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+#, python-format
+msgid "%(count)s accounts with a balance are not in any line of this report: %(accounts)s."
+msgstr "%(count)s tài khoản có số dư không nằm trong chỉ tiêu nào của báo cáo này: %(accounts)s."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_tax.py
+msgid "(Deduction method)"
+msgstr "(Phương pháp khấu trừ)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+msgid "(Direct method)"
+msgstr "(Theo phương pháp trực tiếp)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+msgid "(Indirect method)"
+msgstr "(Theo phương pháp gián tiếp)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+msgid "(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry of Finance)"
+msgstr "(Ban hành theo Thông tư số 99/2025/TT-BTC ngày 27/10/2025 của Bộ Tài chính)"
+
+#. module: l10n_vn_tt99_statements
+msgid "(Signature, full name)"
+msgstr "(Ký, họ tên)"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Cash"
+msgstr "1. Tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Cash paid for purchase and construction of fixed assets and other long-term assets"
+msgstr "1. Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Cash receipts from sales of goods, rendering of services and other revenue"
+msgstr "1. Tiền thu từ bán hàng, cung cấp dịch vụ và doanh thu khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Cash received from issuing shares and owners' capital contributions"
+msgstr "1. Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Inventories"
+msgstr "1. Hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Investments in subsidiaries"
+msgstr "1. Đầu tư vào công ty con"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Livestock raised for periodic products"
+msgstr "1. Súc vật nuôi cho sản phẩm định kỳ"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Long-term deferred expenses"
+msgstr "1. Chi phí chờ phân bổ dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Long-term trade payables"
+msgstr "1. Phải trả người bán dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Long-term trade receivables"
+msgstr "1. Phải thu dài hạn của khách hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Long-term work in progress"
+msgstr "1. Chi phí sản xuất, kinh doanh dở dang dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Owners' contributed capital"
+msgstr "1. Vốn góp của chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Profit before tax"
+msgstr "1. Lợi nhuận trước thuế"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Revenue from sales of goods and rendering of services"
+msgstr "1. Doanh thu bán hàng và cung cấp dịch vụ"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Short-term deferred expenses"
+msgstr "1. Chi phí chờ phân bổ ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Short-term livestock raised for one-time products"
+msgstr "1. Súc vật nuôi lấy sản phẩm một lần ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Short-term trade payables"
+msgstr "1. Phải trả người bán ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Short-term trade receivables"
+msgstr "1. Phải thu ngắn hạn của khách hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Tangible fixed assets"
+msgstr "1. Tài sản cố định hữu hình"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Trading securities"
+msgstr "1. Chứng khoán kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "10. Convertible bonds"
+msgstr "10. Trái phiếu chuyển đổi"
+
+#. module: l10n_vn_tt99_statements
+msgid "10. General and administrative expenses"
+msgstr "10. Chi phí quản lý doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "10. Other short-term payables"
+msgstr "10. Phải trả ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "10. Undistributed profit after tax"
+msgstr "10. Lợi nhuận sau thuế chưa phân phối"
+
+#. module: l10n_vn_tt99_statements
+msgid "11. Net operating profit (30 = 20 + 21 + 22 - 23 - 25 - 26)"
+msgstr "11. Lợi nhuận thuần từ hoạt động kinh doanh (30 = 20 + 21 + 22 - 23 - 25 - 26)"
+
+#. module: l10n_vn_tt99_statements
+msgid "11. Preferred shares"
+msgstr "11. Cổ phiếu ưu đãi"
+
+#. module: l10n_vn_tt99_statements
+msgid "11. Short-term borrowings and finance lease liabilities"
+msgstr "11. Vay và nợ thuê tài chính ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "12. Deferred tax liabilities"
+msgstr "12. Thuế thu nhập hoãn lại phải trả"
+
+#. module: l10n_vn_tt99_statements
+msgid "12. Other income"
+msgstr "12. Thu nhập khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "12. Short-term provisions"
+msgstr "12. Dự phòng phải trả ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "13. Bonus and welfare fund"
+msgstr "13. Quỹ khen thưởng, phúc lợi"
+
+#. module: l10n_vn_tt99_statements
+msgid "13. Long-term provisions"
+msgstr "13. Dự phòng phải trả dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "13. Other expenses"
+msgstr "13. Chi phí khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "14. Other profit (40 = 31 - 32)"
+msgstr "14. Lợi nhuận khác (40 = 31 - 32)"
+
+#. module: l10n_vn_tt99_statements
+msgid "14. Price stabilization fund"
+msgstr "14. Quỹ bình ổn giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "14. Science and technology development fund"
+msgstr "14. Quỹ phát triển khoa học và công nghệ"
+
+#. module: l10n_vn_tt99_statements
+msgid "15. Government bond repurchase transactions"
+msgstr "15. Giao dịch mua bán lại trái phiếu Chính phủ"
+
+#. module: l10n_vn_tt99_statements
+msgid "15. Total accounting profit before tax (50 = 30 + 40)"
+msgstr "15. Tổng lợi nhuận kế toán trước thuế (50 = 30 + 40)"
+
+#. module: l10n_vn_tt99_statements
+msgid "16. Current corporate income tax expense"
+msgstr "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+
+#. module: l10n_vn_tt99_statements
+msgid "17. Deferred corporate income tax expense"
+msgstr "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+
+#. module: l10n_vn_tt99_statements
+msgid "18. Profit after corporate income tax (60 = 50 - 51 - 52)"
+msgstr "18. Lợi nhuận sau thuế thu nhập doanh nghiệp (60 = 50 - 51 - 52)"
+
+#. module: l10n_vn_tt99_statements
+msgid "19. Basic earnings per share (*)"
+msgstr "19. Lãi cơ bản trên cổ phiếu (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Adjustments for:"
+msgstr "2. Điều chỉnh cho các khoản:"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Cash equivalents"
+msgstr "2. Các khoản tương đương tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Cash paid to return capital to owners and to repurchase issued shares"
+msgstr "2. Tiền trả lại vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Cash paid to suppliers of goods and services"
+msgstr "2. Tiền chi trả cho người cung cấp hàng hoá và dịch vụ"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Cash received from disposal of fixed assets and other long-term assets"
+msgstr "2. Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Construction in progress"
+msgstr "2. Chi phí xây dựng cơ bản dở dang"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Deductible VAT"
+msgstr "2. Thuế GTGT được khấu trừ"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Deferred tax assets"
+msgstr "2. Tài sản thuế thu nhập hoãn lại"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Finance lease fixed assets"
+msgstr "2. Tài sản cố định thuê tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Investments in joint ventures and associates"
+msgstr "2. Đầu tư vào công ty liên doanh, liên kết"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Long-term advances from customers"
+msgstr "2. Người mua trả tiền trước dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Long-term livestock raised for one-time products"
+msgstr "2. Súc vật nuôi lấy sản phẩm một lần dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Long-term prepayments to suppliers"
+msgstr "2. Trả trước cho người bán dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Provision for devaluation of inventories (*)"
+msgstr "2. Dự phòng giảm giá hàng tồn kho (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Provision for diminution in value of trading securities (*)"
+msgstr "2. Dự phòng giảm giá chứng khoán kinh doanh (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Revenue deductions"
+msgstr "2. Các khoản giảm trừ doanh thu"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Share premium"
+msgstr "2. Thặng dư vốn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Short-term advances from customers"
+msgstr "2. Người mua trả tiền trước ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Short-term prepayments to suppliers"
+msgstr "2. Trả trước cho người bán ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Short-term seasonal or one-time harvest crops"
+msgstr "2. Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "20. Diluted earnings per share (*)"
+msgstr "20. Lãi suy giảm trên cổ phiếu (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Cash paid for loans and purchases of debt instruments of other entities"
+msgstr "3. Tiền chi cho vay, mua các công cụ nợ của đơn vị khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Cash paid to employees"
+msgstr "3. Tiền chi trả cho người lao động"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Conversion options on convertible bonds"
+msgstr "3. Quyền chọn chuyển đổi trái phiếu"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Dividends and profits payable"
+msgstr "3. Phải trả cổ tức, lợi nhuận"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Equity investments in other entities"
+msgstr "3. Đầu tư góp vốn vào đơn vị khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Intangible fixed assets"
+msgstr "3. Tài sản cố định vô hình"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Long-term seasonal or one-time harvest crops"
+msgstr "3. Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Long-term spare parts, supplies and equipment"
+msgstr "3. Thiết bị, vật tư, phụ tùng thay thế dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Long-term taxes and amounts payable to the State"
+msgstr "3. Thuế và các khoản phải nộp Nhà nước dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Net revenue from sales of goods and rendering of services (10 = 01 - 02)"
+msgstr "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 - 02)"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Operating profit before changes in working capital"
+msgstr "3. Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Proceeds from borrowings"
+msgstr "3. Tiền thu từ đi vay"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Provision for losses on short-term biological assets (*)"
+msgstr "3. Dự phòng tổn thất tài sản sinh học ngắn hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Short-term held-to-maturity investments"
+msgstr "3. Đầu tư nắm giữ đến ngày đáo hạn ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Short-term internal receivables"
+msgstr "3. Phải thu nội bộ ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Taxes and other receivables from the State"
+msgstr "3. Thuế và các khoản khác phải thu Nhà nước"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Working capital in affiliated units"
+msgstr "3. Vốn kinh doanh ở đơn vị trực thuộc"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Borrowing costs paid"
+msgstr "4. Chi phí đi vay đã trả"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Cash received from loan repayments and sales of debt instruments of other entities"
+msgstr "4. Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Cost of goods sold"
+msgstr "4. Giá vốn hàng bán"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Government bond repurchase transactions"
+msgstr "4. Giao dịch mua bán lại trái phiếu Chính phủ"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Long-term accrued expenses"
+msgstr "4. Chi phí phải trả dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Long-term internal receivables"
+msgstr "4. Phải thu nội bộ dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Other long-term assets"
+msgstr "4. Tài sản dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Other owners' capital"
+msgstr "4. Vốn khác của chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Provision for losses on long-term biological assets (*)"
+msgstr "4. Dự phòng tổn thất tài sản sinh học dài hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Provision for losses on long-term investments in other entities (*)"
+msgstr "4. Dự phòng tổn thất đầu tư vào đơn vị khác dài hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Provision for short-term held-to-maturity investments (*)"
+msgstr "4. Dự phòng đầu tư nắm giữ đến ngày đáo hạn ngắn hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Receivables under construction contract progress billing"
+msgstr "4. Phải thu theo tiến độ hợp đồng xây dựng"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Repayments of borrowing principal"
+msgstr "4. Tiền trả nợ gốc vay"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Short-term taxes and amounts payable to the State"
+msgstr "4. Thuế và các khoản phải nộp Nhà nước ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Cash paid for equity investments in other entities"
+msgstr "5. Tiền chi đầu tư góp vốn vào đơn vị khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Corporate income tax paid"
+msgstr "5. Thuế thu nhập doanh nghiệp đã nộp"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Gross profit from sales of goods and rendering of services (20 = 10 - 11)"
+msgstr "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ (20 = 10 - 11)"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Internal payables for working capital"
+msgstr "5. Phải trả nội bộ về vốn kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Long-term held-to-maturity investments"
+msgstr "5. Đầu tư nắm giữ đến ngày đáo hạn dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Other long-term receivables"
+msgstr "5. Phải thu dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Other short-term assets"
+msgstr "5. Tài sản ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Other short-term investments"
+msgstr "5. Đầu tư ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Other short-term receivables"
+msgstr "5. Phải thu ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Payables to employees"
+msgstr "5. Phải trả người lao động"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Repayments of finance lease principal"
+msgstr "5. Tiền trả nợ gốc thuê tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Treasury shares (*)"
+msgstr "5. Cổ phiếu mua lại của chính mình (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Asset revaluation differences"
+msgstr "6. Chênh lệch đánh giá lại tài sản"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Cash received from recovery of equity investments in other entities"
+msgstr "6. Tiền thu hồi đầu tư góp vốn vào đơn vị khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Dividends and profits paid to owners"
+msgstr "6. Cổ tức, lợi nhuận đã trả cho chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Gain/loss on sale and disposal of investment property"
+msgstr "6. Lãi/lỗ của hoạt động bán, thanh lý bất động sản đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Long-term internal payables"
+msgstr "6. Phải trả nội bộ dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Other cash receipts from operating activities"
+msgstr "6. Tiền thu khác từ hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Provision for doubtful long-term receivables (*)"
+msgstr "6. Dự phòng phải thu dài hạn khó đòi (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Provision for doubtful short-term receivables (*)"
+msgstr "6. Dự phòng phải thu ngắn hạn khó đòi (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Provision for long-term held-to-maturity investments (*)"
+msgstr "6. Dự phòng đầu tư nắm giữ đến ngày đáo hạn dài hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Provision for losses on other short-term investments (*)"
+msgstr "6. Dự phòng tổn thất các khoản đầu tư ngắn hạn khác (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Short-term accrued expenses"
+msgstr "6. Chi phí phải trả ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Cash received from interest, dividends and profits distributed"
+msgstr "7. Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Financial income"
+msgstr "7. Doanh thu hoạt động tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Foreign exchange differences"
+msgstr "7. Chênh lệch tỷ giá hối đoái"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Long-term unearned revenue"
+msgstr "7. Doanh thu chờ phân bổ dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Other cash payments for operating activities"
+msgstr "7. Tiền chi khác cho hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Short-term internal payables"
+msgstr "7. Phải trả nội bộ ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "7. Shortage of assets awaiting resolution"
+msgstr "7. Tài sản thiếu chờ xử lý"
+
+#. module: l10n_vn_tt99_statements
+msgid "8. Financial expenses"
+msgstr "8. Chi phí tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "8. Investment and development fund"
+msgstr "8. Quỹ đầu tư phát triển"
+
+#. module: l10n_vn_tt99_statements
+msgid "8. Other long-term payables"
+msgstr "8. Phải trả dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "8. Short-term payables under construction contract progress billing"
+msgstr "8. Phải trả theo tiến độ hợp đồng xây dựng ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "9. Long-term borrowings and finance lease liabilities"
+msgstr "9. Vay và nợ thuê tài chính dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "9. Other funds belonging to owners' equity"
+msgstr "9. Quỹ khác thuộc vốn chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "9. Selling expenses"
+msgstr "9. Chi phí bán hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "9. Short-term unearned revenue"
+msgstr "9. Doanh thu chờ phân bổ ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "<span>Page</span> <span class=\"page\"/>/<span class=\"topage\"/>"
+msgstr "<span>Trang</span> <span class=\"page\"/>/<span class=\"topage\"/>"
+
+#. module: l10n_vn_tt99_statements
+msgid "A – SHORT-TERM ASSETS"
+msgstr "A – TÀI SẢN NGẮN HẠN"
+
+#. module: l10n_vn_tt99_statements
+msgid "Account prefix or code"
+msgstr "Đầu số tài khoản hoặc mã"
+
+#. module: l10n_vn_tt99_statements
+msgid "Account prefixes (comma separated) that can be debit or credit depending on the partner. The trial balance of accounts shows both sides per partner."
+msgstr "Các đầu số tài khoản (cách nhau bằng dấu phẩy) có thể dư Nợ hoặc dư Có tuỳ đối tác. Bảng cân đối tài khoản hiển thị cả hai bên theo từng đối tác."
+
+#. module: l10n_vn_tt99_statements
+msgid "Account prefixes that can carry a debit or a credit balance depending on the partner (receivables, payables, advances...). The trial balance of accounts shows both sides per partner."
+msgstr "Các đầu số tài khoản có thể dư Nợ hoặc dư Có tuỳ đối tác (phải thu, phải trả, tạm ứng...). Bảng cân đối tài khoản hiển thị cả hai bên theo từng đối tác."
+
+#. module: l10n_vn_tt99_statements
+msgid "Account tag"
+msgstr "Thẻ tài khoản"
+
+#. module: l10n_vn_tt99_statements
+msgid "Accounts with this tag make up 'Of which: borrowing costs' (code 24) of the income statement B02-DN."
+msgstr "Các tài khoản có thẻ này tạo nên chỉ tiêu 'Trong đó: Chi phí đi vay' (mã số 24) của báo cáo B02-DN."
+
+#. module: l10n_vn_tt99_statements
+msgid "Active"
+msgstr "Đang dùng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Add a cash flow mapping rule"
+msgstr "Thêm quy tắc ánh xạ lưu chuyển tiền tệ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+#. module: l10n_vn_tt99_statements
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+#, python-format
+msgid "As at %(date)s"
+msgstr "Tại ngày %(date)s"
+
+#. module: l10n_vn_tt99_statements
+msgid "B – LONG-TERM ASSETS"
+msgstr "B – TÀI SẢN DÀI HẠN"
+
+#. module: l10n_vn_tt99_statements
+msgid "B01-DN Statement of Financial Position"
+msgstr "Báo cáo tình hình tài chính (B01-DN)"
+
+#. module: l10n_vn_tt99_statements
+msgid "B02-DN Income Statement"
+msgstr "Báo cáo kết quả hoạt động kinh doanh (B02-DN)"
+
+#. module: l10n_vn_tt99_statements
+msgid "B03-DN Cash Flow Statement"
+msgstr "B03-DN Báo cáo lưu chuyển tiền tệ"
+
+#. module: l10n_vn_tt99_statements
+msgid "B03-DN Cash Flow Statement (direct method)"
+msgstr "Báo cáo lưu chuyển tiền tệ - phương pháp trực tiếp (B03-DN)"
+
+#. module: l10n_vn_tt99_statements
+msgid "B03-DN Cash Flow Statement (indirect method)"
+msgstr "Báo cáo lưu chuyển tiền tệ - phương pháp gián tiếp (B03-DN)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Borrowing cost accounts tag"
+msgstr "Thẻ tài khoản chi phí đi vay"
+
+#. module: l10n_vn_tt99_statements
+msgid "Both"
+msgstr "Cả hai"
+
+#. module: l10n_vn_tt99_statements
+msgid "C – LIABILITIES"
+msgstr "C – NỢ PHẢI TRẢ"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+msgid "CASH FLOW STATEMENT"
+msgstr "BÁO CÁO LƯU CHUYỂN TIỀN TỆ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash and cash equivalents at beginning of period"
+msgstr "Tiền và tương đương tiền đầu kỳ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash and cash equivalents at end of period (70 = 50 + 60 + 61)"
+msgstr "Tiền và tương đương tiền cuối kỳ (70 = 50 + 60 + 61)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+#, python-format
+msgid "Cash at the end (70) differs from 50 + 60 + 61 by %(amount)s. Some cash movements are not classified."
+msgstr "Tiền cuối kỳ (70) chênh lệch %(amount)s so với 50 + 60 + 61. Một số luồng tiền chưa được phân loại."
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash flow code"
+msgstr "Mã chỉ tiêu lưu chuyển tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash flow mapping (Vietnam)"
+msgstr "Ánh xạ lưu chuyển tiền tệ (Việt Nam)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash in"
+msgstr "Thu tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash in: money received (the counterpart is credited). Cash out: money paid."
+msgstr "Thu tiền: tiền nhận về (tài khoản đối ứng ghi Có). Chi tiền: tiền chi ra."
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash movements whose other side is booked on accounts starting with these digits, e.g. 511."
+msgstr "Các luồng tiền có tài khoản đối ứng bắt đầu bằng các chữ số này, ví dụ 511."
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash out"
+msgstr "Chi tiền"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Chief accountant"
+msgstr "Kế toán trưởng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Closing balance"
+msgstr "Số cuối kỳ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Code"
+msgstr "Mã số"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "Code 24 'Of which: borrowing costs' is 0: set the Borrowing cost accounts tag in Settings > Accounting > Ledgerline - Vietnam."
+msgstr "Mã số 24 'Trong đó: Chi phí đi vay' bằng 0: hãy chọn thẻ Tài khoản chi phí đi vay trong Cài đặt > Kế toán > Ledgerline — Việt Nam."
+
+#. module: l10n_vn_tt99_statements
+msgid "Code of the line of the cash flow statement B03-DN (01 to 07, 21 to 27, 31 to 36, or 61)."
+msgstr "Mã chỉ tiêu của báo cáo lưu chuyển tiền tệ B03-DN (01 đến 07, 21 đến 27, 31 đến 36 hoặc 61)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Comma separated prefixes left out of this rule, e.g. 12811,12881."
+msgstr "Các đầu số loại trừ khỏi quy tắc này, cách nhau bằng dấu phẩy, ví dụ 12811,12881."
+
+#. module: l10n_vn_tt99_statements
+msgid "Company"
+msgstr "Công ty"
+
+#. module: l10n_vn_tt99_statements
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: l10n_vn_tt99_statements
+msgid "Counterpart account prefix"
+msgstr "Đầu số tài khoản đối ứng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: l10n_vn_tt99_statements
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: l10n_vn_tt99_statements
+msgid "Credit"
+msgstr "Phát sinh trong kỳ - Có"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Current period"
+msgstr "Kỳ này"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Current year"
+msgstr "Năm nay"
+
+#. module: l10n_vn_tt99_statements
+msgid "D – OWNERS' EQUITY"
+msgstr "D – VỐN CHỦ SỞ HỮU"
+
+#. module: l10n_vn_tt99_statements
+msgid "Debit"
+msgstr "Phát sinh trong kỳ - Nợ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Direction"
+msgstr "Chiều"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Director"
+msgstr "Giám đốc"
+
+#. module: l10n_vn_tt99_statements
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tt99_statements
+msgid "Dual-side accounts"
+msgstr "Tài khoản lưỡng tính"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_trial_balance.py
+msgid "Dual-side accounts: by partner"
+msgstr "Tài khoản lưỡng tính: tách theo đối tác"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/models/res_company.py
+msgid "Dual-side accounts: digits separated by commas, e.g. 131,331."
+msgstr "Tài khoản lưỡng tính: các chữ số cách nhau bằng dấu phẩy, ví dụ 131,331."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_trial_balance.py
+msgid "Dual-side accounts: net balance"
+msgstr "Tài khoản lưỡng tính: số dư thuần"
+
+#. module: l10n_vn_tt99_statements
+msgid ""
+"Each rule sends the movements booked against an account prefix to a line of the cash flow statement B03-DN.\n"
+"               The most specific rule comes first."
+msgstr "Mỗi quy tắc đưa các luồng tiền có tài khoản đối ứng theo đầu số vào một chỉ tiêu của báo cáo lưu chuyển tiền tệ B03-DN. Quy tắc cụ thể nhất được áp dụng trước."
+
+#. module: l10n_vn_tt99_statements
+msgid "Effect of exchange rate changes on cash held in foreign currencies"
+msgstr "Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Ending credit"
+msgstr "Số dư cuối kỳ - Có"
+
+#. module: l10n_vn_tt99_statements
+msgid "Ending debit"
+msgstr "Số dư cuối kỳ - Nợ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Except prefixes"
+msgstr "Trừ các đầu số"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/models/ledgerline_vn_cashflow_map.py
+msgid "Except prefixes: digits separated by commas, e.g. 12811,12881."
+msgstr "Các đầu số loại trừ: các chữ số cách nhau bằng dấu phẩy, ví dụ 12811,12881."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_tax.py
+msgid "Form No. 01/GTGT"
+msgstr "Mẫu số 01/GTGT"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+msgid "Form No. B 01 - DN"
+msgstr "Mẫu số B 01 – DN"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "Form No. B 02 - DN"
+msgstr "Mẫu số B 02 – DN"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+msgid "Form No. B 03 - DN"
+msgstr "Mẫu số B 03 – DN"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+#, python-format
+msgid "From %(date_from)s to %(date_to)s"
+msgstr "Từ %(date_from)s đến %(date_to)s"
+
+#. module: l10n_vn_tt99_statements
+msgid "I. Cash and cash equivalents"
+msgstr "I. Tiền và các khoản tương đương tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "I. Cash flows from operating activities"
+msgstr "I. Lưu chuyển tiền từ hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "I. Long-term receivables"
+msgstr "I. Các khoản phải thu dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "I. Short-term liabilities"
+msgstr "I. Nợ ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tt99_statements
+msgid "II. Cash flows from investing activities"
+msgstr "II. Lưu chuyển tiền từ hoạt động đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "II. Fixed assets"
+msgstr "II. Tài sản cố định"
+
+#. module: l10n_vn_tt99_statements
+msgid "II. Long-term liabilities"
+msgstr "II. Nợ dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "II. Short-term financial investments"
+msgstr "II. Đầu tư tài chính ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "III. Cash flows from financing activities"
+msgstr "III. Lưu chuyển tiền từ hoạt động tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "III. Long-term biological assets"
+msgstr "III. Tài sản sinh học dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "III. Short-term receivables"
+msgstr "III. Các khoản phải thu ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "INCOME STATEMENT"
+msgstr "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH"
+
+#. module: l10n_vn_tt99_statements
+msgid "IV. Inventories"
+msgstr "IV. Hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "IV. Investment property"
+msgstr "IV. Bất động sản đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "Includes draft entries"
+msgstr "Có bao gồm bút toán nháp"
+
+#. module: l10n_vn_tt99_statements
+msgid "Item"
+msgstr "Chỉ tiêu"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "Items marked (*) are only reported by joint stock companies."
+msgstr "Các chỉ tiêu có dấu (*) chỉ áp dụng đối với công ty cổ phần."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+msgid "Items marked (*) are shown as negative figures in brackets ( )."
+msgstr "Các chỉ tiêu có dấu (*) được ghi bằng số âm trong ngoặc đơn ( )."
+
+#. module: l10n_vn_tt99_statements
+msgid "Journal"
+msgstr "Sổ nhật ký"
+
+#. module: l10n_vn_tt99_statements
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: l10n_vn_tt99_statements
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: l10n_vn_tt99_statements
+msgid "Leave empty for a rule that applies to every company. A rule of the company comes before a shared rule."
+msgstr "Để trống nếu quy tắc áp dụng cho mọi công ty. Quy tắc của công ty được ưu tiên hơn quy tắc dùng chung."
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam - TT99 Financial Statements (Ledgerline)"
+msgstr "Việt Nam - Báo cáo tài chính TT99 (Ledgerline)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Ledgerline — Vietnam"
+msgstr "Ledgerline — Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Million dong"
+msgstr "Triệu đồng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Name printed under the chief accountant signature."
+msgstr "Họ tên in dưới chữ ký Kế toán trưởng."
+
+#. module: l10n_vn_tt99_statements
+msgid "Name printed under the director signature."
+msgstr "Họ tên in dưới chữ ký Giám đốc."
+
+#. module: l10n_vn_tt99_statements
+msgid "Name printed under the preparer signature of the Vietnamese statements."
+msgstr "Họ tên in dưới chữ ký Người lập biểu."
+
+#. module: l10n_vn_tt99_statements
+msgid "Names printed under the signature blocks of the Vietnamese statements."
+msgstr "Họ tên in dưới khối chữ ký của các báo cáo theo mẫu Việt Nam."
+
+#. module: l10n_vn_tt99_statements
+msgid "Net cash flows from financing activities"
+msgstr "Lưu chuyển tiền thuần từ hoạt động tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "Net cash flows from investing activities"
+msgstr "Lưu chuyển tiền thuần từ hoạt động đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "Net cash flows from operating activities"
+msgstr "Lưu chuyển tiền thuần từ hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "Net cash flows in the period (50 = 20 + 30 + 40)"
+msgstr "Lưu chuyển tiền thuần trong kỳ (50 = 20 + 30 + 40)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+#, python-format
+msgid "Net operating cash flow (20) of the indirect method differs from the direct method by %(amount)s (%(period)s)."
+msgstr "Lưu chuyển tiền thuần từ hoạt động kinh doanh (20) theo phương pháp gián tiếp chênh lệch %(amount)s so với phương pháp trực tiếp (%(period)s)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Note"
+msgstr "Thuyết minh"
+
+#. module: l10n_vn_tt99_statements
+msgid "Of which: borrowing costs"
+msgstr "Trong đó: Chi phí đi vay"
+
+#. module: l10n_vn_tt99_statements
+msgid "Only counterpart accounts carrying this tag, e.g. to tell fixed asset purchases from other supplier payments."
+msgstr "Chỉ các tài khoản đối ứng có thẻ này, ví dụ để phân biệt mua tài sản cố định với các khoản trả nhà cung cấp khác."
+
+#. module: l10n_vn_tt99_statements
+msgid "Only entries of this journal, to tell apart movements booked on the same account."
+msgstr "Chỉ các bút toán của sổ nhật ký này, để phân biệt các luồng tiền cùng ghi trên một tài khoản."
+
+#. module: l10n_vn_tt99_statements
+msgid "Open mapping table"
+msgstr "Mở bảng ánh xạ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Opening balance"
+msgstr "Số đầu năm"
+
+#. module: l10n_vn_tt99_statements
+msgid "Opening credit"
+msgstr "Số dư đầu kỳ - Có"
+
+#. module: l10n_vn_tt99_statements
+msgid "Opening debit"
+msgstr "Số dư đầu kỳ - Nợ"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Prepared by"
+msgstr "Người lập biểu"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+#, python-format
+msgid "Prepared on %(date)s"
+msgstr "Lập ngày %(date)s"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Previous period"
+msgstr "Kỳ trước"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Previous year"
+msgstr "Năm trước"
+
+#. module: l10n_vn_tt99_statements
+msgid "Reporting entity:"
+msgstr "Đơn vị báo cáo:"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+msgid "STATEMENT OF FINANCIAL POSITION"
+msgstr "BÁO CÁO TÌNH HÌNH TÀI CHÍNH"
+
+#. module: l10n_vn_tt99_statements
+msgid "Sequence"
+msgstr "Thứ tự"
+
+#. module: l10n_vn_tt99_statements
+msgid "TOTAL ASSETS (280 = 100 + 200)"
+msgstr "TỔNG CỘNG TÀI SẢN (280 = 100 + 200)"
+
+#. module: l10n_vn_tt99_statements
+msgid "TOTAL RESOURCES (440 = 300 + 400)"
+msgstr "TỔNG CỘNG NGUỒN VỐN (440 = 300 + 400)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_trial_balance.py
+msgid "TRIAL BALANCE OF ACCOUNTS"
+msgstr "BẢNG CÂN ĐỐI TÀI KHOẢN"
+
+#. module: l10n_vn_tt99_statements
+msgid "Tax code:"
+msgstr "Mã số thuế:"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/models/ledgerline_vn_cashflow_map.py
+msgid "The account prefix must only contain digits, e.g. 511."
+msgstr "Đầu số tài khoản chỉ được chứa chữ số, ví dụ 511."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Thousand dong"
+msgstr "Nghìn đồng"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+#, python-format
+msgid "Total assets (280) differ from total resources (440) by %(amount)s (%(column)s). Check the accounts that are not in any line of this report."
+msgstr "Tổng cộng tài sản (280) chênh lệch %(amount)s so với tổng cộng nguồn vốn (440) (%(column)s). Hãy kiểm tra các tài khoản không nằm trong chỉ tiêu nào của báo cáo này."
+
+#. module: l10n_vn_tt99_statements
+msgid "Trial Balance by Account (VN)"
+msgstr "Bảng cân đối tài khoản"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_trial_balance.py
+msgid "Trial balance of accounts"
+msgstr "Bảng cân đối tài khoản"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b03.py
+#, python-format
+msgid "Unclassified cash movements: %(amount)s (%(period)s). Add a rule to the cash flow mapping table (Settings > Accounting > Ledgerline - Vietnam)."
+msgstr "Luồng tiền chưa phân loại: %(amount)s (%(period)s). Hãy thêm quy tắc vào bảng ánh xạ lưu chuyển tiền tệ (Cài đặt > Kế toán > Ledgerline — Việt Nam)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Unit:"
+msgstr "Đơn vị tính:"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/models/ledgerline_vn_cashflow_map.py
+#, python-format
+msgid "Unknown cash flow code %(code)s. Use one of: %(codes)s."
+msgstr "Mã chỉ tiêu lưu chuyển tiền tệ %(code)s không hợp lệ. Hãy dùng một trong: %(codes)s."
+
+#. module: l10n_vn_tt99_statements
+msgid "V. Long-term assets in progress"
+msgstr "V. Tài sản dở dang dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "V. Short-term biological assets"
+msgstr "V. Tài sản sinh học ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_tax.py
+msgid "VALUE ADDED TAX RETURN"
+msgstr "TỜ KHAI THUẾ GIÁ TRỊ GIA TĂNG"
+
+#. module: l10n_vn_tt99_statements
+msgid "VI. Long-term financial investments"
+msgstr "VI. Đầu tư tài chính dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "VI. Other short-term assets"
+msgstr "VI. Tài sản ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "VII. Other long-term assets"
+msgstr "VII. Tài sản dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam"
+msgstr "Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam B01-DN Handler"
+msgstr "Bộ xử lý B01-DN Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam B02-DN Handler"
+msgstr "Bộ xử lý B02-DN Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam B03-DN Handler"
+msgstr "Bộ xử lý B03-DN Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam Cash Flow Mapping"
+msgstr "Bảng ánh xạ lưu chuyển tiền tệ Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam Report Handler (shared)"
+msgstr "Bộ xử lý báo cáo Việt Nam (dùng chung)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam Trial Balance of Accounts Handler"
+msgstr "Bộ xử lý bảng cân đối tài khoản Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam VAT Return Handler"
+msgstr "Bộ xử lý tờ khai thuế GTGT Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam financial statements under Circular 99/2025/TT-BTC: B01-DN, B02-DN, B03-DN, trial balance of accounts and statutory print layout"
+msgstr "Báo cáo tài chính Việt Nam theo Thông tư 99/2025/TT-BTC: B01-DN, B02-DN, B03-DN, bảng cân đối tài khoản và mẫu in theo quy định"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam statutory statement"
+msgstr "Báo cáo theo mẫu quy định (Việt Nam)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam statutory statement (landscape)"
+msgstr "Báo cáo theo mẫu quy định (Việt Nam, khổ ngang)"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+msgid "Vietnamese dong"
+msgstr "Đồng Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Which counterpart accounts feed each line of the cash flow statement B03-DN."
+msgstr "Tài khoản đối ứng nào đưa vào từng chỉ tiêu của báo cáo lưu chuyển tiền tệ B03-DN."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_base.py
+#, python-format
+msgid "Year %(year)s"
+msgstr "Năm %(year)s"
+
+#. module: l10n_vn_tt99_statements
+msgid "a) Livestock not yet mature"
+msgstr "a) Súc vật nuôi cho sản phẩm định kỳ chưa đến giai đoạn trưởng thành"
+
+#. module: l10n_vn_tt99_statements
+msgid "b) Mature livestock"
+msgstr "b) Súc vật nuôi cho sản phẩm định kỳ đến giai đoạn trưởng thành"
+
+#. module: l10n_vn_tt99_statements
+msgid "– (Gains)/losses from investing activities"
+msgstr "– Lãi, lỗ từ hoạt động đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Accumulated amortization (*)"
+msgstr "– Giá trị hao mòn luỹ kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Accumulated depreciation (*)"
+msgstr "– Giá trị hao mòn luỹ kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Accumulated depreciation of mature livestock (*)"
+msgstr "– Giá trị khấu hao luỹ kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Accumulated undistributed profit to the end of the prior period"
+msgstr "– LNST chưa phân phối luỹ kế đến cuối kỳ trước"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Borrowing costs"
+msgstr "– Chi phí đi vay"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Borrowing costs paid"
+msgstr "– Chi phí đi vay đã trả"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Corporate income tax paid"
+msgstr "– Thuế thu nhập doanh nghiệp đã nộp"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Cost"
+msgstr "– Nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Depreciation of fixed assets and investment properties"
+msgstr "– Khấu hao TSCĐ và BĐSĐT"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Foreign exchange (gains)/losses on revaluation of monetary items denominated in foreign currencies"
+msgstr "– Lãi, lỗ chênh lệch tỷ giá hối đoái do đánh giá lại các khoản mục tiền tệ có gốc ngoại tệ"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Increase/decrease in deferred expenses"
+msgstr "– Tăng, giảm chi phí chờ phân bổ"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Increase/decrease in inventories"
+msgstr "– Tăng, giảm hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Increase/decrease in payables (excluding interest payable and corporate income tax payable)"
+msgstr "– Tăng, giảm các khoản phải trả (không kể lãi vay phải trả, thuế thu nhập doanh nghiệp phải nộp)"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Increase/decrease in receivables"
+msgstr "– Tăng, giảm các khoản phải thu"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Increase/decrease in trading securities"
+msgstr "– Tăng, giảm chứng khoán kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Ordinary shares with voting rights"
+msgstr "– Cổ phiếu phổ thông có quyền biểu quyết"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Other adjustments"
+msgstr "– Các khoản điều chỉnh khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Other cash payments for operating activities"
+msgstr "– Tiền chi khác cho hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Other cash receipts from operating activities"
+msgstr "– Tiền thu khác từ hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Preferred shares"
+msgstr "– Cổ phiếu ưu đãi"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Provisions"
+msgstr "– Các khoản dự phòng"
+
+#. module: l10n_vn_tt99_statements
+msgid "– Undistributed profit of the current period"
+msgstr "– LNST chưa phân phối kỳ này"
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b01.py
+msgid "Account 4212 still holds %(amount)s of the result of previous years: move it to 4211 so that it is shown on line 420a, not with the result of the year (420b)."
+msgstr "TK 4212 còn %(amount)s kết quả của các năm trước: hãy kết chuyển sang 4211 để số này nằm ở chỉ tiêu 420a, không lẫn với kết quả năm nay (420b)."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "%(count)s accounts with a result in this period are not in any line of this statement: %(accounts)s."
+msgstr "%(count)s tài khoản có kết quả trong kỳ không thuộc chỉ tiêu nào của báo cáo này: %(accounts)s."
+
+#. module: l10n_vn_tt99_statements
+#. odoo-python
+#: code:addons/l10n_vn_tt99_statements/handlers/vn_b02.py
+msgid "The closing entries of the year moved %(transferred)s to account 421, but code 60 of this statement is %(profit)s. Check that every account of classes 5 to 8 was closed to 911 and that the closing entries are right."
+msgstr "Các bút toán kết chuyển cuối năm đã chuyển %(transferred)s sang TK 421, nhưng mã số 60 của báo cáo này là %(profit)s. Hãy kiểm tra mọi TK loại 5 đến 8 đã được kết chuyển sang 911 và các bút toán kết chuyển có đúng không."
+
+#. module: l10n_vn_tt99_statements
+msgid "I. General information"
+msgstr "I. Thông tin chung về doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Name of the reporting entity"
+msgstr "1. Tên đơn vị báo cáo"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Tax code"
+msgstr "2. Mã số thuế"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Address"
+msgstr "3. Địa chỉ"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Telephone"
+msgstr "4. Điện thoại"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Email"
+msgstr "5. Email"
+
+#. module: l10n_vn_tt99_statements
+msgid "II. Accounting policies"
+msgstr "II. Chính sách kế toán áp dụng"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Currency used in the accounts"
+msgstr "1. Đơn vị tiền tệ sử dụng"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Fiscal year"
+msgstr "2. Kỳ kế toán năm"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Inventory accounting system"
+msgstr "3. Phương pháp hạch toán hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Inventory valuation method"
+msgstr "4. Phương pháp tính giá trị hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Depreciation method of fixed assets"
+msgstr "5. Phương pháp khấu hao tài sản cố định"
+
+#. module: l10n_vn_tt99_statements
+msgid "III. Notes to the statement of financial position (B01-DN)"
+msgstr "III. Thông tin bổ sung cho các khoản mục trình bày trong báo cáo tình hình tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Cash and cash equivalents"
+msgstr "1. Tiền và các khoản tương đương tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash on hand"
+msgstr "Tiền mặt"
+
+#. module: l10n_vn_tt99_statements
+msgid "Bank deposits"
+msgstr "Tiền gửi ngân hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash in transit"
+msgstr "Tiền đang chuyển"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash equivalents"
+msgstr "Các khoản tương đương tiền"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Inventories"
+msgstr "2. Hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "Goods in transit"
+msgstr "Hàng mua đang đi đường"
+
+#. module: l10n_vn_tt99_statements
+msgid "Raw materials"
+msgstr "Nguyên liệu, vật liệu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Tools and supplies"
+msgstr "Công cụ, dụng cụ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Work in progress"
+msgstr "Chi phí sản xuất, kinh doanh dở dang"
+
+#. module: l10n_vn_tt99_statements
+msgid "Finished goods"
+msgstr "Thành phẩm"
+
+#. module: l10n_vn_tt99_statements
+msgid "Merchandise"
+msgstr "Hàng hóa"
+
+#. module: l10n_vn_tt99_statements
+msgid "Goods on consignment"
+msgstr "Hàng gửi đi bán"
+
+#. module: l10n_vn_tt99_statements
+msgid "Goods in bonded warehouses"
+msgstr "Hàng hóa kho bảo thuế"
+
+#. module: l10n_vn_tt99_statements
+msgid "Provision for devaluation of inventories (*)"
+msgstr "Dự phòng giảm giá hàng tồn kho (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Fixed assets"
+msgstr "3. Tài sản cố định"
+
+#. module: l10n_vn_tt99_statements
+msgid "Tangible fixed assets: cost"
+msgstr "Tài sản cố định hữu hình: nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "Tangible fixed assets: accumulated depreciation (*)"
+msgstr "Tài sản cố định hữu hình: hao mòn lũy kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Finance lease fixed assets: cost"
+msgstr "Tài sản cố định thuê tài chính: nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "Finance lease fixed assets: accumulated depreciation (*)"
+msgstr "Tài sản cố định thuê tài chính: hao mòn lũy kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Intangible fixed assets: cost"
+msgstr "Tài sản cố định vô hình: nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "Intangible fixed assets: accumulated amortization (*)"
+msgstr "Tài sản cố định vô hình: hao mòn lũy kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Investment property"
+msgstr "4. Bất động sản đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "Investment property: cost"
+msgstr "Bất động sản đầu tư: nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "Investment property: accumulated depreciation (*)"
+msgstr "Bất động sản đầu tư: hao mòn lũy kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Receivables"
+msgstr "5. Các khoản phải thu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term trade receivables"
+msgstr "Phải thu ngắn hạn của khách hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term trade receivables"
+msgstr "Phải thu dài hạn của khách hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term prepayments to suppliers"
+msgstr "Trả trước cho người bán ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term prepayments to suppliers"
+msgstr "Trả trước cho người bán dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other short-term receivables"
+msgstr "Phải thu ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other long-term receivables"
+msgstr "Phải thu dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Provision for doubtful short-term receivables (*)"
+msgstr "Dự phòng phải thu ngắn hạn khó đòi (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Provision for doubtful long-term receivables (*)"
+msgstr "Dự phòng phải thu dài hạn khó đòi (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "6. Biological assets"
+msgstr "6. Tài sản sinh học"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term livestock raised for one-time products"
+msgstr "Súc vật nuôi lấy sản phẩm một lần ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term seasonal or one-time harvest crops"
+msgstr "Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Provision for losses on short-term biological assets (*)"
+msgstr "Dự phòng tổn thất tài sản sinh học ngắn hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Livestock not yet mature"
+msgstr "Súc vật nuôi cho sản phẩm định kỳ chưa đến giai đoạn trưởng thành"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cost"
+msgstr "Nguyên giá"
+
+#. module: l10n_vn_tt99_statements
+msgid "Accumulated depreciation of mature livestock (*)"
+msgstr "Giá trị khấu hao luỹ kế (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term livestock raised for one-time products"
+msgstr "Súc vật nuôi lấy sản phẩm một lần dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term seasonal or one-time harvest crops"
+msgstr "Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Provision for losses on long-term biological assets (*)"
+msgstr "Dự phòng tổn thất tài sản sinh học dài hạn (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "IV. Notes to liabilities and owners' equity"
+msgstr "IV. Thông tin bổ sung cho nợ phải trả và vốn chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Liabilities by nature and term"
+msgstr "1. Nợ phải trả theo tính chất và kỳ hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term trade payables"
+msgstr "Phải trả người bán ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term trade payables"
+msgstr "Phải trả người bán dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term advances from customers"
+msgstr "Người mua trả tiền trước ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term advances from customers"
+msgstr "Người mua trả tiền trước dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Payables to employees"
+msgstr "Phải trả người lao động"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term accrued expenses"
+msgstr "Chi phí phải trả ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term accrued expenses"
+msgstr "Chi phí phải trả dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other short-term payables"
+msgstr "Phải trả ngắn hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other long-term payables"
+msgstr "Phải trả dài hạn khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term borrowings and finance lease liabilities"
+msgstr "Vay và nợ thuê tài chính ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term borrowings and finance lease liabilities"
+msgstr "Vay và nợ thuê tài chính dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Short-term provisions"
+msgstr "Dự phòng phải trả ngắn hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Long-term provisions"
+msgstr "Dự phòng phải trả dài hạn"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Taxes and amounts payable to the State"
+msgstr "2. Thuế và các khoản phải nộp Nhà nước"
+
+#. module: l10n_vn_tt99_statements
+msgid "Value added tax"
+msgstr "Thuế giá trị gia tăng"
+
+#. module: l10n_vn_tt99_statements
+msgid "Special consumption tax"
+msgstr "Thuế tiêu thụ đặc biệt"
+
+#. module: l10n_vn_tt99_statements
+msgid "Import and export duties"
+msgstr "Thuế xuất, nhập khẩu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Corporate income tax"
+msgstr "Thuế thu nhập doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "Personal income tax"
+msgstr "Thuế thu nhập cá nhân"
+
+#. module: l10n_vn_tt99_statements
+msgid "Natural resources tax"
+msgstr "Thuế tài nguyên"
+
+#. module: l10n_vn_tt99_statements
+msgid "Land and property taxes, land rent"
+msgstr "Thuế nhà đất, tiền thuê đất"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other taxes"
+msgstr "Các loại thuế khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Fees and charges"
+msgstr "Phí, lệ phí và các khoản phải nộp khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Taxes receivable from the State"
+msgstr "3. Thuế và các khoản phải thu Nhà nước"
+
+#. module: l10n_vn_tt99_statements
+msgid "Taxes and other receivables from the State"
+msgstr "Thuế và các khoản khác phải thu Nhà nước"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Owners' equity"
+msgstr "4. Vốn chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Ordinary shares with voting rights"
+msgstr "Cổ phiếu phổ thông có quyền biểu quyết"
+
+#. module: l10n_vn_tt99_statements
+msgid "Preferred shares"
+msgstr "Cổ phiếu ưu đãi"
+
+#. module: l10n_vn_tt99_statements
+msgid "Share premium"
+msgstr "Thặng dư vốn"
+
+#. module: l10n_vn_tt99_statements
+msgid "Conversion options on convertible bonds"
+msgstr "Quyền chọn chuyển đổi trái phiếu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other owners' capital"
+msgstr "Vốn khác của chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Treasury shares (*)"
+msgstr "Cổ phiếu mua lại của chính mình (*)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Asset revaluation differences"
+msgstr "Chênh lệch đánh giá lại tài sản"
+
+#. module: l10n_vn_tt99_statements
+msgid "Foreign exchange differences"
+msgstr "Chênh lệch tỷ giá hối đoái"
+
+#. module: l10n_vn_tt99_statements
+msgid "Investment and development fund"
+msgstr "Quỹ đầu tư phát triển"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other funds belonging to owners' equity"
+msgstr "Quỹ khác thuộc vốn chủ sở hữu"
+
+#. module: l10n_vn_tt99_statements
+msgid "Accumulated undistributed profit to the end of the prior period"
+msgstr "LNST chưa phân phối luỹ kế đến cuối kỳ trước"
+
+#. module: l10n_vn_tt99_statements
+msgid "Undistributed profit of the current period"
+msgstr "LNST chưa phân phối kỳ này"
+
+#. module: l10n_vn_tt99_statements
+msgid "V. Notes to the income statement (B02-DN)"
+msgstr "V. Thông tin bổ sung cho các khoản mục trình bày trong báo cáo kết quả hoạt động kinh doanh"
+
+#. module: l10n_vn_tt99_statements
+msgid "1. Revenue from sales and services"
+msgstr "1. Doanh thu bán hàng và cung cấp dịch vụ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Revenue from sales of goods and rendering of services"
+msgstr "Doanh thu bán hàng và cung cấp dịch vụ"
+
+#. module: l10n_vn_tt99_statements
+msgid "Revenue deductions"
+msgstr "Các khoản giảm trừ doanh thu"
+
+#. module: l10n_vn_tt99_statements
+msgid "2. Financial and other income"
+msgstr "2. Doanh thu hoạt động tài chính và thu nhập khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "Gain/loss on sale and disposal of investment property"
+msgstr "Lãi/lỗ của hoạt động bán, thanh lý bất động sản đầu tư"
+
+#. module: l10n_vn_tt99_statements
+msgid "Financial income"
+msgstr "Doanh thu hoạt động tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other income"
+msgstr "Thu nhập khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "3. Costs"
+msgstr "3. Chi phí"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cost of goods sold"
+msgstr "Giá vốn hàng bán"
+
+#. module: l10n_vn_tt99_statements
+msgid "Financial expenses"
+msgstr "Chi phí tài chính"
+
+#. module: l10n_vn_tt99_statements
+msgid "Selling expenses"
+msgstr "Chi phí bán hàng"
+
+#. module: l10n_vn_tt99_statements
+msgid "General and administrative expenses"
+msgstr "Chi phí quản lý doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "Other expenses"
+msgstr "Chi phí khác"
+
+#. module: l10n_vn_tt99_statements
+msgid "4. Corporate income tax expense"
+msgstr "4. Chi phí thuế thu nhập doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "Current corporate income tax expense"
+msgstr "Chi phí thuế thu nhập doanh nghiệp hiện hành"
+
+#. module: l10n_vn_tt99_statements
+msgid "Deferred corporate income tax expense"
+msgstr "Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+
+#. module: l10n_vn_tt99_statements
+msgid "5. Profit"
+msgstr "5. Lợi nhuận"
+
+#. module: l10n_vn_tt99_statements
+msgid "Accounting profit before tax"
+msgstr "Tổng lợi nhuận kế toán trước thuế"
+
+#. module: l10n_vn_tt99_statements
+msgid "Corporate income tax expense"
+msgstr "Chi phí thuế thu nhập doanh nghiệp"
+
+#. module: l10n_vn_tt99_statements
+msgid "B09-DN Notes to the Financial Statements"
+msgstr "Bản thuyết minh báo cáo tài chính (B09-DN)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Information"
+msgstr "Nội dung"
+
+#. module: l10n_vn_tt99_statements
+msgid "Inventory accounting system"
+msgstr "Phương pháp hạch toán hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "Printed in the notes to the financial statements (B09-DN), e.g. perpetual."
+msgstr "Ghi trong bản thuyết minh báo cáo tài chính (B09-DN), ví dụ: kê khai thường xuyên."
+
+#. module: l10n_vn_tt99_statements
+msgid "Inventory valuation method"
+msgstr "Phương pháp tính giá trị hàng tồn kho"
+
+#. module: l10n_vn_tt99_statements
+msgid "Printed in the notes to the financial statements (B09-DN), e.g. weighted average."
+msgstr "Ghi trong bản thuyết minh báo cáo tài chính (B09-DN), ví dụ: bình quân gia quyền."
+
+#. module: l10n_vn_tt99_statements
+msgid "Depreciation method"
+msgstr "Phương pháp khấu hao"
+
+#. module: l10n_vn_tt99_statements
+msgid "Printed in the notes to the financial statements (B09-DN), e.g. straight line."
+msgstr "Ghi trong bản thuyết minh báo cáo tài chính (B09-DN), ví dụ: đường thẳng."
+
+#. module: l10n_vn_tt99_statements
+msgid "Accounting policies printed in the notes to the financial statements (B09-DN)."
+msgstr "Chính sách kế toán ghi trong bản thuyết minh báo cáo tài chính (B09-DN)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Accounting policies not filled in (Settings > Accounting > Ledgerline - Vietnam): %(policies)s."
+msgstr "Chưa nhập chính sách kế toán (Thiết lập > Kế toán > Ledgerline - Việt Nam): %(policies)s."
+
+#. module: l10n_vn_tt99_statements
+msgid "Note \"%(note)s\" (%(amount)s) differs from lines %(lines)s of %(statement)s (%(other)s) for %(period)s."
+msgstr "Thuyết minh \"%(note)s\" (%(amount)s) khác với các chỉ tiêu %(lines)s của %(statement)s (%(other)s) trong %(period)s."
+
+#. module: l10n_vn_tt99_statements
+msgid "NOTES TO THE FINANCIAL STATEMENTS"
+msgstr "BẢN THUYẾT MINH BÁO CÁO TÀI CHÍNH"
+
+#. module: l10n_vn_tt99_statements
+msgid "Form No. B 09 - DN"
+msgstr "Mẫu số B 09 - DN"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam B09-DN Handler"
+msgstr "Bộ xử lý B09-DN Việt Nam"
+
+#. module: l10n_vn_tt99_statements
+msgid "Annual statement"
+msgstr "Báo cáo năm"
+
+#. module: l10n_vn_tt99_statements
+msgid "Quarterly statement"
+msgstr "Báo cáo quý"
+
+#. module: l10n_vn_tt99_statements
+msgid "Half-year statement"
+msgstr "Báo cáo bán niên"
+
+#. module: l10n_vn_tt99_statements
+msgid "Vietnam statements B01-DN, B02-DN, B03-DN and notes B09-DN (Circular 99/2025/TT-BTC), printed in the legal layout"
+msgstr "Báo cáo tài chính B01-DN, B02-DN, B03-DN và thuyết minh B09-DN (Thông tư 99/2025/TT-BTC), in theo mẫu pháp lý"
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash accounts with this tag are left out of cash (code 111) and shown as other short-term assets (165)."
+msgstr "Các TK tiền gắn nhãn này không tính vào Tiền (mã 111) mà trình bày ở Tài sản ngắn hạn khác (mã 165)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash accounts with this tag are left out of cash (code 111) and shown as other long-term assets (274)."
+msgstr "Các TK tiền gắn nhãn này không tính vào Tiền (mã 111) mà trình bày ở Tài sản dài hạn khác (mã 274)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Cash that the company cannot use freely (escrow, deposits pledged as security...) is not cash (code 111): tag its accounts to show it as an other short-term (165) or long-term (274) asset."
+msgstr "Tiền doanh nghiệp không được sử dụng tự do (tiền ký quỹ, tiền gửi cầm cố đảm bảo...) không phải là Tiền (mã 111): gắn nhãn cho các TK đó để trình bày ở Tài sản ngắn hạn khác (165) hoặc Tài sản dài hạn khác (274)."
+
+#. module: l10n_vn_tt99_statements
+msgid "Restricted cash accounts tag (long term)"
+msgstr "Nhãn TK tiền bị hạn chế sử dụng (dài hạn)"
+
+#. module: l10n_vn_tt99_statements
+msgid "Restricted cash accounts tag (short term)"
+msgstr "Nhãn TK tiền bị hạn chế sử dụng (ngắn hạn)"

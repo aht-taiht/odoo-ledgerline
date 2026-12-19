@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_ledgerline_report_cache_manager,ledgerline.report.cache manager,ledgerline.report.cache,account.group_account_manager,r,
+ledgerline_report_cache_company_rule,Report cache: allowed companies,ledgerline.report.cache,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_ledger_change_manager,ledgerline.ledger.change manager,ledgerline.ledger.change,account.group_account_manager,r,
+ledgerline_ledger_change_company_rule,Ledger change log: allowed companies,ledgerline.ledger.change,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_export_job_own,ledgerline.export.job own,ledgerline.export.job,account.group_account_readonly,crud,"[('user_id', '=', user.id)]"
+access_ledgerline_export_job_manager,ledgerline.export.job manager,ledgerline.export.job,account.group_account_manager,crud,
+ledgerline_export_job_company_rule,Exports: allowed companies,ledgerline.export.job,,crud,"[('company_id', 'in', company_ids)]"

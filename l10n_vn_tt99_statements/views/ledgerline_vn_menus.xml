@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The statements hang under TT99 > Financial reports of l10n_vn_tt99_core. -->
+    <menuitem id="ledgerline_vn_menu_b01" action="ledgerline_vn_report_action_b01"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh" sequence="10" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_vn_menu_b02" action="ledgerline_vn_report_action_b02"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh" sequence="20" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_vn_menu_b03" action="ledgerline_vn_report_action_b03"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh" sequence="30" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_vn_menu_b09" action="ledgerline_vn_report_action_b09"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh" sequence="35" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_vn_menu_trial_balance" action="ledgerline_vn_report_action_trial_balance"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh" sequence="40" groups="account.group_account_readonly"/>
+</odoo>

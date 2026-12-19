@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ledgerline_reports_menu_balance_sheet" action="ledgerline_report_action_balance_sheet"
+              parent="account.account_reports_legal_statements_menu" sequence="10" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_profit_loss" action="ledgerline_report_action_profit_loss"
+              parent="account.account_reports_legal_statements_menu" sequence="20" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_cash_flow" action="ledgerline_report_action_cash_flow"
+              parent="account.account_reports_legal_statements_menu" sequence="30" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_ledgers" name="Ledgers" parent="account.menu_finance_reports" sequence="2"
+              groups="account.group_account_readonly">
+        <menuitem id="ledgerline_reports_menu_general_ledger" action="ledgerline_report_action_general_ledger"
+                  sequence="10" groups="account.group_account_readonly"/>
+        <menuitem id="ledgerline_reports_menu_trial_balance" action="ledgerline_report_action_trial_balance"
+                  sequence="20" groups="account.group_account_readonly"/>
+        <menuitem id="ledgerline_reports_menu_journal" action="ledgerline_report_action_journal"
+                  sequence="30" groups="account.group_account_readonly"/>
+        <menuitem id="ledgerline_reports_menu_bank_reconciliation" action="ledgerline_report_action_bank_reconciliation"
+                  sequence="40" groups="account.group_account_readonly"/>
+    </menuitem>
+    <menuitem id="ledgerline_reports_menu_partner_ledger" action="ledgerline_report_action_partner_ledger"
+              parent="account.account_reports_partners_reports_menu" sequence="10" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_aged_receivable" action="ledgerline_report_action_aged_receivable"
+              parent="account.account_reports_partners_reports_menu" sequence="20" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_aged_payable" action="ledgerline_report_action_aged_payable"
+              parent="account.account_reports_partners_reports_menu" sequence="30" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_tax" action="ledgerline_report_action_tax"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="10" groups="account.group_account_readonly"/>
+    <menuitem id="ledgerline_reports_menu_my_exports" action="ledgerline_export_job_action"
+              parent="account.menu_finance_reports" sequence="99" groups="account.group_account_readonly"/>
+</odoo>

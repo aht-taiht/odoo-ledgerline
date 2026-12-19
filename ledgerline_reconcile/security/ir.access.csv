@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+access_ledgerline_match_suggestion_readonly,match suggestion readonly,ledgerline.match.suggestion,account.group_account_readonly,r,
+access_ledgerline_match_suggestion_basic,match suggestion basic,ledgerline.match.suggestion,account.group_account_basic,crud,
+access_ledgerline_match_suggestion_manager,match suggestion manager,ledgerline.match.suggestion,account.group_account_manager,crud,
+ledgerline_match_suggestion_company_rule,match suggestion multi-company,ledgerline.match.suggestion,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_automatch_run_readonly,auto-match run readonly,ledgerline.automatch.run,account.group_account_readonly,r,
+access_ledgerline_automatch_run_basic,auto-match run basic,ledgerline.automatch.run,account.group_account_basic,cr,
+access_ledgerline_automatch_run_manager,auto-match run manager,ledgerline.automatch.run,account.group_account_manager,crud,
+ledgerline_automatch_run_company_rule,auto-match run multi-company,ledgerline.automatch.run,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_automatch_error_readonly,auto-match error readonly,ledgerline.automatch.error,account.group_account_readonly,r,
+access_ledgerline_automatch_error_basic,auto-match error basic,ledgerline.automatch.error,account.group_account_basic,cr,
+access_ledgerline_automatch_error_manager,auto-match error manager,ledgerline.automatch.error,account.group_account_manager,crud,
+ledgerline_automatch_error_company_rule,auto-match error multi-company,ledgerline.automatch.error,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_import_mapping_readonly,import mapping readonly,ledgerline.import.mapping,account.group_account_readonly,r,
+access_ledgerline_import_mapping_basic,import mapping basic,ledgerline.import.mapping,account.group_account_basic,cru,
+access_ledgerline_import_mapping_user,import mapping full accounting,ledgerline.import.mapping,account.group_account_user,crud,
+access_ledgerline_import_mapping_manager,import mapping manager,ledgerline.import.mapping,account.group_account_manager,crud,
+ledgerline_import_mapping_company_rule,import mapping multi-company,ledgerline.import.mapping,,crud,"[('company_id', 'in', company_ids)]"
+access_ledgerline_statement_import_basic,statement import basic,ledgerline.statement.import,account.group_account_basic,crud,
+access_ledgerline_statement_import_column_basic,statement import column basic,ledgerline.statement.import.column,account.group_account_basic,crud,
+access_ledgerline_statement_import_line_basic,statement import line basic,ledgerline.statement.import.line,account.group_account_basic,crud,
+ledgerline_statement_import_own_rule,statement import: own records,ledgerline.statement.import,,crud,"[('create_uid', '=', user.id)]"
+ledgerline_statement_import_column_own_rule,statement import column: own records,ledgerline.statement.import.column,,crud,"[('create_uid', '=', user.id)]"
+ledgerline_statement_import_line_own_rule,statement import line: own records,ledgerline.statement.import.line,,crud,"[('create_uid', '=', user.id)]"
+access_ledgerline_reconcile_wizard_user,reconcile wizard user,ledgerline.reconcile.wizard,account.group_account_user,crud,
+access_ledgerline_reconcile_wizard_manager,reconcile wizard manager,ledgerline.reconcile.wizard,account.group_account_manager,crud,
+ledgerline_reconcile_wizard_own_rule,reconcile wizard: own records,ledgerline.reconcile.wizard,,crud,"[('create_uid', '=', user.id)]"

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_profit_loss" model="account.report">
+        <field name="name">Profit and Loss</field>
+        <field name="ledgerline_handler">ledgerline.report.handler</field>
+        <field name="availability_condition">always</field>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="column_ids">
+            <record id="report_profit_loss_column_balance" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+    </record>
+
+        <record id="report_profit_loss_line_rev" model="account.report.line">
+            <field name="name">Revenue</field>
+            <field name="code">REV</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">210</field>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_rev_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'income')]</field>
+                    <field name="subformula">-sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_cor" model="account.report.line">
+            <field name="name">Cost of Revenue</field>
+            <field name="code">COR</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">220</field>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_cor_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'expense_direct_cost')]</field>
+                    <field name="subformula">sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_gp" model="account.report.line">
+            <field name="name">Gross Profit</field>
+            <field name="code">GP</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">230</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_gp_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">REV.balance - COR.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_oi" model="account.report.line">
+            <field name="name">Other Income</field>
+            <field name="code">OI</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">240</field>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_oi_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'income_other')]</field>
+                    <field name="subformula">-sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_exp" model="account.report.line">
+            <field name="name">Expenses</field>
+            <field name="code">EXP</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">250</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_exp_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">OPEX.balance + DEP.balance + OEX.balance</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_opex" model="account.report.line">
+            <field name="name">Expenses</field>
+            <field name="code">OPEX</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">260</field>
+            <field name="parent_id" ref="report_profit_loss_line_exp"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_opex_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'expense')]</field>
+                    <field name="subformula">sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_dep" model="account.report.line">
+            <field name="name">Depreciation</field>
+            <field name="code">DEP</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">270</field>
+            <field name="parent_id" ref="report_profit_loss_line_exp"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_dep_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'expense_depreciation')]</field>
+                    <field name="subformula">sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_oex" model="account.report.line">
+            <field name="name">Other Expenses</field>
+            <field name="code">OEX</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">280</field>
+            <field name="parent_id" ref="report_profit_loss_line_exp"/>
+            <field name="groupby">account_id</field>
+            <field name="foldability">foldable</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_oex_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">domain</field>
+                    <field name="formula">[('account_id.account_type', '=', 'expense_other')]</field>
+                    <field name="subformula">sum</field>
+                </record>
+            </field>
+        </record>
+        <record id="report_profit_loss_line_nep" model="account.report.line">
+            <field name="name">Net Profit</field>
+            <field name="code">NEP</field>
+            <field name="report_id" ref="report_profit_loss"/>
+            <field name="sequence">290</field>
+            <field name="expression_ids">
+                <record id="report_profit_loss_line_nep_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">GP.balance + OI.balance - EXP.balance</field>
+                </record>
+            </field>
+        </record>
+</odoo>

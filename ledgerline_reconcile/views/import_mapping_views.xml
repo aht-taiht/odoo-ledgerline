@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-08 Import Mappings -->
+    <record id="ledgerline_import_mapping_view_list" model="ir.ui.view">
+        <field name="name">ledgerline.import.mapping.list</field>
+        <field name="model">ledgerline.import.mapping</field>
+        <field name="arch" type="xml">
+            <list string="Import mappings">
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="file_kind"/>
+                <field name="columns_mapped"/>
+                <field name="last_used_at"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_import_mapping_view_form" model="ir.ui.view">
+        <field name="name">ledgerline.import.mapping.form</field>
+        <field name="model">ledgerline.import.mapping</field>
+        <field name="arch" type="xml">
+            <form string="Import mapping">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. VCB statement (XLSX)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="journal_id"/>
+                            <field name="file_kind"/>
+                            <field name="header_row"/>
+                            <field name="skip_rows"/>
+                            <field name="sheet_name" invisible="file_kind != 'xlsx'"/>
+                            <field name="encoding" invisible="file_kind != 'csv'"/>
+                            <field name="delimiter" invisible="file_kind != 'csv'"/>
+                        </group>
+                        <group>
+                            <field name="date_format"/>
+                            <field name="decimal_separator"/>
+                            <field name="thousands_separator"/>
+                            <field name="amount_mode"/>
+                            <field name="invert_sign"/>
+                            <field name="last_used_at" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Columns" name="columns">
+                            <field name="column_summary" nolabel="1"/>
+                            <p class="text-muted">Columns are updated when you import a file with this mapping
+                                and keep "Update template" checked.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ledgerline_import_mapping_view_search" model="ir.ui.view">
+        <field name="name">ledgerline.import.mapping.search</field>
+        <field name="model">ledgerline.import.mapping</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_journal" string="Journal" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_import_mapping_action" model="ir.actions.act_window">
+        <field name="name">Import Mappings</field>
+        <field name="res_model">ledgerline.import.mapping</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No saved mappings</p>
+            <p>Mappings are saved when you import a statement, so the next file from the same bank imports in one click.</p>
+        </field>
+    </record>
+</odoo>

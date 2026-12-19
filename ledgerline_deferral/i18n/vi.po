@@ -1,0 +1,1285 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 00:00+0000\n"
+"PO-Revision-Date: 2026-12-03 00:00+0000\n"
+"Last-Translator: Ledgerline\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "%(count)s deferral entries created, from %(first)s to %(last)s."
+msgstr "%(count)s bút toán phân bổ đã tạo, từ %(first)s đến %(last)s."
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,description:base.module_ledgerline_deferral
+msgid ""
+"====================\n"
+"Ledgerline Deferrals\n"
+"====================\n"
+"\n"
+"Spread prepaid expenses and deferred revenue over the periods they cover, in\n"
+"Odoo 20 Community.\n"
+"\n"
+"What it does\n"
+"============\n"
+"\n"
+"* Add a **Start Date** and **End Date** on bill or invoice lines (the columns\n"
+"  appear once *Settings › Accounting › Ledgerline — Deferrals* is enabled).\n"
+"* On validation, Ledgerline creates one deferral entry that moves the line to\n"
+"  the prepaid expense or deferred revenue account, plus one recognition entry\n"
+"  per period. Future entries are left as drafts that Community posts on their\n"
+"  date (the standard *Auto-post draft entries* cron).\n"
+"* Days, Months and Full months computations, monthly, quarterly or yearly\n"
+"  periods, with the rounding absorbed by the last period.\n"
+"* Reset the document to draft (or cancel it) and the deferral entries are\n"
+"  removed, cancelled or reversed following the Community rules for locked and\n"
+"  hashed periods.\n"
+"* A credit note copies the dates of the original line and gets its own reverse\n"
+"  schedule; it never rewrites the schedule of the original document.\n"
+"* **Deferred Expense** and **Deferred Revenue** reports show Total, Before,\n"
+"  Current period and Later per account and document, with a banner when the\n"
+"  entries differ from the schedule.\n"
+"* Manual mode: generate one grouped period-end entry (and its first-day\n"
+"  reversal) from the report with **Generate entries**.\n"
+"\n"
+"Notes\n"
+"=====\n"
+"\n"
+"* Deferral entries are normal journal entries in the company currency. They\n"
+"  carry no taxes and keep the analytic distribution of the invoice line.\n"
+"* Background generation runs as OdooBot through the\n"
+"  *Ledgerline: generate deferral entries* cron. Keep the Community\n"
+"  *Auto-post draft entries* cron enabled if you want future recognition\n"
+"  entries to be posted automatically on their date.\n"
+"* Do not install another deferral application in the same database: two\n"
+"  schedules would post twice.\n"
+"* Uninstalling removes the columns and the link between documents and entries;\n"
+"  the entries themselves remain valid journal entries and continue to post on\n"
+"  their date. Reset documents that are still deferred before uninstalling.\n"
+"\n"
+"License: LGPL-3.\n"
+msgstr ""
+"====================\n"
+"Phân bổ Ledgerline\n"
+"====================\n"
+"\n"
+"Phân bổ chi phí trả trước và doanh thu chờ phân bổ qua các kỳ mà chúng bao phủ,\n"
+"trong Odoo 20 Community.\n"
+"\n"
+"Chức năng\n"
+"=========\n"
+"\n"
+"* Thêm **Ngày bắt đầu** và **Ngày kết thúc** trên dòng hoá đơn NCC hoặc hoá đơn (các cột\n"
+"  xuất hiện khi bật *Cài đặt › Kế toán › Ledgerline — Phân bổ*).\n"
+"* Khi xác nhận, Ledgerline tạo một bút toán phân bổ chuyển dòng sang\n"
+"  tài khoản chi phí trả trước hoặc doanh thu chờ phân bổ, cùng một bút toán ghi nhận\n"
+"  mỗi kỳ. Các bút toán tương lai để ở trạng thái nháp và Community ghi sổ vào đúng\n"
+"  ngày (cron *Tự động ghi sổ bút toán nháp* tiêu chuẩn).\n"
+"* Cách tính Ngày, Tháng và Tháng đầy đủ, kỳ tháng, quý hoặc năm,\n"
+"  phần làm tròn dồn vào kỳ cuối.\n"
+"* Đặt lại chứng từ về nháp (hoặc huỷ) thì bút toán phân bổ được\n"
+"  gỡ, huỷ hoặc đảo theo quy tắc của Community cho kỳ đã khoá và kỳ đã băm.\n"
+"* Hoá đơn điều chỉnh sao chép ngày của dòng gốc và có lịch đảo riêng;\n"
+"  không bao giờ ghi lại lịch của chứng từ gốc.\n"
+"* Báo cáo **Chi phí trả trước** và **Doanh thu chờ phân bổ** hiển thị Tổng, Trước,\n"
+"  Kỳ này và Sau theo tài khoản và chứng từ, kèm banner khi bút toán\n"
+"  lệch so với lịch.\n"
+"* Chế độ thủ công: tạo một bút toán cuối kỳ gộp (và bút toán đảo ngày đầu)\n"
+"  từ báo cáo bằng **Tạo bút toán**.\n"
+"\n"
+"Ghi chú\n"
+"=======\n"
+"\n"
+"* Bút toán phân bổ là bút toán chuẩn bằng đồng tiền công ty. Chúng\n"
+"  không mang thuế và giữ phân bổ analytic của dòng hoá đơn.\n"
+"* Tạo ở chế độ nền chạy bằng OdooBot qua cron\n"
+"  *Ledgerline: tạo bút toán phân bổ*. Giữ cron *Tự động ghi sổ bút toán nháp*\n"
+"  của Community nếu muốn các bút toán ghi nhận tương lai được ghi sổ tự động\n"
+"  vào đúng ngày.\n"
+"* Không cài thêm ứng dụng phân bổ khác trong cùng cơ sở dữ liệu: hai\n"
+"  lịch sẽ ghi sổ hai lần.\n"
+"* Gỡ cài đặt sẽ xoá các cột và liên kết giữa chứng từ và bút toán;\n"
+"  bản thân bút toán vẫn là bút toán hợp lệ và tiếp tục được ghi sổ vào\n"
+"  ngày của chúng. Đặt lại các chứng từ còn phân bổ trước khi gỡ cài đặt.\n"
+"\n"
+"Giấy phép: LGPL-3.\n"
+""
+
+#. module: ledgerline_deferral
+#: model:ir.model.constraint,message:ledgerline_deferral.constraint_ledgerline_deferral_batch_active_unique
+msgid ""
+"A period-end deferral entry already exists for this date. Replace it from "
+"the report."
+msgstr "Đã có bút toán phân bổ cuối kỳ cho ngày này. Hãy thay thế từ báo cáo."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__account_id
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Mẫu hệ thống tài khoản"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction
+msgid "Action Needed"
+msgstr "Tác vụ cần thiết"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__state__active
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_move_action
+msgid ""
+"Add a start and end date on invoice lines to spread their amount over "
+"several periods."
+msgstr "Thêm ngày bắt đầu và ngày kết thúc trên dòng hoá đơn để phân bổ số tiền qua nhiều kỳ."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_move_ids
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_move_ids
+msgid "All Deferral Entries"
+msgstr "Tất cả bút toán phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__amount
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__amount_total
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__amount_total
+msgid "Amount Total"
+msgstr "Tổng số tiền"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+msgid ""
+"An active period-end deferral entry cannot be deleted. Replace it from the "
+"report."
+msgstr "Không thể xoá bút toán phân bổ cuối kỳ đang hoạt động. Hãy thay thế từ báo cáo."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid ""
+"An entry already exists for %(date)s. Tick 'Replace the existing entry' to "
+"replace it."
+msgstr "Đã có bút toán cho ngày %(date)s. Chọn \"Thay thế bút toán hiện có\" để thay thế."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "An entry already exists for this date."
+msgstr "Đã có bút toán cho ngày này."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "Phân bổ phân tích"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số lượng tệp đính kèm"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_before
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_before
+msgid "Before"
+msgstr "Trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_res_company
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__company_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__create_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__create_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__create_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Credit"
+msgstr "Có"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__currency_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__currency_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_current
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_current
+msgid "Current period"
+msgstr "Kỳ này"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__date_from
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__date_from
+msgid "Date From"
+msgstr "Từ ngày"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__day
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__day
+msgid "Days"
+msgstr "Ngày"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Debit"
+msgstr "Nợ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__origin
+msgid "Deferral"
+msgstr "Phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__deferral_account_id
+msgid "Deferral Account"
+msgstr "Tài khoản phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_move_action
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_move_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_move_count
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_entries
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_list
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral Entries"
+msgstr "Bút toán phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_role
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_role
+msgid "Deferral Type"
+msgstr "Loại phân bổ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Deferral at %(date)s"
+msgstr "Phân bổ ngày %(date)s"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral entries are being generated."
+msgstr "Đang tạo bút toán phân bổ."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferral entries could not be generated. See the message below."
+msgstr "Không thể tạo bút toán phân bổ. Xem thông báo bên dưới."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral entries could not be generated: %(error)s"
+msgstr "Không thể tạo bút toán phân bổ: %(error)s"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Deferral entries differ from the schedule by %(amount)s. An entry was "
+"probably changed manually."
+msgstr "Bút toán phân bổ lệch so với lịch %(amount)s. Có thể một bút toán đã bị sửa tay."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Deferral entries for %(document)s are being generated in the background."
+msgstr "Bút toán phân bổ cho %(document)s đang được tạo ở chế độ nền."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Deferral entries removed: %(deleted)s deleted, %(cancelled)s cancelled, "
+"%(reversed)s reversed."
+msgstr "Đã gỡ bút toán phân bổ: xoá %(deleted)s, huỷ %(cancelled)s, đảo %(reversed)s."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_account_invoice_filter_ledgerline_deferral
+msgid "Deferral failed"
+msgstr "Phân bổ thất bại"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_kind
+msgid "Deferral kind derived from the account type."
+msgstr "Loại phân bổ suy ra từ loại tài khoản."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral of %(document)s"
+msgstr "Phân bổ của %(document)s"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Deferral of %(document)s (%(index)s/%(count)s)"
+msgstr "Phân bổ của %(document)s (%(index)s/%(count)s)"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__unwind
+msgid "Deferral reversal"
+msgstr "Đảo bút toán phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__group_ledgerline_deferral
+msgid "Deferrals"
+msgstr "Phân bổ trả trước"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_account_invoice_filter_ledgerline_deferral
+msgid "Deferred"
+msgstr "Phân bổ trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_origin_move_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_origin_move_id
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Deferred Document"
+msgstr "Chứng từ phân bổ"
+
+#. module: ledgerline_deferral
+#: model:account.report,name:ledgerline_deferral.report_deferred_expense
+#: model:ir.actions.client,name:ledgerline_deferral.ledgerline_report_action_deferred_expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move_line__ledgerline_deferral_kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__kind__expense
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_generate_wizard__kind__expense
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_expense
+msgid "Deferred Expense"
+msgstr "Chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred_expense
+msgid "Deferred Expense Handler"
+msgstr "Bộ xử lý chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred Expense report"
+msgstr "Báo cáo chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred
+msgid "Deferred Report Handler"
+msgstr "Bộ xử lý báo cáo phân bổ"
+
+#. module: ledgerline_deferral
+#: model:account.report,name:ledgerline_deferral.report_deferred_revenue
+#: model:ir.actions.client,name:ledgerline_deferral.ledgerline_report_action_deferred_revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move_line__ledgerline_deferral_kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__kind__revenue
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_generate_wizard__kind__revenue
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_revenue
+msgid "Deferred Revenue"
+msgstr "Doanh thu chưa thực hiện"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_handler_deferred_revenue
+msgid "Deferred Revenue Handler"
+msgstr "Bộ xử lý doanh thu chờ phân bổ"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred Revenue report"
+msgstr "Báo cáo doanh thu chờ phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_source_line_id
+msgid "Deferred Source Line"
+msgstr "Dòng nguồn phân bổ"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Deferred expense"
+msgstr "Chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_account_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_account_id
+msgid "Deferred expense account"
+msgstr "Tài khoản chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_journal_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_journal_id
+msgid "Deferred expense journal"
+msgstr "Nhật ký chi phí trả trước"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+msgid "Deferred expenses"
+msgstr "Chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred expenses:"
+msgstr "Chi phí trả trước:"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Deferred lines"
+msgstr "Dòng phân bổ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Deferred revenue"
+msgstr "Doanh thu chưa thực hiện"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_account_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_account_id
+msgid "Deferred revenue account"
+msgstr "Tài khoản doanh thu chờ phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_journal_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_journal_id
+msgid "Deferred revenue journal"
+msgstr "Nhật ký doanh thu chờ phân bổ"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Deferred revenue:"
+msgstr "Doanh thu chờ phân bổ:"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Discard"
+msgstr "Huỷ bỏ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_expense__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_revenue__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__display_name
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Documents changed since the entry of %(date)s (difference %(amount)s). "
+"Generate again to replace it."
+msgstr "Chứng từ đã thay đổi so với bút toán ngày %(date)s (chênh lệch %(amount)s). Hãy tạo lại để thay thế."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "End"
+msgstr "Kết thúc"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_end_date
+msgid "End Date"
+msgstr "Ngày kết thúc"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_form
+msgid "Entries"
+msgstr "Bút toán"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid "Entries cannot be dated on %(date)s: %(locks)s."
+msgstr "Không thể ghi ngày bút toán %(date)s: %(locks)s."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Entries cannot be posted in a locked period."
+msgstr "Không thể ghi sổ bút toán trong kỳ đã khoá."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__date
+msgid "Entry date"
+msgstr "Ngày bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__existing_batch_id
+msgid "Existing entry"
+msgstr "Bút toán hiện có"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_method
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_method
+msgid "Expense computation"
+msgstr "Cách tính chi phí"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_periodicity
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_periodicity
+msgid "Expense period"
+msgstr "Kỳ chi phí"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__failed
+msgid "Failed"
+msgstr "Thất bại"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_start_date
+msgid ""
+"First day covered by this line. Set an end date to spread the amount over "
+"the periods in between."
+msgstr "Ngày đầu tiên dòng này bao phủ. Đặt ngày kết thúc để phân bổ số tiền qua các kỳ ở giữa."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Fix the deferral of %(document)s"
+msgstr "Sửa phân bổ của %(document)s"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__full_months
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__full_months
+msgid "Full months"
+msgstr "Tháng đầy đủ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_future_posting
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_future_posting
+msgid "Future deferral entries"
+msgstr "Bút toán phân bổ tương lai"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Future entries:"
+msgstr "Bút toán tương lai:"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_generate_wizard
+msgid "Generate Period-end Deferral Entries"
+msgstr "Tạo bút toán phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_mode
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_mode
+msgid "Generate deferred expenses"
+msgstr "Tạo chi phí trả trước"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_mode
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_mode
+msgid "Generate deferred revenue"
+msgstr "Tạo doanh thu chờ phân bổ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Generate entries"
+msgstr "Tạo bút toán"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_generate_wizard_action
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Generate period-end entries"
+msgstr "Tạo bút toán cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__generated
+msgid "Generated"
+msgstr "Đã tạo"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_chart_template__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_expense__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_handler_deferred_revenue__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu chọn, bạn cần chú ý tới các tin nhắn mới."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu chọn, một số tin nhắn sẽ có lỗi gửi."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_source_line_id
+msgid "Invoice line whose schedule produced this deferral entry line."
+msgstr "Dòng hoá đơn có lịch tạo ra dòng bút toán phân bổ này."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_origin_move_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move__ledgerline_deferral_origin_move_id
+msgid "Invoice or bill whose schedule produced this deferral entry."
+msgstr "Hoá đơn hoặc hoá đơn NCC có lịch tạo ra bút toán phân bổ này."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__journal_id
+msgid "Journal"
+msgstr "Sổ nhật ký"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_move
+msgid "Journal Entry"
+msgstr "Bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_account_move_line
+msgid "Journal Item"
+msgstr "Hạng mục bút toán"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Journal items"
+msgstr "Hạng mục bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_company__ledgerline_deferral_expense_journal_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_expense_journal_id
+msgid ""
+"Journal of the entries that move bill lines to the deferred expense account."
+msgstr "Nhật ký của các bút toán chuyển dòng hoá đơn NCC sang tài khoản chi phí trả trước."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_journal_id
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_journal_id
+msgid ""
+"Journal of the entries that move invoice lines to the deferred revenue "
+"account."
+msgstr "Nhật ký của các bút toán chuyển dòng hoá đơn sang tài khoản doanh thu chờ phân bổ."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__kind
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Kind"
+msgstr "Loại"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Label"
+msgstr "Nhãn"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__write_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__write_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__write_date
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move_line__ledgerline_deferral_end_date
+msgid "Last day covered by this line."
+msgstr "Ngày cuối cùng dòng này bao phủ."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_later
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_later
+msgid "Later"
+msgstr "Để sau"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_batch_id
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_batch_id
+msgid "Ledgerline Deferral Batch"
+msgstr "Lô phân bổ Ledgerline"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_kind
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_kind
+msgid "Ledgerline Deferral Kind"
+msgstr "Loại phân bổ Ledgerline"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_state
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move__ledgerline_deferral_state
+msgid "Ledgerline Deferral State"
+msgstr "Trạng thái phân bổ Ledgerline"
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,shortdesc:base.module_ledgerline_deferral
+msgid "Ledgerline Deferrals"
+msgstr "Phân bổ Ledgerline"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Ledgerline — Deferrals"
+msgstr "Ledgerline — Phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.actions.server,name:ledgerline_deferral.ir_cron_ledgerline_deferral_generate_ir_actions_server
+msgid "Ledgerline: generate deferral entries"
+msgstr "Ledgerline: tạo bút toán phân bổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__line_ids
+msgid "Line"
+msgstr "Dòng"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Line '%(line)s' has deferral dates but its account %(account)s is not an "
+"income or expense account."
+msgstr "Dòng '%(line)s' có ngày phân bổ nhưng tài khoản %(account)s không phải tài khoản doanh thu hoặc chi phí."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Line '%(line)s' was not deferred: its whole period falls in the invoice "
+"period."
+msgstr "Dòng '%(line)s' không được phân bổ: toàn bộ kỳ của dòng nằm trong kỳ hoá đơn."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Lines"
+msgstr "Chi tiết"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__lock_message
+msgid "Lock Message"
+msgstr "Thông báo khoá"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid ""
+"Manual mode posts one grouped entry per period from the Deferred Expense "
+"report."
+msgstr "Chế độ thủ công ghi một bút toán gộp mỗi kỳ từ báo cáo chi phí trả trước."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid ""
+"Manual mode posts one grouped entry per period from the Deferred Revenue "
+"report."
+msgstr "Chế độ thủ công ghi một bút toán gộp mỗi kỳ từ báo cáo doanh thu chờ phân bổ."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_mode__manual
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_mode__manual
+msgid "Manually, from the report"
+msgstr "Thủ công, từ báo cáo"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Month"
+msgstr "Tháng"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__month
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__month
+msgid "Monthly"
+msgstr "Hàng tháng"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_method__month
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_method__month
+msgid "Months"
+msgstr "Tháng"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__move_id
+msgid "Move"
+msgstr "Bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__move_data
+msgid "Move Data"
+msgstr "Dữ liệu bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_move_action
+msgid "No deferral entries yet"
+msgstr "Chưa có bút toán phân bổ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "No deferred lines to post for this date."
+msgstr "Không có dòng phân bổ để ghi cho ngày này."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "No deferred lines to post for this period."
+msgstr "Không có dòng phân bổ để ghi cho kỳ này."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_batch_action
+msgid "No period-end deferral entry yet"
+msgstr "Chưa có bút toán phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng tác vụ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn bị gửi lỗi"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_mode__on_validation
+msgid "On bill validation"
+msgstr "Khi xác nhận hoá đơn NCC"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_mode__on_validation
+msgid "On invoice validation"
+msgstr "Khi xác nhận hoá đơn"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Only an Accounting Administrator can generate period-end entries."
+msgstr "Chỉ quản trị viên kế toán mới có thể tạo bút toán cuối kỳ."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.actions.act_window,help:ledgerline_deferral.ledgerline_deferral_batch_action
+msgid "Open Deferred Expense or Deferred Revenue and use Generate entries."
+msgstr "Mở Chi phí trả trước hoặc Doanh thu chờ phân bổ và dùng Tạo bút toán."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Overdue drafts"
+msgstr "Bút toán nháp quá hạn"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Partner"
+msgstr "Đối tác"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_state__pending
+msgid "Pending"
+msgstr "Đang chờ"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_batch
+msgid "Period-end Deferral Entry"
+msgstr "Bút toán phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.model,name:ledgerline_deferral.model_ledgerline_deferral_generate_wizard_line
+msgid "Period-end Deferral Preview Line"
+msgstr "Dòng xem trước phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.actions.act_window,name:ledgerline_deferral.ledgerline_deferral_batch_action
+#: model:ir.ui.menu,name:ledgerline_deferral.ledgerline_deferral_menu_batches
+msgid "Period-end Deferrals"
+msgstr "Phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/ledgerline_deferral_batch.py:0
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__period
+msgid "Period-end deferral"
+msgstr "Phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__period_reversal
+msgid "Period-end deferral reversal"
+msgstr "Đảo phân bổ cuối kỳ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid ""
+"Period-end entry not generated for %(date)s. Use Generate entries to post "
+"it."
+msgstr "Chưa tạo bút toán cuối kỳ cho ngày %(date)s. Dùng Tạo bút toán để ghi sổ."
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_future_posting__at_date
+msgid "Post automatically on their date"
+msgstr "Tự động ghi sổ vào ngày của bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_future_posting__now
+msgid "Post immediately"
+msgstr "Ghi sổ ngay"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Posted"
+msgstr "Đã vào sổ"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__preview_move_data
+msgid "Preview Move Data"
+msgstr "Xem trước dữ liệu bút toán"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__quarter
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__quarter
+msgid "Quarterly"
+msgstr "Hàng quý"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__recognition
+msgid "Recognition"
+msgstr "Ghi nhận"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__replace_existing
+msgid "Replace Existing"
+msgstr "Thay thế bút toán hiện có"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "Replace the existing entry"
+msgstr "Thay thế bút toán hiện có"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__ledgerline_deferral_batch__state__replaced
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_search
+msgid "Replaced"
+msgstr "Đã thay thế"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__report_options
+msgid "Report Options"
+msgstr "Tuỳ chọn báo cáo"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid "Reset the document to draft to change its deferral dates."
+msgstr "Đặt lại chứng từ về nháp để đổi ngày phân bổ."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Retry"
+msgstr "Thử lại"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_method
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_method
+msgid "Revenue computation"
+msgstr "Cách tính doanh thu"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_company__ledgerline_deferral_revenue_periodicity
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_res_config_settings__ledgerline_deferral_revenue_periodicity
+msgid "Revenue period"
+msgstr "Kỳ doanh thu"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__reversal_move_id
+msgid "Reversal Move"
+msgstr "Bút toán đảo"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Reversal of deferral at %(date)s"
+msgstr "Đảo phân bổ ngày %(date)s"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__account_move__ledgerline_deferral_role__reversed
+msgid "Reversed deferral"
+msgstr "Phân bổ đã đảo"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid ""
+"Set both the deferral start date and the deferral end date, or leave both "
+"empty."
+msgstr "Đặt cả ngày bắt đầu và ngày kết thúc phân bổ, hoặc để trống cả hai."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/wizard/ledgerline_deferral_generate_wizard.py:0
+msgid "Set the deferred %(kind)s account and journal in Settings first."
+msgstr "Trước tiên hãy đặt tài khoản và nhật ký %(kind)s trả trước trong Cài đặt."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Set the deferred %(kind)s account and journal in Settings to defer this "
+"document."
+msgstr "Đặt tài khoản và nhật ký %(kind)s trả trước trong Cài đặt để phân bổ chứng từ này."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"Set the deferred expense or revenue account and journal in Settings to defer"
+" invoice lines."
+msgstr "Đặt tài khoản và nhật ký chi phí trả trước hoặc doanh thu chờ phân bổ trong Cài đặt để phân bổ dòng hoá đơn."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__source_line_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard__source_line_count
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__source_line_count
+msgid "Source Line Count"
+msgstr "Số dòng nguồn"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_res_config_settings__group_ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.res_config_settings_view_form
+msgid "Spread bill and invoice lines over the periods they cover."
+msgstr "Phân bổ dòng hoá đơn NCC và hoá đơn qua các kỳ mà chúng bao phủ."
+
+#. module: ledgerline_deferral
+#: model:ir.module.module,summary:base.module_ledgerline_deferral
+msgid ""
+"Spread prepaid expenses and deferred revenue over the periods they cover"
+msgstr "Phân bổ chi phí trả trước và doanh thu chờ phân bổ qua các kỳ mà chúng bao phủ"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Start"
+msgstr "Bắt đầu"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_account_move_line__ledgerline_deferral_start_date
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.view_move_form_ledgerline_deferral
+msgid "Start Date"
+msgstr "Ngày bắt đầu"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_bank_statement_line__ledgerline_deferral_state
+#: model:ir.model.fields,help:ledgerline_deferral.field_account_move__ledgerline_deferral_state
+msgid "Status of the automatic deferral entries of this document."
+msgstr "Trạng thái bút toán phân bổ tự động của chứng từ này."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move_line.py:0
+msgid "The deferral end date must be on or after the start date."
+msgstr "Ngày kết thúc phân bổ phải bằng hoặc sau ngày bắt đầu."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid "The deferral journal must be a Miscellaneous Operations journal."
+msgstr "Nhật ký phân bổ phải là nhật ký Nghiệp vụ khác."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/res_company.py:0
+msgid ""
+"The deferred %(kind)s account cannot be an income, expense, receivable or "
+"payable account."
+msgstr "Tài khoản %(kind)s trả trước không thể là tài khoản doanh thu, chi phí, phải thu hoặc phải trả."
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_generate_wizard_view_form
+msgid "The following journal entries will be created"
+msgstr "Các bút toán sau sẽ được tạo"
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/models/account_move.py:0
+msgid ""
+"This entry is part of the deferral of %(document)s. Reset the document to "
+"draft to remove its deferral entries."
+msgstr "Bút toán này thuộc phân bổ của %(document)s. Đặt lại chứng từ về nháp để gỡ bút toán phân bổ."
+
+#. module: ledgerline_deferral
+#. odoo-python
+#: code:addons/ledgerline_deferral/handlers/deferred.py:0
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_expense_column_total
+#: model:account.report.column,name:ledgerline_deferral.report_deferred_revenue_column_total
+msgid "Total"
+msgstr "Tổng"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_batch_view_list
+msgid "Total deferred"
+msgstr "Tổng phân bổ"
+
+#. module: ledgerline_deferral
+#: model_terms:ir.ui.view,arch_db:ledgerline_deferral.ledgerline_deferral_move_view_search
+msgid "Type"
+msgstr "Loại"
+
+#. module: ledgerline_deferral
+#: model:res.groups,name:ledgerline_deferral.group_ledgerline_deferral
+msgid "Use deferrals (Ledgerline)"
+msgstr "Dùng phân bổ trả trước (Ledgerline)"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_batch__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields,field_description:ledgerline_deferral.field_ledgerline_deferral_generate_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Wizard"
+
+#. module: ledgerline_deferral
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_expense_periodicity__year
+#: model:ir.model.fields.selection,name:ledgerline_deferral.selection__res_company__ledgerline_deferral_revenue_periodicity__year
+msgid "Yearly"
+msgstr "Hàng năm"

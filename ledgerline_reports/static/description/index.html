@@ -1,0 +1,134 @@
+<!-- Ledgerline Reports - Odoo Apps Store description. No script tag, no form, no on*= handler. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Ledgerline Reports</h1>
+      <p class="lead" style="font-size:20px;">Financial statements for Odoo Community that stay
+      responsive when the ledger grows to hundreds of thousands of lines.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_general_ledger.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="General Ledger"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>On Odoo Community the standard accounting reports reload the whole ledger for every
+      period and every comparison column. On a company with a few hundred thousand journal
+      items the report takes minutes to appear, and the ledger list loads every line at once.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Ledgerline computes each period in a single database scan and pages the journal items
+      with keyset pagination. The first page of an account appears immediately, the running
+      balance is exact on every page, and figures are reused until the ledger actually changes.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>One screen per statement</h3>
+      <ul>
+        <li>Balance sheet, profit and loss, cash flow</li>
+        <li>General ledger and trial balance</li>
+        <li>Journal report and partner ledger</li>
+        <li>Aged receivable and aged payable</li>
+        <li>Tax reports and the bank reconciliation report</li>
+      </ul>
+      <p style="font-size:14px; color:#4b5563;">Every report follows the same options bar:
+      period, journals, posted or draft entries, comparison period.</p>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_balance_sheet.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Balance Sheet"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/03_trial_balance.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Trial Balance"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Figures you can trust</h3>
+      <ul>
+        <li>Each report shows the time it was computed, so you know how old the numbers are.</li>
+        <li>The cache is invalidated as soon as a journal entry, a reconciliation or a manual
+        value is written; <em>Refresh</em> forces a new computation.</li>
+        <li>Search runs over every journal item of the period, not only over the loaded page.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>Exports in the background</h3>
+      <ul>
+        <li>CSV, Excel and PDF, produced by a background job so the screen does not freeze.</li>
+        <li>The job list shows the state of each export and keeps the generated file.</li>
+        <li>A cron worker is required for background exports.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/05_profit_loss.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Profit and Loss"/>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-7">
+      <img src="screenshots/06_general_ledger_mobile.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="General Ledger on a phone"/>
+    </div>
+    <div class="col-md-5">
+      <h3>Keyboard first</h3>
+      <ul>
+        <li>Arrow keys move, <em>Enter</em> opens a document, <em>/</em> searches,
+        <em>?</em> opens the shortcut list.</li>
+        <li>ARIA treegrid markup, so a screen reader announces the rows and the columns.</li>
+        <li>The same screen works on a phone; on a narrow screen the amounts stay reachable
+        by horizontal scroll.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install <em>Ledgerline Reports</em> from Apps. It requires the standard Odoo
+      <em>Invoicing</em> app.</li>
+      <li>Open <em>Accounting &gt; Reporting</em> and pick the statement you need.</li>
+      <li>Adjust the period, the journals and the comparison, then export when you are ready.</li>
+    </ol>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>Background exports need a running cron worker; without it the export job stays pending.</li>
+      <li>The report cache lives in the database and is refreshed when the ledger changes; a
+      module that writes journal items with raw SQL must call the documented cache invalidation
+      helper, otherwise a report can keep showing old figures until the next refresh.</li>
+      <li>Ledgerline adds its own report screens. The reports shipped with Odoo Community stay
+      available and are not modified.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>FAQ</h3>
+    <p><b>Does it work with Odoo Community?</b><br/>Yes, that is the only edition it targets. It
+    also runs on Enterprise, where it does not replace any Enterprise screen.</p>
+    <p><b>Is multi-company supported?</b><br/>Yes. Each report is computed for the company of the
+    current user, and access rights follow the standard accounting groups.</p>
+    <p><b>Does it need a database change or a migration?</b><br/>No. Install, reload, and the new
+    entries appear in the Accounting menus.</p>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.
+    The source and the changelog are published with the module.</p>
+  </div>
+</section>

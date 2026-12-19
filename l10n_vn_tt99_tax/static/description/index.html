@@ -1,0 +1,106 @@
+<!-- Vietnam - TT99 Tax Reports - Odoo Apps Store description. No script tag, no form, no on*= handler. ASCII only: the store reads this file as Latin-1. -->
+<section class="container" style="max-width:1100px; font-family:Roboto, 'Segoe UI', sans-serif; color:#1f2937;">
+
+  <div class="row align-items-center py-5">
+    <div class="col-md-6">
+      <h1 style="font-size:36px; font-weight:700; color:#1d3557;">Vietnam Tax Reports</h1>
+      <p class="lead" style="font-size:20px;">The VAT invoice listing, the provisional and final corporate
+      income tax, and the personal income tax withheld, computed from the ledger.</p>
+      <p><span class="badge" style="background:#1d3557; color:#fff; padding:6px 10px;">Odoo 20</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Community</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">LGPL-3</span>
+         <span class="badge" style="background:#e5e7eb; color:#111; padding:6px 10px;">Free</span></p>
+    </div>
+    <div class="col-md-6">
+      <img src="screenshots/01_vat_invoice_listing.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="List of VAT invoices"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>The problem</h3>
+      <p>Every month or quarter the accountant lists the VAT invoices by rate, works out the corporate income
+      tax and checks what was withheld from salaries. The figures are in Odoo, but the tables are rebuilt in a
+      spreadsheet, and a spreadsheet does not notice an invoice posted after it was made.</p>
+    </div>
+    <div class="col-md-6">
+      <h3>The solution</h3>
+      <p>Four reports read the posted entries directly. They are always up to date, the amounts taken from the
+      ledger open the journal items behind them, and they print in the statutory layout.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center py-4">
+    <div class="col-md-5">
+      <h3>List of VAT invoices</h3>
+      <ul>
+        <li>Sales, then purchases, one group per VAT rate.</li>
+        <li>One row per invoice with its date, number, partner and tax code, the taxable amount and the
+        VAT.</li>
+        <li>An invoice is counted once, however many lines it has; a credit note comes in negative.</li>
+        <li>The count of invoices of each group is shown next to its totals.</li>
+      </ul>
+    </div>
+    <div class="col-md-7">
+      <img src="screenshots/02_cit_finalization.png" class="img-fluid" style="border:1px solid #e5e7eb; border-radius:8px;" alt="Corporate income tax finalization"/>
+    </div>
+  </div>
+
+  <div class="row py-4">
+    <div class="col-md-6">
+      <h3>Corporate income tax</h3>
+      <ul>
+        <li>Provisional (for the period you choose) and final (for the year), with the same lines.</li>
+        <li>Income and costs from the accounts of the Vietnamese chart; the closing entries to 911 are left
+        out.</li>
+        <li>The rate follows the revenue of the previous calendar year (Law 67/2025/QH15, article 10): 15% up
+        to 3 billion dong, 17% up to 50 billion, 20% above.</li>
+        <li>A company the bands do not fit (newly founded, a subsidiary or related company that is excluded, an
+        incentive rate) sets its own rate in the settings.</li>
+        <li>The adjustments that increase or decrease the taxable income are typed in the report.</li>
+        <li>The tax paid is read from the debit of account 3334, and the report ends on the tax still
+        payable.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h3>Personal income tax withheld</h3>
+      <ul>
+        <li>Read from account 3335: tax payable at the start, withheld in the period (credit), paid to the
+        State (debit) and payable at the end.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="py-4">
+    <h3>Important, please read</h3>
+    <p>The lines, the account lists and the rate bands were prepared from secondary sources. They have
+    <b>not</b> been checked line by line against the official text of the tax regulations and of Circular
+    99/2025/TT-BTC. These reports help you prepare a return; they are not a return. Have them reviewed by a
+    Vietnamese chief accountant before you file.</p>
+  </div>
+
+  <div class="py-4">
+    <h3>Known limitations</h3>
+    <ul>
+      <li>No file for the tax authority (HTKK, eTax) is generated.</li>
+      <li>Tax exemptions and reductions are not computed; an incentive rate is set by hand in the settings.</li>
+      <li>The personal income tax is not split by employee: that needs payroll, which is not part of Odoo
+      Community.</li>
+      <li>With two taxes on one invoice line, the first percentage tax gives the VAT rate of the listing.</li>
+    </ul>
+  </div>
+
+  <div class="py-4">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module; it brings the Vietnamese statements with it.</li>
+      <li>Open <em>Accounting &gt; TT99 &gt; Tax Reports</em> and choose a report.</li>
+      <li>Pick the period, type the adjustments of the corporate income tax if any, print or export.</li>
+    </ol>
+  </div>
+
+  <div class="py-4 text-center" style="background:#f9fafb; border-radius:8px;">
+    <h3>Support</h3>
+    <p>Questions about this module: use the contact form of the listing on the Odoo Apps Store.</p>
+  </div>
+</section>

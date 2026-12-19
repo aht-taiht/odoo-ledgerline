@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Deferral demo on "Ledgerline Demo Inc.":
+          * a 12-month software subscription bill (prepaid expense),
+          * an annual insurance bill (prepaid expense),
+          * an annual maintenance contract invoice (deferred revenue),
+          * a partial credit note on the maintenance contract.
+        Everything is posted with the real action, so the deferral entries and
+        their chatter messages are the ones the product creates.
+    -->
+
+    <function model="res.company" name="write">
+        <value eval="[ref('ledgerline_reports.company_ledgerline_demo')]"/>
+        <value eval="{
+            'ledgerline_deferral_expense_journal_id': ref('ledgerline_reports.journal_misc'),
+            'ledgerline_deferral_expense_account_id': ref('ledgerline_reports.acc_prepaid_expense'),
+            'ledgerline_deferral_expense_mode': 'on_validation',
+            'ledgerline_deferral_expense_method': 'month',
+            'ledgerline_deferral_expense_periodicity': 'month',
+            'ledgerline_deferral_revenue_journal_id': ref('ledgerline_reports.journal_misc'),
+            'ledgerline_deferral_revenue_account_id': ref('ledgerline_reports.acc_deferred_revenue'),
+            'ledgerline_deferral_revenue_mode': 'on_validation',
+            'ledgerline_deferral_revenue_method': 'month',
+            'ledgerline_deferral_revenue_periodicity': 'month',
+            'ledgerline_deferral_future_posting': 'at_date',
+        }"/>
+    </function>
+
+    <record id="bill_software" model="account.move"
+            context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_purchase"/>
+        <field name="partner_id" ref="ledgerline_reports.partner_aster"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+        <field name="ref">SUB-12M-0114</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Platform subscription - 12 months',
+                    'account_id': ref('ledgerline_reports.acc_expense_software'),
+                    'quantity': 1, 'price_unit': 12000.0,
+                    'ledgerline_deferral_start_date': (DateTime.today() - relativedelta(months=7)).strftime('%Y-%m-01'),
+                    'ledgerline_deferral_end_date': (DateTime.today() + relativedelta(months=4, day=31)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="bill_insurance" model="account.move"
+            context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_purchase"/>
+        <field name="partner_id" ref="ledgerline_reports.partner_pinewood_insurance"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=6)).strftime('%Y-%m-01')"/>
+        <field name="ref">POL-2026-7781</field>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Annual liability insurance',
+                    'account_id': ref('ledgerline_reports.acc_expense_insurance'),
+                    'quantity': 1, 'price_unit': 2400.0,
+                    'ledgerline_deferral_start_date': (DateTime.today() - relativedelta(months=6)).strftime('%Y-%m-01'),
+                    'ledgerline_deferral_end_date': (DateTime.today() + relativedelta(months=5, day=31)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="inv_maintenance" model="account.move"
+            context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_sale"/>
+        <field name="partner_id" ref="ledgerline_reports.partner_summit"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=5)).strftime('%Y-%m-01')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Annual maintenance contract',
+                    'account_id': ref('ledgerline_reports.acc_revenue_maintenance'),
+                    'quantity': 1, 'price_unit': 18000.0,
+                    'ledgerline_deferral_start_date': (DateTime.today() - relativedelta(months=5)).strftime('%Y-%m-01'),
+                    'ledgerline_deferral_end_date': (DateTime.today() + relativedelta(months=6, day=31)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="credit_note_maintenance" model="account.move"
+            context="{'allowed_company_ids': [ref('ledgerline_reports.company_ledgerline_demo')]}">
+        <field name="move_type">out_refund</field>
+        <field name="company_id" ref="ledgerline_reports.company_ledgerline_demo"/>
+        <field name="journal_id" ref="ledgerline_reports.journal_sale"/>
+        <field name="partner_id" ref="ledgerline_reports.partner_summit"/>
+        <field name="reversed_entry_id" ref="inv_maintenance"/>
+        <field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1, day=20)).strftime('%Y-%m-%d')"/>
+        <field name="invoice_payment_term_id" ref="account.account_payment_term_immediate"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Maintenance contract credit - reduced scope',
+                    'account_id': ref('ledgerline_reports.acc_revenue_maintenance'),
+                    'quantity': 1, 'price_unit': 3000.0,
+                    'ledgerline_deferral_start_date': (DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-01'),
+                    'ledgerline_deferral_end_date': (DateTime.today() + relativedelta(months=6, day=31)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post" eval="[
+        [ref('bill_software'), ref('bill_insurance'), ref('inv_maintenance'), ref('credit_note_maintenance')]
+    ]"/>
+</odoo>

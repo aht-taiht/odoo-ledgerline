@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-07 step 1: Upload (dialog) -->
+    <record id="ledgerline_statement_import_view_form_upload" model="ir.ui.view">
+        <field name="name">ledgerline.statement.import.form.upload</field>
+        <field name="model">ledgerline.statement.import</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form string="Import bank statement">
+                <field name="state" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <group>
+                    <field name="journal_id" options="{'no_create': True}"/>
+                    <field name="file_data" filename="file_name" string="File"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <p class="text-muted">Drop a CSV or Excel file here, or choose a file. Up to 10 MB or 100,000 rows.</p>
+                <footer>
+                    <button name="action_upload" type="object" string="Upload" class="btn-primary"
+                            invisible="not file_data" data-hotkey="q"/>
+                    <button string="Upload" class="btn-primary" disabled="1" invisible="file_data"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- S-07 step 2: Map & check (full page) -->
+    <record id="ledgerline_statement_import_view_form_map" model="ir.ui.view">
+        <field name="name">ledgerline.statement.import.form.map</field>
+        <field name="model">ledgerline.statement.import</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Import Statement" create="0" class="o_ledgerline_statement_import">
+                <header>
+                    <button name="action_import" type="object" class="btn-primary" invisible="not can_import"
+                            data-hotkey="q">
+                        <field name="import_label" readonly="1"/>
+                    </button>
+                    <button type="object" name="action_import" class="btn-primary" disabled="1" invisible="can_import">
+                        <field name="import_label" readonly="1"/>
+                    </button>
+                    <button name="action_load_another" type="object" string="Load another file" class="btn-secondary"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary"/>
+                    <span class="text-muted small align-self-center ms-2">Nothing is written until you click Import.</span>
+                    <field name="state" widget="statusbar" statusbar_visible="upload,map,import"/>
+                </header>
+                <sheet>
+                    <field name="can_import" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="file_data" invisible="1"/>
+                    <field readonly="1" force_save="1" name="ambiguous_date" invisible="1"/>
+                    <field readonly="1" force_save="1" name="date_format_confirmed" invisible="1"/>
+                    <field force_save="1" name="mapping_name" invisible="1"/>
+                    <field readonly="1" force_save="1" name="balance_ok" invisible="1"/>
+                    <field readonly="1" force_save="1" name="rows_error" invisible="1"/>
+                    <field readonly="1" force_save="1" name="file_kind" invisible="1"/>
+                    <div class="row g-3">
+                        <div class="col-lg-3">
+                            <group string="File">
+                                <field name="file_name" readonly="1" string="Name"/>
+                                <field name="file_info" string="Size"/>
+                                <field name="journal_id" options="{'no_create': True}"/>
+                            </group>
+                            <group string="Mapping">
+                                <field name="mapping_id" nolabel="1" colspan="2" options="{'no_create': True}"
+                                       placeholder="Guessed from column titles"/>
+                                <div colspan="2" class="text-muted small" invisible="not mapping_info">
+                                    <field readonly="1" force_save="1" name="mapping_info"/>
+                                </div>
+                            </group>
+                            <group string="Detected format">
+                                <field name="sheet_name" invisible="file_kind != 'xlsx'"/>
+                                <field name="header_row"/>
+                                <field name="encoding" invisible="file_kind != 'csv'"/>
+                                <field name="delimiter" invisible="file_kind != 'csv'"/>
+                                <field name="date_format"/>
+                                <field name="decimal_separator"/>
+                                <field name="thousands_separator"/>
+                                <field name="number_example"/>
+                                <field name="amount_mode" widget="radio"/>
+                                <field name="invert_sign"/>
+                                <field name="currency_id" readonly="1" string="Currency"/>
+                            </group>
+                            <group>
+                                <field name="save_mapping" string="Save as template for this journal"/>
+                                <field force_save="1" name="mapping_name" invisible="not save_mapping" string="Template name"/>
+                            </group>
+                        </div>
+                        <div class="col-lg-9">
+                            <div class="alert alert-danger d-flex justify-content-between align-items-center"
+                                 role="alert" invisible="not blocking_message">
+                                <field readonly="1" force_save="1" name="blocking_message" nolabel="1"/>
+                                <button name="action_confirm_date_format" type="object" class="btn btn-link"
+                                        string="Keep this date format" invisible="not ambiguous_date"/>
+                            </div>
+                            <h4>Checks</h4>
+                            <div class="row text-center border rounded mb-2 py-2" role="status" aria-live="polite">
+                                <div class="col"><div class="text-muted small">Rows read</div><field readonly="1" force_save="1" name="rows_total" class="fw-bold"/></div>
+                                <div class="col"><div class="text-muted small">Ready to import</div><field readonly="1" force_save="1" name="rows_ok" class="fw-bold text-success"/></div>
+                                <div class="col"><div class="text-muted small">Duplicates skipped</div><field readonly="1" force_save="1" name="rows_duplicate" class="fw-bold"/></div>
+                                <div class="col"><div class="text-muted small">Errors</div><field readonly="1" force_save="1" name="rows_error" class="fw-bold" decoration-danger="rows_error &gt; 0"/></div>
+                                <div class="col"><div class="text-muted small">Money in / out</div>
+                                    <div><field readonly="1" force_save="1" name="amount_in"/></div><div><field readonly="1" force_save="1" name="amount_out"/></div></div>
+                                <div class="col"><div class="text-muted small">Balance <field readonly="1" force_save="1" name="period_label"/></div>
+                                    <div><field readonly="1" force_save="1" name="balance_start"/></div><div><field readonly="1" force_save="1" name="balance_end"/></div>
+                                    <div class="small text-danger" invisible="balance_ok"><field readonly="1" force_save="1" name="balance_message"/></div>
+                                </div>
+                            </div>
+                            <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert"
+                                 invisible="not error_message">
+                                <field readonly="1" force_save="1" name="error_message" nolabel="1"/>
+                                <span><field name="skip_invalid" nolabel="1"/> <label for="skip_invalid"/></span>
+                            </div>
+                            <div class="alert alert-warning" role="alert" invisible="not warning_message">
+                                <field readonly="1" force_save="1" name="warning_message" nolabel="1"/>
+                            </div>
+                            <h4>Columns <small class="text-muted fs-6">Required: Date, Label, and Amount or Debit/Credit</small></h4>
+                            <field name="column_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0" decoration-danger="status">
+                                    <field name="sequence" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="sample"/>
+                                    <field name="field_name" placeholder="Do not import"/>
+                                    <field name="status" readonly="1" string=" "/>
+                                </list>
+                            </field>
+                            <div class="d-flex justify-content-between align-items-baseline mt-3">
+                                <h4>Preview — first 20 rows</h4>
+                                <button name="action_show_issues" type="object" class="btn btn-link"
+                                        string="Show only rows with issues"/>
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list create="0" delete="0" decoration-muted="status in ('duplicate', 'skipped')"
+                                      decoration-danger="status == 'error'">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="row_number"/>
+                                    <field name="date"/>
+                                    <field name="label"/>
+                                    <field name="partner_name"/>
+                                    <field name="amount"/>
+                                    <field name="balance"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'ok'"
+                                           decoration-danger="status == 'error'"/>
+                                    <field name="message" optional="show"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ledgerline_statement_import_action" model="ir.actions.act_window">
+        <field name="name">Import bank statement</field>
+        <field name="res_model">ledgerline.statement.import</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="ledgerline_statement_import_view_form_upload"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

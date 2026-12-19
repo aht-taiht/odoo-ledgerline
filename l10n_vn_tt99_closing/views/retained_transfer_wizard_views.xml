@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vn_retained_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.retained.transfer.wizard.form</field>
+        <field name="model">l10n_vn_tt99.retained.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">
+                    At the start of the fiscal year, the undistributed profit of the previous years moves from 4212 to 4211,
+                    so that the statement of financial position shows it on line 420a.
+                </p>
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="amount"/>
+                    </group>
+                    <group>
+                        <field name="journal_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_transfer" string="Post the transfer" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vn_retained_transfer_wizard" model="ir.actions.act_window">
+        <field name="name">Profit of Previous Years to 4211</field>
+        <field name="res_model">l10n_vn_tt99.retained.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_vn_retained_transfer_wizard"
+              name="Profit of Previous Years to 4211"
+              parent="account.account_closing_menu"
+              action="action_vn_retained_transfer_wizard"
+              groups="account.group_account_user"
+              sequence="31"/>
+</odoo>

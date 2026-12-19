@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_ledgerline_landscape" model="report.paperformat">
+        <field name="name">Ledgerline landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">25</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_pdf" model="ir.actions.report">
+        <field name="name">Ledgerline report</field>
+        <field name="model">account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ledgerline_reports.report_pdf_document</field>
+        <field name="paperformat_id" ref="paperformat_ledgerline_landscape"/>
+    </record>
+
+    <template id="report_pdf_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page o_ledgerline_pdf">
+                    <h3 t-out="title"/>
+                    <table class="table table-sm table-borderless mb-2" style="font-size: 9px; width: auto;">
+                        <tr t-foreach="header[1:]" t-as="info">
+                            <td class="pe-3 text-muted" t-out="info[0]"/>
+                            <td t-out="info[1]"/>
+                        </tr>
+                    </table>
+                    <table class="table table-sm" style="font-size: 9px;">
+                        <thead style="display: table-header-group;">
+                            <tr>
+                                <th/>
+                                <t t-foreach="columns" t-as="column">
+                                    <th t-att-class="'text-end' if column['numeric'] else ''" t-out="column['label']"/>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="rows" t-as="row"
+                                t-att-style="'font-weight: bold;' if row['kind'] in ('total', 'account', 'partner', 'journal') else ('font-style: italic;' if row['kind'] == 'initial' else '')">
+                                <td t-att-style="'padding-left: %spx;' % (4 + 12 * (row['depth'] - 1))" t-out="row['name']"/>
+                                <t t-foreach="row['cells']" t-as="cell">
+                                    <td t-att-class="'text-end text-nowrap' if columns[cell_index]['numeric'] else ''" t-out="cell"/>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ledgerline_reconcile.ShortcutsDialog">
+        <Dialog title.translate="Keyboard shortcuts" size="'lg'">
+            <div class="o_ledgerline_shortcuts row g-4">
+                <div class="col-md-4">
+                    <h6>Move</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous / next transaction</dd>
+                        <dt><kbd>/</kbd></dt><dd>Search transactions</dd>
+                        <dt><kbd>Esc</kbd></dt><dd>Back to the list</dd>
+                        <dt><kbd>?</kbd></dt><dd>This list</dd>
+                    </dl>
+                </div>
+                <div class="col-md-4">
+                    <h6>Match</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>Enter</kbd></dt><dd>Validate</dd>
+                        <dt><kbd>Ctrl</kbd>+<kbd>Enter</kbd></dt><dd>Validate from a field</dd>
+                        <dt><kbd>N</kbd></dt><dd>Not this one (drop the suggestion)</dd>
+                        <dt><kbd>M</kbd></dt><dd>Match open items</dd>
+                        <dt><kbd>Space</kbd></dt><dd>Select / unselect the open item</dd>
+                    </dl>
+                </div>
+                <div class="col-md-4">
+                    <h6>Transaction</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>P</kbd></dt><dd>Post to account</dd>
+                        <dt><kbd>A</kbd></dt><dd>Apply model</dd>
+                        <dt><kbd>R</kbd></dt><dd>Mark / clear To review</dd>
+                        <dt><kbd>U</kbd></dt><dd>Undo reconciliation</dd>
+                        <dt><kbd>Alt</kbd>+<kbd>C</kbd></dt><dd>New transaction</dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" id="ledgerline_reco_single_keys"
+                       t-att-checked="this.state.singleKeys" t-on-change="() => this.toggle()"/>
+                <label class="form-check-label" for="ledgerline_reco_single_keys">Single-key shortcuts (N, M, P, A, R, U, /, ?)</label>
+            </div>
+            <p class="text-muted small mt-2 mb-0">Hold Alt anywhere in Odoo to see the letters of every button.</p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-14 Lock Exceptions on the Community model account.lock_exception -->
+    <record id="ledgerline_lock_exception_view_list" model="ir.ui.view">
+        <field name="name">account.lock_exception.list.ledgerline</field>
+        <field name="model">account.lock_exception</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" duplicate="0"
+                  decoration-muted="state != 'active'">
+                <field name="lock_date_field" string="Lock"/>
+                <field name="lock_date" string="Temporary date"/>
+                <field name="ledgerline_applies_to"/>
+                <field name="create_date" string="From"/>
+                <field name="end_datetime" string="Until"/>
+                <field name="reason"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'" decoration-muted="state != 'active'"/>
+                <button name="action_revoke" type="object" string="Revoke" class="btn-secondary"
+                        invisible="state != 'active'" groups="account.group_account_manager"
+                        confirm="Revoke this exception? It stops working immediately."/>
+                <button name="action_show_audit_trail_during_exception" type="object" string="Audit trail"
+                        class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_lock_exception_view_search" model="ir.ui.view">
+        <field name="name">account.lock_exception.search.ledgerline</field>
+        <field name="model">account.lock_exception</field>
+        <field name="arch" type="xml">
+            <search string="Lock Exceptions">
+                <field name="user_id"/>
+                <field name="reason"/>
+                <field name="lock_date_field"/>
+                <filter string="Active" name="filter_active" domain="[('state', 'in', ['active'])]"/>
+                <filter string="Expired" name="filter_expired" domain="[('state', 'in', ['expired'])]"/>
+                <filter string="Revoked" name="filter_revoked" domain="[('state', 'in', ['revoked'])]"/>
+                <separator/>
+                <filter string="Created" name="filter_create_date" date="create_date"/>
+                <group>
+                    <filter string="Lock" name="groupby_lock" context="{'group_by': 'lock_date_field'}"/>
+                    <filter string="User" name="groupby_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_lock_exception_action" model="ir.actions.act_window">
+        <field name="name">Lock Exceptions</field>
+        <field name="res_model">account.lock_exception</field>
+        <field name="view_mode">list,form</field>
+        <field name="path">ledgerline-lock-exceptions</field>
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'active_test': False, 'search_default_filter_active': 1, 'create': False}</field>
+        <field name="search_view_id" ref="ledgerline_lock_exception_view_search"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('ledgerline_lock_exception_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('account.view_account_lock_exception_form')}),
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lock exceptions</p>
+            <p>Exceptions let one person work in a locked period for a limited time, with a reason that stays in the audit trail.
+                Add one from Accounting › Closing › Lock Dates.</p>
+        </field>
+    </record>
+</odoo>

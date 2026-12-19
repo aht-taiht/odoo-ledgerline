@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ledgerline.reports</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='account_reports_settings']" position="after">
+                <block title="Ledgerline — Reports" id="ledgerline_reports_settings" groups="account.group_account_manager">
+                    <setting id="ledgerline_cache_enabled" company_dependent="1"
+                             help="Reopening a report while the ledger has not changed shows the figures computed earlier, with the time they were computed.">
+                        <field name="ledgerline_cache_enabled"/>
+                    </setting>
+                    <setting id="ledgerline_tax_periodicity" company_dependent="1"
+                             help="Period used by reports that open on the current or previous tax return.">
+                        <field name="ledgerline_tax_periodicity"/>
+                    </setting>
+                    <setting id="ledgerline_aging" company_dependent="1"
+                             help="Default columns of the aged receivable and payable reports.">
+                        <field name="ledgerline_aging_basis"/>
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="ledgerline_aging_periods" class="col-lg-5 o_light_label"/>
+                                <field name="ledgerline_aging_periods" class="col-lg-2"/>
+                            </div>
+                            <div class="row">
+                                <label for="ledgerline_aging_interval" class="col-lg-5 o_light_label"/>
+                                <field name="ledgerline_aging_interval" class="col-lg-2"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+                <block title="Ledgerline — Exports" id="ledgerline_exports_settings" groups="account.group_account_manager">
+                    <setting id="ledgerline_export_threshold" company_dependent="1"
+                             help="Exports with more rows run in the background, so you can keep working.">
+                        <field name="ledgerline_export_threshold"/>
+                    </setting>
+                    <setting id="ledgerline_pdf_max_rows" company_dependent="1"
+                             help="Longer reports can be exported as XLSX or CSV only.">
+                        <field name="ledgerline_pdf_max_rows"/>
+                    </setting>
+                    <setting id="ledgerline_export_retention_days" company_dependent="1"
+                             help="Export files are deleted after this number of days.">
+                        <field name="ledgerline_export_retention_days"/>
+                    </setting>
+                    <setting id="ledgerline_export_concurrency" company_dependent="1"
+                             help="Maximum number of background exports running at once for this company.">
+                        <field name="ledgerline_export_concurrency"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

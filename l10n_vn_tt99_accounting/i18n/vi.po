@@ -1,0 +1,18 @@
+# Translation of Odoo Server.
+# * l10n_vn_tt99_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tt99_accounting
+msgid "One install for Vietnamese accounting on Odoo Community: statements, books, tax reports, vouchers, period closing and bank reconciliation (Circular 99/2025/TT-BTC)"
+msgstr "Một lần cài cho kế toán Việt Nam trên Odoo Community: báo cáo tài chính, sổ kế toán, báo cáo thuế, chứng từ, khoá sổ và đối soát ngân hàng (Thông tư 99/2025/TT-BTC)"
+
+#. module: l10n_vn_tt99_accounting
+msgid "Vietnam Accounting TT99 for Community"
+msgstr "Kế toán Việt Nam TT99 cho Community"

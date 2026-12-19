@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ledgerline_reconcile_menu_bank" name="Bank" parent="account.menu_finance" sequence="3"
+              groups="account.group_account_basic,account.group_account_readonly"/>
+    <menuitem id="ledgerline_reconcile_menu_reconcile" name="Reconcile" parent="ledgerline_reconcile_menu_bank"
+              action="ledgerline_bank_reconcile_action" sequence="10"/>
+    <menuitem id="ledgerline_reconcile_menu_transactions" name="Transactions" parent="ledgerline_reconcile_menu_bank"
+              action="ledgerline_bank_statement_line_action" sequence="20"/>
+    <menuitem id="ledgerline_reconcile_menu_statements" name="Statements" parent="ledgerline_reconcile_menu_bank"
+              action="ledgerline_bank_statement_action" sequence="30"/>
+    <menuitem id="ledgerline_reconcile_menu_import" name="Import Statement" parent="ledgerline_reconcile_menu_bank"
+              action="ledgerline_statement_import_action" sequence="40" groups="account.group_account_basic"/>
+
+    <menuitem id="ledgerline_reconcile_menu_reconciliation" name="Reconcile Items" parent="account.menu_finance_entries"
+              action="ledgerline_move_line_reconcile_action" sequence="30" groups="account.group_account_user"/>
+
+    <menuitem id="ledgerline_reconcile_menu_config" name="Bank Reconciliation" parent="account.menu_finance_configuration"
+              sequence="40" groups="account.group_account_manager"/>
+    <menuitem id="ledgerline_reconcile_menu_reco_models" name="Reconciliation Models"
+              parent="ledgerline_reconcile_menu_config" action="account.action_account_reconcile_model" sequence="10"/>
+    <menuitem id="ledgerline_reconcile_menu_mappings" name="Import Mappings" parent="ledgerline_reconcile_menu_config"
+              action="ledgerline_import_mapping_action" sequence="20"/>
+    <menuitem id="ledgerline_reconcile_menu_runs" name="Auto-match Runs" parent="ledgerline_reconcile_menu_config"
+              action="ledgerline_automatch_run_action" sequence="30"/>
+</odoo>

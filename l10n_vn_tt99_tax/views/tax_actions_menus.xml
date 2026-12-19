@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vn_tax_action_vat_listing" model="ir.actions.client">
+        <field name="name">List of VAT Invoices</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-tax-vat-listing</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_tax.vn_tax_vat_listing')}"/>
+    </record>
+    <menuitem id="vn_tax_menu_vat_listing" action="vn_tax_action_vat_listing" parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue" sequence="10" groups="account.group_account_readonly"/>
+    <record id="vn_tax_action_cit_provisional" model="ir.actions.client">
+        <field name="name">Provisional Corporate Income Tax</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-tax-cit-provisional</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_tax.vn_tax_cit_provisional')}"/>
+    </record>
+    <menuitem id="vn_tax_menu_cit_provisional" action="vn_tax_action_cit_provisional" parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue" sequence="20" groups="account.group_account_readonly"/>
+    <record id="vn_tax_action_cit_final" model="ir.actions.client">
+        <field name="name">Corporate Income Tax Finalization</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-tax-cit-final</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_tax.vn_tax_cit_final')}"/>
+    </record>
+    <menuitem id="vn_tax_menu_cit_final" action="vn_tax_action_cit_final" parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue" sequence="30" groups="account.group_account_readonly"/>
+    <record id="vn_tax_action_pit_summary" model="ir.actions.client">
+        <field name="name">Personal Income Tax Withheld</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-vn-tax-pit-summary</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('l10n_vn_tt99_tax.vn_tax_pit_summary')}"/>
+    </record>
+    <menuitem id="vn_tax_menu_pit_summary" action="vn_tax_action_pit_summary" parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue" sequence="40" groups="account.group_account_readonly"/>
+</odoo>

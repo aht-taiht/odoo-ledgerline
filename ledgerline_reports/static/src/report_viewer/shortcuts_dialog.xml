@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ledgerline_reports.ShortcutsDialog">
+        <Dialog title.translate="Keyboard shortcuts" size="'lg'">
+            <div class="o_ledgerline_shortcuts row g-4">
+                <div class="col-md-4">
+                    <h6>Move</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous / next line</dd>
+                        <dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>One screen up / down</dd>
+                        <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First / last line of the group</dd>
+                        <dt><kbd>Ctrl</kbd>+<kbd>Home</kbd> / <kbd>End</kbd></dt><dd>Top / bottom of the report</dd>
+                        <dt><kbd>Tab</kbd></dt><dd>Next figure in the line</dd>
+                    </dl>
+                </div>
+                <div class="col-md-4">
+                    <h6>Lines</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>→</kbd></dt><dd>Unfold the line</dd>
+                        <dt><kbd>←</kbd></dt><dd>Fold the line, or go to its parent</dd>
+                        <dt><kbd>*</kbd></dt><dd>Unfold every child line</dd>
+                        <dt><kbd>Enter</kbd></dt><dd>See the journal items behind a figure, or open the entry</dd>
+                    </dl>
+                </div>
+                <div class="col-md-4">
+                    <h6>Report</h6>
+                    <dl class="mb-0">
+                        <dt><kbd>/</kbd></dt><dd>Search</dd>
+                        <dt><kbd>Esc</kbd></dt><dd>Clear the search, then cancel the computation</dd>
+                        <dt><kbd>Alt</kbd>+<kbd>R</kbd></dt><dd>Refresh</dd>
+                        <dt><kbd>Alt</kbd>+<kbd>L</kbd></dt><dd>Copy link</dd>
+                        <dt><kbd>Alt</kbd>+<kbd>D</kbd></dt><dd>Period</dd>
+                        <dt><kbd>?</kbd></dt><dd>This list</dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" id="ledgerline_single_keys"
+                       t-att-checked="this.state.singleKeys" t-on-change="() => this.toggle()"/>
+                <label class="form-check-label" for="ledgerline_single_keys">Single-key shortcuts (/, ?, *)</label>
+            </div>
+            <p class="text-muted small mt-2 mb-0">Hold Alt anywhere in Odoo to see the letters of every button.</p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

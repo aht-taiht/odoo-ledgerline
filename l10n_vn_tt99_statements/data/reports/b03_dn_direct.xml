@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- B03-DN direct method (Circular 99/2025/TT-BTC); flows by counterpart account through the mapping table (03_functional_spec.md 6.4.4). -->
+    <record id="vn_report_b03d" model="account.report">
+        <field name="name">B03-DN Cash Flow Statement (direct method)</field>
+        <field name="ledgerline_handler">ledgerline.handler.vn.b03</field>
+        <field name="availability_condition">coa</field>
+        <field name="chart_template">vn</field>
+        <field name="default_opening_date_filter">this_year</field>
+        <field name="load_more_limit" eval="80"/>
+        <field name="search_bar" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_hide_0_lines">optional</field>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_partner" eval="False"/>
+        <field name="column_ids">
+            <record id="vn_b03d_col_code" model="account.report.column">
+                <field name="name">Code</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b03d_col_note" model="account.report.column">
+                <field name="name">Note</field>
+                <field name="expression_label">note</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="vn_b03d_col_balance" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="expression_label">balance</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+        <record id="vn_b03d_l_I" model="account.report.line">
+            <field name="name">I. Cash flows from operating activities</field>
+            <field name="code">B03D_I</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="10"/>
+        </record>
+        <record id="vn_b03d_l_01" model="account.report.line">
+            <field name="name">1. Cash receipts from sales of goods, rendering of services and other revenue</field>
+            <field name="code">B03D_01</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="20"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_01_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">01</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_01_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(01)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_02" model="account.report.line">
+            <field name="name">2. Cash paid to suppliers of goods and services</field>
+            <field name="code">B03D_02</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="30"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_02_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">02</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_02_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(02)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_03" model="account.report.line">
+            <field name="name">3. Cash paid to employees</field>
+            <field name="code">B03D_03</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="40"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_03_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">03</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_03_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(03)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_04" model="account.report.line">
+            <field name="name">4. Borrowing costs paid</field>
+            <field name="code">B03D_04</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="50"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_04_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">04</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_04_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(04)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_05" model="account.report.line">
+            <field name="name">5. Corporate income tax paid</field>
+            <field name="code">B03D_05</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="60"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_05_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">05</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_05_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(05)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_06" model="account.report.line">
+            <field name="name">6. Other cash receipts from operating activities</field>
+            <field name="code">B03D_06</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="70"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_06_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">06</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_06_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(06)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_07" model="account.report.line">
+            <field name="name">7. Other cash payments for operating activities</field>
+            <field name="code">B03D_07</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="80"/>
+            <field name="parent_id" ref="vn_b03d_l_I"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_07_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">07</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_07_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(07)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_20" model="account.report.line">
+            <field name="name">Net cash flows from operating activities</field>
+            <field name="code">B03D_20</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="90"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_20_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">20</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_20_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B03D_01.balance + B03D_02.balance + B03D_03.balance + B03D_04.balance + B03D_05.balance + B03D_06.balance + B03D_07.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_II" model="account.report.line">
+            <field name="name">II. Cash flows from investing activities</field>
+            <field name="code">B03D_II</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="100"/>
+        </record>
+        <record id="vn_b03d_l_21" model="account.report.line">
+            <field name="name">1. Cash paid for purchase and construction of fixed assets and other long-term assets</field>
+            <field name="code">B03D_21</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="110"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_21_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">21</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_21_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(21)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_22" model="account.report.line">
+            <field name="name">2. Cash received from disposal of fixed assets and other long-term assets</field>
+            <field name="code">B03D_22</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="120"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_22_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">22</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_22_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(22)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_23" model="account.report.line">
+            <field name="name">3. Cash paid for loans and purchases of debt instruments of other entities</field>
+            <field name="code">B03D_23</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="130"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_23_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">23</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_23_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(23)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_24" model="account.report.line">
+            <field name="name">4. Cash received from loan repayments and sales of debt instruments of other entities</field>
+            <field name="code">B03D_24</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="140"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_24_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">24</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_24_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(24)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_25" model="account.report.line">
+            <field name="name">5. Cash paid for equity investments in other entities</field>
+            <field name="code">B03D_25</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="150"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_25_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">25</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_25_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(25)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_26" model="account.report.line">
+            <field name="name">6. Cash received from recovery of equity investments in other entities</field>
+            <field name="code">B03D_26</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="160"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_26_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">26</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_26_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(26)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_27" model="account.report.line">
+            <field name="name">7. Cash received from interest, dividends and profits distributed</field>
+            <field name="code">B03D_27</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="170"/>
+            <field name="parent_id" ref="vn_b03d_l_II"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_27_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">27</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_27_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(27)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_30" model="account.report.line">
+            <field name="name">Net cash flows from investing activities</field>
+            <field name="code">B03D_30</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="180"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_30_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">30</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_30_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B03D_21.balance + B03D_22.balance + B03D_23.balance + B03D_24.balance + B03D_25.balance + B03D_26.balance + B03D_27.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_III" model="account.report.line">
+            <field name="name">III. Cash flows from financing activities</field>
+            <field name="code">B03D_III</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="190"/>
+        </record>
+        <record id="vn_b03d_l_31" model="account.report.line">
+            <field name="name">1. Cash received from issuing shares and owners' capital contributions</field>
+            <field name="code">B03D_31</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="200"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_31_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">31</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_31_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(31)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_32" model="account.report.line">
+            <field name="name">2. Cash paid to return capital to owners and to repurchase issued shares</field>
+            <field name="code">B03D_32</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="210"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_32_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">32</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_32_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(32)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_33" model="account.report.line">
+            <field name="name">3. Proceeds from borrowings</field>
+            <field name="code">B03D_33</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="220"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_33_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">33</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_33_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(33)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_34" model="account.report.line">
+            <field name="name">4. Repayments of borrowing principal</field>
+            <field name="code">B03D_34</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="230"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_34_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">34</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_34_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(34)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_35" model="account.report.line">
+            <field name="name">5. Repayments of finance lease principal</field>
+            <field name="code">B03D_35</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="240"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_35_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">35</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_35_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(35)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_36" model="account.report.line">
+            <field name="name">6. Dividends and profits paid to owners</field>
+            <field name="code">B03D_36</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="250"/>
+            <field name="parent_id" ref="vn_b03d_l_III"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_36_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">36</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_36_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(36)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_40" model="account.report.line">
+            <field name="name">Net cash flows from financing activities</field>
+            <field name="code">B03D_40</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="260"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_40_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">40</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_40_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B03D_31.balance + B03D_32.balance + B03D_33.balance + B03D_34.balance + B03D_35.balance + B03D_36.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_50" model="account.report.line">
+            <field name="name">Net cash flows in the period (50 = 20 + 30 + 40)</field>
+            <field name="code">B03D_50</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="270"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_50_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">50</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_50_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B03D_20.balance + B03D_30.balance + B03D_40.balance</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_60" model="account.report.line">
+            <field name="name">Cash and cash equivalents at beginning of period</field>
+            <field name="code">B03D_60</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="280"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_60_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">60</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_60_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_110.balance</field>
+                    <field name="subformula">cross_report(l10n_vn_tt99_statements.vn_report_b01, force_date_scope)</field>
+                    <field name="date_scope">to_beginning_of_period</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_61" model="account.report.line">
+            <field name="name">Effect of exchange rate changes on cash held in foreign currencies</field>
+            <field name="code">B03D_61</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="290"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_61_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">61</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_61_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">custom</field>
+                    <field name="formula">vn_cash_flow(61)</field>
+                    <field name="date_scope">strict_range</field>
+                </record>
+            </field>
+        </record>
+        <record id="vn_b03d_l_70" model="account.report.line">
+            <field name="name">Cash and cash equivalents at end of period (70 = 50 + 60 + 61)</field>
+            <field name="code">B03D_70</field>
+            <field name="report_id" ref="vn_report_b03d"/>
+            <field name="sequence" eval="300"/>
+            <field name="expression_ids">
+                <record id="vn_b03d_l_70_code" model="account.report.expression">
+                    <field name="label">code</field>
+                    <field name="engine">text</field>
+                    <field name="formula">70</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="vn_b03d_l_70_balance" model="account.report.expression">
+                    <field name="label">balance</field>
+                    <field name="engine">aggregation</field>
+                    <field name="formula">B01_110.balance</field>
+                    <field name="subformula">cross_report(l10n_vn_tt99_statements.vn_report_b01, force_date_scope)</field>
+                    <field name="date_scope">from_beginning</field>
+                </record>
+            </field>
+        </record></odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_vn_statutory" model="ir.actions.report">
+        <field name="name">Vietnam statutory statement</field>
+        <field name="model">account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_statements.report_vn_statutory</field>
+        <field name="paperformat_id" ref="paperformat_ledgerline_vn_a4"/>
+    </record>
+    <record id="action_report_vn_statutory_landscape" model="ir.actions.report">
+        <field name="name">Vietnam statutory statement (landscape)</field>
+        <field name="model">account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_statements.report_vn_statutory</field>
+        <field name="paperformat_id" ref="paperformat_ledgerline_vn_a4_landscape"/>
+    </record>
+
+    <!-- Statutory layout (S-19): no company header of the standard layout, serif font, framed table. -->
+    <template id="report_vn_statutory">
+        <t t-call="web.html_container">
+            <div class="article o_ledgerline_vn" style="font-family: 'Times New Roman', 'Liberation Serif', 'Noto Serif', serif; font-size: 12px; color: #000;">
+                <table style="width: 100%; border: 0; margin-bottom: 8px;">
+                    <tr>
+                        <td style="width: 55%; vertical-align: top; border: 0;">
+                            <div style="font-weight: bold;">Reporting entity: <span t-out="company['name']"/></div>
+                            <div t-if="company['address']">Address: <span t-out="company['address']"/></div>
+                            <div t-if="company['vat']">Tax code: <span t-out="company['vat']"/></div>
+                        </td>
+                        <td style="width: 45%; vertical-align: top; text-align: center; border: 0;">
+                            <div t-if="form['number']" style="font-weight: bold;" t-out="form['number']"/>
+                            <div t-if="form['legal']" style="font-style: italic; font-size: 11px;" t-out="form['legal']"/>
+                        </td>
+                    </tr>
+                </table>
+                <div style="text-align: center; margin: 14px 0 6px 0;">
+                    <div style="font-size: 17px; font-weight: bold; text-transform: uppercase;" t-out="form['title']"/>
+                    <div t-if="form['subtitle']" style="font-style: italic;" t-out="form['subtitle']"/>
+                    <div style="font-style: italic;" t-out="form['period']"/>
+                    <div t-if="include_draft" style="font-style: italic; font-size: 11px; border: 1px dashed #000; display: inline-block; padding: 0 6px; margin-top: 4px;">Includes draft entries</div>
+                </div>
+                <div style="text-align: right; font-style: italic; margin-bottom: 4px;">
+                    Unit: <span t-out="form['unit']"/>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; page-break-inside: auto;">
+                    <thead style="display: table-header-group;">
+                        <tr t-if="group_headers">
+                            <th style="border: 1px solid #000; padding: 3px;"/>
+                            <th t-foreach="group_headers" t-as="group" t-att-colspan="group[1]"
+                                style="border: 1px solid #000; padding: 3px; text-align: center;" t-out="group[0]"/>
+                        </tr>
+                        <tr>
+                            <th style="border: 1px solid #000; padding: 3px; text-align: center; text-transform: uppercase;">Item</th>
+                            <th t-foreach="columns" t-as="column" style="border: 1px solid #000; padding: 3px; text-align: center;"
+                                t-out="column['label']"/>
+                        </tr>
+                        <tr style="font-style: italic;">
+                            <td style="border: 1px solid #000; padding: 1px 3px; text-align: center;">1</td>
+                            <td t-foreach="numbers" t-as="number" style="border: 1px solid #000; padding: 1px 3px; text-align: center;"
+                                t-out="number_index + 2"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row" style="page-break-inside: avoid;">
+                            <td t-att-style="'border: 1px solid #000; padding: 2px 3px 2px %spx;%s' % (3 + 10 * max(row['depth'] - 1, 0), ' font-weight: bold;' if row['bold'] else '')"
+                                t-out="row['name']"/>
+                            <td t-foreach="row['cells']" t-as="cell"
+                                t-att-style="'border: 1px solid #000; padding: 2px 3px;%s%s' % (' text-align: right; white-space: nowrap;' if columns[cell_index]['numeric'] else ' text-align: center;', ' font-weight: bold;' if row['bold'] else '')"
+                                t-out="cell"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="page-break-inside: avoid; margin-top: 14px;">
+                    <div style="text-align: right; font-style: italic; margin-right: 30px;" t-out="prepared_on"/>
+                    <table style="width: 100%; border: 0; text-align: center; margin-top: 4px;">
+                        <tr>
+                            <td t-foreach="signers" t-as="signer" style="border: 0; width: 33%; vertical-align: top;">
+                                <div style="font-weight: bold;" t-out="signer[0]"/>
+                                <div style="font-style: italic;">(Signature, full name)</div>
+                                <div style="height: 60px;"/>
+                                <div style="font-weight: bold;" t-out="signer[1]"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div t-if="form['note']" style="font-style: italic; font-size: 11px; margin-top: 10px;" t-out="form['note']"/>
+                </div>
+            </div>
+            <div class="footer o_ledgerline_vn_footer" style="font-family: 'Times New Roman', 'Liberation Serif', 'Noto Serif', serif; font-size: 9px; color: #444;">
+                <table style="width: 100%; border: 0;">
+                    <tr>
+                        <td style="border: 0; text-align: left;"><span t-out="company['name']"/> · <span t-out="form['short_name']"/> · <span t-out="report_date"/></td>
+                        <td style="border: 0; text-align: right;"><span>Page</span> <span class="page"/>/<span class="topage"/></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

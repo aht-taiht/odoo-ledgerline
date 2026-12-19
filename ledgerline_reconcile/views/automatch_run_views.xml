@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-09 Auto-match Runs -->
+    <record id="ledgerline_automatch_run_view_list" model="ir.ui.view">
+        <field name="name">ledgerline.automatch.run.list</field>
+        <field name="model">ledgerline.automatch.run</field>
+        <field name="arch" type="xml">
+            <list string="Auto-match runs" create="0" decoration-danger="state == 'failed'">
+                <header>
+                    <button name="action_run_again" type="object" string="Run auto-match now" class="btn-primary"
+                            display="always" groups="account.group_account_user"/>
+                </header>
+                <field name="started_at"/>
+                <field name="name" optional="hide"/>
+                <field name="trigger"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="journal_ids" widget="many2many_tags" optional="show"/>
+                <field name="processed_count" sum="Total"/>
+                <field name="reconciled_count" sum="Total"/>
+                <field name="suggested_count" sum="Total"/>
+                <field name="error_count" sum="Total" decoration-danger="error_count &gt; 0"/>
+                <field name="duration" widget="float_time" optional="show" string="Duration (min)"/>
+                <field name="state" widget="badge" decoration-info="state in ('queued', 'running')"
+                       decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_automatch_run_view_form" model="ir.ui.view">
+        <field name="name">ledgerline.automatch.run.form</field>
+        <field name="model">ledgerline.automatch.run</field>
+        <field name="arch" type="xml">
+            <form string="Auto-match run" create="0" edit="0">
+                <header>
+                    <button name="action_open_error_transactions" type="object" string="Open transactions with errors"
+                            class="btn-primary" invisible="error_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="queued,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'failed'">
+                        <field name="failure_message" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="trigger"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="journal_ids" widget="many2many_tags"/>
+                            <field name="statement_id"/>
+                        </group>
+                        <group>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                            <field name="total_count"/>
+                            <field name="processed_count"/>
+                            <field name="reconciled_count"/>
+                            <field name="suggested_count"/>
+                            <field name="error_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Errors" name="errors">
+                            <field name="error_ids">
+                                <list>
+                                    <field name="st_line_id" string="Transaction"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="message"/>
+                                    <field name="create_date" string="Time"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ledgerline_automatch_run_view_search" model="ir.ui.view">
+        <field name="name">ledgerline.automatch.run.search</field>
+        <field name="model">ledgerline.automatch.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="journal_ids"/>
+                <field name="user_id"/>
+                <filter name="with_errors" string="With errors" domain="[('error_count', '&gt;', 0)]"/>
+                <filter name="running" string="Running" domain="[('state', 'in', ('queued', 'running'))]"/>
+                <separator/>
+                <filter name="filter_started" date="started_at"/>
+                <group>
+                    <filter name="group_by_trigger" string="Trigger" context="{'group_by': 'trigger'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_automatch_run_action" model="ir.actions.act_window">
+        <field name="name">Auto-match Runs</field>
+        <field name="res_model">ledgerline.automatch.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No auto-match runs yet</p>
+            <p>Auto-match runs every night and after each import. You can also run it from Bank Reconciliation.</p>
+        </field>
+    </record>
+
+    <record id="ledgerline_automatch_error_view_list" model="ir.ui.view">
+        <field name="name">ledgerline.automatch.error.list</field>
+        <field name="model">ledgerline.automatch.error</field>
+        <field name="arch" type="xml">
+            <list string="Auto-match errors" create="0">
+                <field name="create_date" string="Time"/>
+                <field name="run_id"/>
+                <field name="st_line_id" string="Transaction"/>
+                <field name="journal_id"/>
+                <field name="date"/>
+                <field name="amount"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_automatch_error_action" model="ir.actions.act_window">
+        <field name="name">Auto-match errors</field>
+        <field name="res_model">ledgerline.automatch.error</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No auto-match errors</p>
+            <p>Transactions that auto-match could not process are listed here with the reason.</p>
+        </field>
+    </record>
+</odoo>

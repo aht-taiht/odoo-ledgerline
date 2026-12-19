@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ledgerline_reports.ExplainDialog">
+        <Dialog title.translate="How this figure is computed" size="'md'">
+            <p class="text-muted mb-2"><t t-out="this.props.data.line"/> · <t t-out="this.props.periodLabel"/></p>
+            <table class="table table-sm mb-2">
+                <tbody>
+                    <tr t-foreach="this.props.data.terms" t-as="term" t-key="term_index">
+                        <td class="text-muted" style="width: 2em" t-out="term_index ? term.op : (term.op === '-' ? '-' : '')"/>
+                        <td>
+                            <a t-if="term.auditable" href="#" t-on-click.prevent="() => this.audit(term)" t-out="term.name"/>
+                            <t t-else="" t-out="term.name"/>
+                        </td>
+                        <td class="text-end text-nowrap" t-out="this.props.format(term.value)"/>
+                    </tr>
+                    <tr class="fw-bold">
+                        <td>=</td>
+                        <td>Total</td>
+                        <td class="text-end text-nowrap" t-out="this.props.format(this.props.data.total)"/>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-if="this.props.data.condition" class="small text-muted mb-0">
+                Condition: <code t-out="this.props.data.condition"/>
+            </p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

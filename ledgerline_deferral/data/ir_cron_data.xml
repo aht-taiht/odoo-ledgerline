@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_ledgerline_deferral_generate" model="ir.cron">
+        <field name="name">Ledgerline: generate deferral entries</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._ledgerline_cron_generate_deferrals()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 03:10:00')"/>
+    </record>
+
+    <record id="ir_config_parameter_deferral_sync_limit" model="ir.config_parameter">
+        <field name="key">ledgerline_deferral.sync_move_limit</field>
+        <field name="value">200</field>
+    </record>
+</odoo>

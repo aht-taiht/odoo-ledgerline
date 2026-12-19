@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ledgerline_reports.PdfTooLongDialog">
+        <Dialog title.translate="This PDF would be too long" size="'md'">
+            <p t-out="this.message"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.export('xlsx')">Export XLSX</button>
+                <button class="btn btn-secondary" t-on-click="() => this.export('csv')">Export CSV</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

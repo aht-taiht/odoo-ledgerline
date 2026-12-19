@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ledgerline_report_action_deferred_expense" model="ir.actions.client">
+        <field name="name">Deferred Expense</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-deferred-expense</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_deferral.report_deferred_expense')}"/>
+    </record>
+    <record id="ledgerline_report_action_deferred_revenue" model="ir.actions.client">
+        <field name="name">Deferred Revenue</field>
+        <field name="tag">ledgerline_report</field>
+        <field name="path">ledgerline-deferred-revenue</field>
+        <field name="context" eval="{'ledgerline_report_id': ref('ledgerline_deferral.report_deferred_revenue')}"/>
+    </record>
+</odoo>

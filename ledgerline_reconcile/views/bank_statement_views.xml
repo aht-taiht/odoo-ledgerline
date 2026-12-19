@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S-05 Statements -->
+    <record id="ledgerline_bank_statement_view_list" model="ir.ui.view">
+        <field name="name">account.bank.statement.list.ledgerline</field>
+        <field name="model">account.bank.statement</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Statements" create="0">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="date"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="balance_start" string="Starting balance"/>
+                <field name="balance_end_real" string="Ending balance"/>
+                <field name="ledgerline_line_count"/>
+                <field name="ledgerline_to_reconcile_count"/>
+                <field name="ledgerline_status" widget="badge"
+                       decoration-success="ledgerline_status == 'valid'"
+                       decoration-warning="ledgerline_status == 'incomplete'"
+                       decoration-danger="ledgerline_status == 'invalid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ledgerline_bank_statement_view_form" model="ir.ui.view">
+        <field name="name">account.bank.statement.form.ledgerline</field>
+        <field name="model">account.bank.statement</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Statement">
+                <header>
+                    <button name="action_ledgerline_reconcile" type="object" string="Reconcile" class="btn-primary"
+                            invisible="not id or ledgerline_to_reconcile_count == 0" groups="account.group_account_basic"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ledgerline_open_lines" type="object" class="oe_stat_button" icon="fa-list"
+                                invisible="not id">
+                            <field name="ledgerline_line_count" widget="statinfo" string="Transactions"/>
+                        </button>
+                        <button name="action_ledgerline_open_to_reconcile" type="object" class="oe_stat_button"
+                                icon="fa-exchange" invisible="not id">
+                            <field name="ledgerline_to_reconcile_count" widget="statinfo" string="To reconcile"/>
+                        </button>
+                    </div>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="is_valid" invisible="1"/>
+                    <field name="is_complete" invisible="1"/>
+                    <div class="alert alert-warning mb-3" role="alert" invisible="not problem_description">
+                        <field name="problem_description" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. VCB 11/01 – 11/15"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="journal_id" domain="[('type', 'in', ('bank', 'cash', 'credit'))]"
+                                   readonly="line_ids"/>
+                            <field name="reference"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="balance_start" string="Starting balance"/>
+                            <field name="balance_end_real" string="Ending balance (bank)"/>
+                            <field name="balance_end" string="Computed ending"/>
+                            <field name="ledgerline_status" widget="badge"
+                                   decoration-success="ledgerline_status == 'valid'"
+                                   decoration-warning="ledgerline_status == 'incomplete'"
+                                   decoration-danger="ledgerline_status == 'invalid'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Transactions" name="transactions">
+                            <field name="line_ids" context="{'default_journal_id': journal_id, 'default_statement_id': id}">
+                                <list editable="bottom" decoration-muted="is_reconciled">
+                                    <field name="is_reconciled" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="journal_id" column_invisible="True"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="date" readonly="is_reconciled"/>
+                                    <field name="payment_ref"/>
+                                    <field name="partner_id" readonly="is_reconciled"/>
+                                    <field name="ref" string="Reference" optional="show"/>
+                                    <field name="amount" sum="Total" readonly="is_reconciled"/>
+                                    <field name="ledgerline_match_state" string="Status" widget="badge"
+                                           decoration-success="ledgerline_match_state == 'reconciled'"
+                                           decoration-warning="ledgerline_match_state in ('to_review', 'partial')"
+                                           decoration-info="ledgerline_match_state == 'suggested'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Attachments" name="attachments">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ledgerline_bank_statement_view_search" model="ir.ui.view">
+        <field name="name">account.bank.statement.search.ledgerline</field>
+        <field name="model">account.bank.statement</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Search statements">
+                <field name="name" string="Statement"/>
+                <field name="journal_id" domain="[('type', 'in', ('bank', 'cash', 'credit'))]"/>
+                <field name="date"/>
+                <filter name="invalid" string="Invalid" domain="[('is_valid', '=', False)]"/>
+                <filter name="incomplete" string="Incomplete" domain="[('is_complete', '=', False)]"/>
+                <filter name="to_reconcile" string="To reconcile"
+                        domain="[('line_ids.is_reconciled', '=', False)]"/>
+                <separator/>
+                <filter name="filter_date" date="date"/>
+                <group>
+                    <filter name="group_by_journal" string="Journal" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ledgerline_bank_statement_action" model="ir.actions.act_window">
+        <field name="name">Statements</field>
+        <field name="res_model">account.bank.statement</field>
+        <field name="path">ledgerline-bank-statements</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('journal_id.type', 'in', ('bank', 'cash', 'credit'))]</field>
+        <field name="search_view_id" ref="ledgerline_bank_statement_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Import your first bank statement</p>
+            <p>Upload a CSV or Excel file from your bank, or create a statement by hand.</p>
+        </field>
+    </record>
+    <record id="ledgerline_bank_statement_action_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="ledgerline_bank_statement_view_list"/>
+        <field name="act_window_id" ref="ledgerline_bank_statement_action"/>
+    </record>
+    <record id="ledgerline_bank_statement_action_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="ledgerline_bank_statement_view_form"/>
+        <field name="act_window_id" ref="ledgerline_bank_statement_action"/>
+    </record>
+</odoo>
