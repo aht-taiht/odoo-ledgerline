@@ -4,9 +4,11 @@
     "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
     "summary": "Spread prepaid expenses and deferred revenue over the periods they cover",
-    "author": "Ledgerline",
-    "website": "https://www.innovasol.tech",
+    "author": "RobertHoang",
+    "maintainer": "RobertHoang",
+    "website": "https://innovasol.tech",
     "support": "support@innovasol.tech",
+    "live_test_url": "https://odoo20.innovasol.tech",
     "license": "LGPL-3",
     "price": 0.0,
     "currency": "USD",
@@ -29,7 +31,7 @@
     "demo": [
         "demo/ledgerline_deferral_demo.xml",
     ],
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/banner.gif"],
     "installable": True,
     "application": False,
 }
